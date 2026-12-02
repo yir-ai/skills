@@ -129,6 +129,8 @@ class APIError extends Error {
     // Retry-After of a 429 YIR_RATE_LIMITED (per-API-key requests per minute), in ms.
     const seconds = Number.parseInt(retryAfter ?? "", 10);
     this.retryAfterMs = seconds > 0 ? Math.min(seconds, 60) * 1000 : undefined;
+    // Uncapped, for the hint of a 422 YIR_MODEL_UNAVAILABLE (minutes, not seconds).
+    this.retryAfterSec = seconds > 0 ? seconds : undefined;
   }
 }
 
@@ -936,6 +938,7 @@ function hint(e) {
   if (e.code === "YIR_MODEL_NOT_FOUND") return "Run `models` to list valid model IDs.";
   if (e.code === "YIR_INVALID_REQUEST") return "Run `model <id>` to check parameter names, values and reference roles.";
   if (e.code === "YIR_FIDELITY_EXCLUDED") return "No channel meets the requested routing fidelity; use {\"fidelity\":\"genuine\"} or another model.";
+  if (e.code === "YIR_MODEL_UNAVAILABLE") return `Every channel for this model is down now. Do not retry immediately; wait ${e.retryAfterSec ? `about ${Math.ceil(e.retryAfterSec / 60)} min (Retry-After ${e.retryAfterSec}s)` : "a few minutes"} before submitting again, or pick another model.`;
   if (e.code === "YIR_NO_EXECUTABLE_ROUTE") return "No channel can run this model/parameter combination now; try other parameters or another model.";
   if (e.action === "retry_later" || e.retryable) return "Retry later.";
   if (e.action === "contact_support") return `Contact Yir support via ${CONSOLE_URL} with the request_id.`;

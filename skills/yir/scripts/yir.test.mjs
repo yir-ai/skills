@@ -30,6 +30,7 @@ async function fixture(t, jobs, state = {jobs:{}}) {
     else if(p.includes('/models/')) data={operations:[{operation:'generate_image',input_modes:['text'],parameters:[{name:'size',type:'string',required:false,values:['3136x1344']}]},{operation:'generate_video',input_modes:['text','image','reference'],parameters:[{name:'fps',type:'integer',required:false,values:[24]}]},{operation:'generate_music',input_modes:['text'],parameters:[{name:'instrumental',type:'boolean',required:false,default:false},{name:'lyrics_optimizer',type:'boolean',required:false,default:false},{name:'duration',type:'integer',required:false,values:[30,60,120],default:60},{name:'n',type:'integer',required:false,values:[1,2]}]}]};
     else if(p.endsWith('/quotes')) { await appendFile(process.env.CALLS+'.paths',p+'\\n'); if ('max_cost' in JSON.parse(opts.body)) return new Response(JSON.stringify({error:{code:'YIR_INVALID_REQUEST',message:'max_cost is not allowed in this request.'}}),{status:400}); data=process.env.UNKNOWN_QUOTE==='1'?{primary:{amount:null},supply:{available:true}}:{expected_amount:'0.05',primary:{amount:'0.05',kind:'fixed'},official:process.env.OFFICIAL?{amount:process.env.OFFICIAL,kind:'estimate'}:{amount:null,kind:'unavailable'},supply:{available:true}}; }
     else if(p.endsWith('/generations')) {
+      if(process.env.MODEL_DOWN==='1') return new Response(JSON.stringify({error:{code:'YIR_MODEL_UNAVAILABLE',message:'test/image is temporarily unavailable',retryable:false,action:'retry_later'}}),{status:422,headers:{'retry-after':'1200'}});
       await appendFile(process.env.CALLS,JSON.stringify(JSON.parse(opts.body))+'\\n'); await appendFile(process.env.CALLS+'.paths',p+'\\n');
       data={id:'2',status:'queued'};
     } else if(p.endsWith('/status')) {
@@ -158,6 +159,15 @@ test('status polling waits out a 429 per Retry-After',async t=>{
  const f=await fixture(t,['a']);const started=Date.now();const r=await f.run([],{RATE_LIMIT_STATUS:'1'});
  assert.equal(r.code,0);assert.match(r.stderr,/YIR_RATE_LIMITED/);assert.equal(r.state.jobs.a.status,'succeeded');
  const elapsed=Date.now()-started;assert.ok(elapsed>=1000&&elapsed<5000,`elapsed ${elapsed}ms`);
+});
+
+
+test('unavailable model prints a wait-for-Retry-After hint and does not retry', async t => {
+ const f=await fixture(t,['unused']);
+ const mock=join(f.dir,'mock.mjs');
+ const r=await exec(process.execPath,['--import',pathToFileURL(mock).href,script,'image','-m','test/image','--prompt','cat','--out',f.dir],{env:{...process.env,YIR_API_KEY:'mock',YIR_BASE_URL:'https://mock',CALLS:join(f.dir,'calls'),MODEL_DOWN:'1'}}).catch(e=>e);
+ assert.equal(r.code,1); const out=JSON.parse(r.stdout);
+ assert.equal(out.error.code,'YIR_MODEL_UNAVAILABLE'); assert.match(out.hint,/about 20 min \(Retry-After 1200s\)/);
 });
 
 
