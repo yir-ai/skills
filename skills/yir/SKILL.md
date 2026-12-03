@@ -244,6 +244,6 @@ Failures print `{"error": {code, message, action, retryable, request_id}, "hint"
 - `YIR_FIDELITY_EXCLUDED`: no channel meets the requested `fidelity`; use `genuine`, or another model.
 - `YIR_CONTENT_REJECTED`: the prompt or input was refused; ask the user to change it.
 - `YIR_INPUT_REJECTED`: the provider rejected the parameters or input files; `error.provider_error.message` says why (for example a reference video below the pixel minimum). Fix the input and submit again; do not retry unchanged.
-- `YIR_MODEL_UNAVAILABLE`: every channel that can run this request is down right now. Do not retry immediately or in a loop; wait at least the `Retry-After` seconds (the hint names them), or offer the user another model.
+- `YIR_NO_EXECUTABLE_ROUTE` with `Retry-After`: every channel that can run this request is temporarily down. Do not retry immediately or in a loop; wait at least the `Retry-After` seconds (the hint names them), or offer the user another model.
 - `YIR_NO_EXECUTABLE_ROUTE`, `YIR_TEMPORARILY_UNAVAILABLE`, `YIR_RATE_LIMITED`: try other parameters or another model, or retry later.
 - `YIR_EXECUTION_FAILED`, `YIR_OUTCOME_TIMEOUT`, `YIR_RESULT_DELIVERY_FAILED`: the Job failed after trying the available channels; retry once if `retryable` is true, otherwise report the code and `request_id`.
