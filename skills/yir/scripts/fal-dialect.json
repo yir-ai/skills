@@ -533,6 +533,10 @@
           "role": "reference_image",
           "required": true
         },
+        "motion_expressiveness": {
+          "kind": "default_only",
+          "fal_default": null
+        },
         "motion_prompt": {
           "kind": "prompt"
         },
@@ -5366,7 +5370,10 @@
         "resolution": {
           "values": [
             "1K",
-            "2K"
+            "1.5K",
+            "2K",
+            "3K",
+            "4K"
           ],
           "default": "1K"
         },
@@ -5439,7 +5446,10 @@
         "resolution": {
           "values": [
             "1K",
-            "2K"
+            "1.5K",
+            "2K",
+            "3K",
+            "4K"
           ],
           "default": "1K"
         },
@@ -5482,8 +5492,8 @@
         "image_size": {
           "kind": "image_size",
           "fal_default": {
-            "width": 2048,
-            "height": 2048
+            "height": 2048,
+            "width": 2048
           }
         },
         "image_urls": {
@@ -5557,8 +5567,8 @@
         "image_size": {
           "kind": "image_size",
           "fal_default": {
-            "width": 2048,
-            "height": 2048
+            "height": 2048,
+            "width": 2048
           }
         },
         "max_images": {
@@ -6379,165 +6389,6 @@
             "1:1"
           ],
           "default": "1:1"
-        },
-        "n": {
-          "values": [
-            1
-          ],
-          "default": 1
-        }
-      }
-    },
-    "fal-ai/gpt-image-1.5": {
-      "model": "openai/gpt-image-1.5",
-      "operation": "generate_image",
-      "input_type": "text",
-      "references": {
-        "min": 0,
-        "max": 0
-      },
-      "fields": {
-        "background": {
-          "kind": "default_only",
-          "fal_default": "auto"
-        },
-        "enable_safety_checker": {
-          "kind": "default_only",
-          "fal_default": true
-        },
-        "image_size": {
-          "kind": "image_size",
-          "fal_default": "1024x1024"
-        },
-        "num_images": {
-          "kind": "output_count"
-        },
-        "output_format": {
-          "kind": "delivery",
-          "fal_default": "png",
-          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
-        },
-        "prompt": {
-          "kind": "prompt"
-        },
-        "quality": {
-          "kind": "param",
-          "param": "quality",
-          "fal_default": "high"
-        },
-        "sync_mode": {
-          "kind": "delivery",
-          "fal_default": false,
-          "note": "Yir always returns short-lived signed URLs, never data URIs"
-        }
-      },
-      "yir_parameters": {
-        "resolution": {
-          "values": [
-            "1K"
-          ],
-          "default": "1K"
-        },
-        "aspect_ratio": {
-          "values": [
-            "1:1",
-            "2:3",
-            "3:2"
-          ],
-          "default": "1:1"
-        },
-        "quality": {
-          "values": [
-            "low",
-            "medium",
-            "high"
-          ]
-        },
-        "n": {
-          "values": [
-            1
-          ],
-          "default": 1
-        }
-      }
-    },
-    "fal-ai/gpt-image-1.5/edit": {
-      "model": "openai/gpt-image-1.5",
-      "operation": "generate_image",
-      "input_type": "image",
-      "references": {
-        "min": 1,
-        "max": 15
-      },
-      "fields": {
-        "background": {
-          "kind": "default_only",
-          "fal_default": "auto"
-        },
-        "enable_safety_checker": {
-          "kind": "default_only",
-          "fal_default": true
-        },
-        "image_size": {
-          "kind": "image_size",
-          "fal_default": "auto"
-        },
-        "image_urls": {
-          "kind": "reference",
-          "role": "reference_image",
-          "required": true
-        },
-        "input_fidelity": {
-          "kind": "default_only",
-          "fal_default": "high"
-        },
-        "mask_image_url": {
-          "kind": "unsupported",
-          "note": "Yir does not support mask inpainting"
-        },
-        "num_images": {
-          "kind": "output_count"
-        },
-        "output_format": {
-          "kind": "delivery",
-          "fal_default": "png",
-          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
-        },
-        "prompt": {
-          "kind": "prompt"
-        },
-        "quality": {
-          "kind": "param",
-          "param": "quality",
-          "fal_default": "high"
-        },
-        "sync_mode": {
-          "kind": "delivery",
-          "fal_default": false,
-          "note": "Yir always returns short-lived signed URLs, never data URIs"
-        }
-      },
-      "yir_parameters": {
-        "resolution": {
-          "values": [
-            "1K"
-          ],
-          "default": "1K"
-        },
-        "aspect_ratio": {
-          "values": [
-            "1:1",
-            "2:3",
-            "3:2"
-          ],
-          "default": "1:1"
-        },
-        "quality": {
-          "values": [
-            "low",
-            "medium",
-            "high"
-          ]
         },
         "n": {
           "values": [

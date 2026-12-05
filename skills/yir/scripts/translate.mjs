@@ -67,13 +67,13 @@ const matchesSettings = (value, settings) => value !== null && typeof value === 
   Object.entries(value).every(([key, part]) => Object.hasOwn(settings, key) && same(part, settings[key]))
 
 // A K tier is known only when the long edge equals the tier's base edge; other sizes have no equivalent.
-const TIER_BY_LONG_EDGE = { 512: '0.5K', 1024: '1K', 2048: '2K', 4096: '4K' }
+const TIER_BY_LONG_EDGE = { 512: '0.5K', 1024: '1K', 1536: '1.5K', 2048: '2K', 4096: '4K' }
 
 // imageSizeToParameters maps fal image_size (preset, "WxH", "auto", "auto_2K" or {width,height}) to Yir
 // parameters, or returns null. Yir delivers a tier plus aspect ratio; exact pixels depend on the channel.
 function imageSizeToParameters(value, yirParameters, exactSizePresets) {
   if (typeof value === 'string' && !exactSizePresets) {
-    const auto = value.trim().toLowerCase().match(/^auto(?:_(\d+k))?$/)
+    const auto = value.trim().toLowerCase().match(/^auto(?:_(\d+(?:\.\d+)?k))?$/)
     if (auto) {
       const aspect = normalizeValue('aspect_ratio', 'auto', yirParameters.aspect_ratio)
       if (!allowed(yirParameters.aspect_ratio, aspect)) return null
