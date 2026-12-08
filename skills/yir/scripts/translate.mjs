@@ -162,6 +162,11 @@ export function translate(dialect, endpoint, input) {
         }
         const urls = Array.isArray(value) ? value : [value]
         // A source video (fal HappyWan edit/extend video_url) must be the first reference video: Yir edits or extends Video 1.
+        // It is exactly one URL; an empty or multi-item array would let a helper reference video become Video 1.
+        if (field.first && (urls.length !== 1 || typeof urls[0] !== 'string' || !urls[0].trim())) {
+          errors.push({ field: name, reason: 'must be a single non-empty URL (the video to edit or extend)' })
+          break
+        }
         if (field.first) references.unshift(...urls.map(url => ({ role: field.role, url })))
         else for (const url of urls) references.push({ role: field.role, url })
         report.push({ field: name, action: 'mapped', detail: `input.references[].role=${field.role} (${urls.length})` })
