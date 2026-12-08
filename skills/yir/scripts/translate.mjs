@@ -161,7 +161,9 @@ export function translate(dialect, endpoint, input) {
           break
         }
         const urls = Array.isArray(value) ? value : [value]
-        for (const url of urls) references.push({ role: field.role, url })
+        // A source video (fal HappyWan edit/extend video_url) must be the first reference video: Yir edits or extends Video 1.
+        if (field.first) references.unshift(...urls.map(url => ({ role: field.role, url })))
+        else for (const url of urls) references.push({ role: field.role, url })
         report.push({ field: name, action: 'mapped', detail: `input.references[].role=${field.role} (${urls.length})` })
         break
       }

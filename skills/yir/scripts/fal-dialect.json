@@ -2700,7 +2700,8 @@
           "fal_default": "adaptive"
         },
         "audio": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "generate_audio",
           "fal_default": true
         },
         "duration": {
@@ -2812,7 +2813,8 @@
           "fal_default": "adaptive"
         },
         "audio": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "generate_audio",
           "fal_default": true
         },
         "duration": {
@@ -2923,7 +2925,8 @@
           "fal_default": "adaptive"
         },
         "audio": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "generate_audio",
           "fal_default": true
         },
         "duration": {
@@ -3021,7 +3024,8 @@
           "fal_default": "adaptive"
         },
         "audio": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "generate_audio",
           "fal_default": true
         },
         "duration": {
@@ -3133,7 +3137,8 @@
           "fal_default": "adaptive"
         },
         "audio": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "generate_audio",
           "fal_default": true
         },
         "duration": {
@@ -3244,7 +3249,8 @@
           "fal_default": "adaptive"
         },
         "audio": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "generate_audio",
           "fal_default": true
         },
         "duration": {
@@ -13169,6 +13175,1064 @@
           ],
           "default": 1
         }
+      }
+    },
+    "alibaba/happy-wan/text-to-video": {
+      "model": "alibaba/happywan",
+      "operation": "generate_video",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "adaptive"
+        },
+        "audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 5
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1080p"
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 5,
+          "minimum": 2,
+          "maximum": 45
+        },
+        "resolution": {
+          "values": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "adaptive",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "adaptive"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "alibaba/happy-wan/prime/text-to-video": {
+      "model": "alibaba/happywan-prime",
+      "operation": "generate_video",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "adaptive"
+        },
+        "audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 5
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1080p"
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 5,
+          "minimum": 2,
+          "maximum": 45
+        },
+        "resolution": {
+          "values": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "adaptive",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "adaptive"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "alibaba/happy-wan/image-to-video": {
+      "model": "alibaba/happywan",
+      "operation": "generate_video",
+      "input_type": "image",
+      "references": {
+        "min": 1,
+        "max": 2,
+        "by_role": {
+          "first_frame": {
+            "minimum": 0,
+            "maximum": 1
+          },
+          "last_frame": {
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "adaptive"
+        },
+        "audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 5
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "end_image_url": {
+          "kind": "reference",
+          "role": "last_frame",
+          "required": false
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1080p"
+        },
+        "start_image_url": {
+          "kind": "reference",
+          "role": "first_frame",
+          "required": false
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 5,
+          "minimum": 2,
+          "maximum": 45
+        },
+        "resolution": {
+          "values": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "adaptive",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "adaptive"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "alibaba/happy-wan/prime/image-to-video": {
+      "model": "alibaba/happywan-prime",
+      "operation": "generate_video",
+      "input_type": "image",
+      "references": {
+        "min": 1,
+        "max": 2,
+        "by_role": {
+          "first_frame": {
+            "minimum": 0,
+            "maximum": 1
+          },
+          "last_frame": {
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "adaptive"
+        },
+        "audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 5
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "end_image_url": {
+          "kind": "reference",
+          "role": "last_frame",
+          "required": false
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1080p"
+        },
+        "start_image_url": {
+          "kind": "reference",
+          "role": "first_frame",
+          "required": false
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 5,
+          "minimum": 2,
+          "maximum": 45
+        },
+        "resolution": {
+          "values": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "adaptive",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "adaptive"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "alibaba/happy-wan/reference-to-video": {
+      "model": "alibaba/happywan",
+      "operation": "generate_video",
+      "input_type": "reference",
+      "references": {
+        "min": 1,
+        "max": 70,
+        "by_role": {
+          "reference_audio": {
+            "minimum": 0,
+            "maximum": 10
+          },
+          "reference_image": {
+            "minimum": 0,
+            "maximum": 50
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 10
+          }
+        }
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "adaptive"
+        },
+        "audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 5
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "reference_audio_urls": {
+          "kind": "reference",
+          "role": "reference_audio",
+          "required": false
+        },
+        "reference_image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": false
+        },
+        "reference_video_urls": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": false
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1080p"
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "string_values": [
+            "auto"
+          ],
+          "default": 5,
+          "minimum": 2,
+          "maximum": 45
+        },
+        "resolution": {
+          "values": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "adaptive",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "adaptive"
+        },
+        "task_type": {
+          "values": [
+            "auto",
+            "reference",
+            "edit",
+            "extend"
+          ],
+          "default": "auto"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "alibaba/happy-wan/prime/reference-to-video": {
+      "model": "alibaba/happywan-prime",
+      "operation": "generate_video",
+      "input_type": "reference",
+      "references": {
+        "min": 1,
+        "max": 70,
+        "by_role": {
+          "reference_audio": {
+            "minimum": 0,
+            "maximum": 10
+          },
+          "reference_image": {
+            "minimum": 0,
+            "maximum": 50
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 10
+          }
+        }
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "adaptive"
+        },
+        "audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 5
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "reference_audio_urls": {
+          "kind": "reference",
+          "role": "reference_audio",
+          "required": false
+        },
+        "reference_image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": false
+        },
+        "reference_video_urls": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": false
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1080p"
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "string_values": [
+            "auto"
+          ],
+          "default": 5,
+          "minimum": 2,
+          "maximum": 45
+        },
+        "resolution": {
+          "values": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "adaptive",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "adaptive"
+        },
+        "task_type": {
+          "values": [
+            "auto",
+            "reference",
+            "edit",
+            "extend"
+          ],
+          "default": "auto"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "alibaba/happy-wan/edit-video": {
+      "model": "alibaba/happywan",
+      "operation": "generate_video",
+      "input_type": "reference",
+      "references": {
+        "min": 1,
+        "max": 70,
+        "by_role": {
+          "reference_audio": {
+            "minimum": 0,
+            "maximum": 10
+          },
+          "reference_image": {
+            "minimum": 0,
+            "maximum": 50
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 10
+          }
+        }
+      },
+      "fields": {
+        "audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "reference_audio_urls": {
+          "kind": "reference",
+          "role": "reference_audio",
+          "required": false
+        },
+        "reference_image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": false
+        },
+        "reference_video_urls": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": false
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1080p"
+        },
+        "video_url": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": true,
+          "first": true
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "string_values": [
+            "auto"
+          ],
+          "default": 5,
+          "minimum": 2,
+          "maximum": 45
+        },
+        "resolution": {
+          "values": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "adaptive",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "adaptive"
+        },
+        "task_type": {
+          "values": [
+            "auto",
+            "reference",
+            "edit",
+            "extend"
+          ],
+          "default": "auto"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      },
+      "fixed_parameters": {
+        "task_type": "edit",
+        "duration": "auto",
+        "aspect_ratio": "adaptive"
+      }
+    },
+    "alibaba/happy-wan/prime/edit-video": {
+      "model": "alibaba/happywan-prime",
+      "operation": "generate_video",
+      "input_type": "reference",
+      "references": {
+        "min": 1,
+        "max": 70,
+        "by_role": {
+          "reference_audio": {
+            "minimum": 0,
+            "maximum": 10
+          },
+          "reference_image": {
+            "minimum": 0,
+            "maximum": 50
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 10
+          }
+        }
+      },
+      "fields": {
+        "audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "reference_audio_urls": {
+          "kind": "reference",
+          "role": "reference_audio",
+          "required": false
+        },
+        "reference_image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": false
+        },
+        "reference_video_urls": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": false
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1080p"
+        },
+        "video_url": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": true,
+          "first": true
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "string_values": [
+            "auto"
+          ],
+          "default": 5,
+          "minimum": 2,
+          "maximum": 45
+        },
+        "resolution": {
+          "values": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "adaptive",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "adaptive"
+        },
+        "task_type": {
+          "values": [
+            "auto",
+            "reference",
+            "edit",
+            "extend"
+          ],
+          "default": "auto"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      },
+      "fixed_parameters": {
+        "task_type": "edit",
+        "duration": "auto",
+        "aspect_ratio": "adaptive"
+      }
+    },
+    "alibaba/happy-wan/extend-video": {
+      "model": "alibaba/happywan",
+      "operation": "generate_video",
+      "input_type": "reference",
+      "references": {
+        "min": 1,
+        "max": 70,
+        "by_role": {
+          "reference_audio": {
+            "minimum": 0,
+            "maximum": 10
+          },
+          "reference_image": {
+            "minimum": 0,
+            "maximum": 50
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 10
+          }
+        }
+      },
+      "fields": {
+        "audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 5
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "reference_video_urls": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": false
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1080p"
+        },
+        "video_url": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": true,
+          "first": true
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "string_values": [
+            "auto"
+          ],
+          "default": 5,
+          "minimum": 2,
+          "maximum": 45
+        },
+        "resolution": {
+          "values": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "adaptive",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "adaptive"
+        },
+        "task_type": {
+          "values": [
+            "auto",
+            "reference",
+            "edit",
+            "extend"
+          ],
+          "default": "auto"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      },
+      "fixed_parameters": {
+        "task_type": "extend",
+        "aspect_ratio": "adaptive"
+      }
+    },
+    "alibaba/happy-wan/prime/extend-video": {
+      "model": "alibaba/happywan-prime",
+      "operation": "generate_video",
+      "input_type": "reference",
+      "references": {
+        "min": 1,
+        "max": 70,
+        "by_role": {
+          "reference_audio": {
+            "minimum": 0,
+            "maximum": 10
+          },
+          "reference_image": {
+            "minimum": 0,
+            "maximum": 50
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 10
+          }
+        }
+      },
+      "fields": {
+        "audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 5
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "reference_video_urls": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": false
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1080p"
+        },
+        "video_url": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": true,
+          "first": true
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "string_values": [
+            "auto"
+          ],
+          "default": 5,
+          "minimum": 2,
+          "maximum": 45
+        },
+        "resolution": {
+          "values": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "adaptive",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "adaptive"
+        },
+        "task_type": {
+          "values": [
+            "auto",
+            "reference",
+            "edit",
+            "extend"
+          ],
+          "default": "auto"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      },
+      "fixed_parameters": {
+        "task_type": "extend",
+        "aspect_ratio": "adaptive"
       }
     }
   }
