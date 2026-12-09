@@ -4,6 +4,8 @@ import { parseArgs } from 'node:util';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
+const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
+
 export async function runAccount(args, { env = process.env, fetch: fetchFn = globalThis.fetch } = {}) {
   const { positionals, values } = parseArgs({ args, allowPositionals: true, options: {
     id: { type: 'string' }, json: { type: 'string' }, query: { type: 'string' }, write: { type: 'boolean' }, help: { type: 'boolean' },
@@ -25,8 +27,12 @@ export async function runAccount(args, { env = process.env, fetch: fetchFn = glo
   if (template.includes(':id') && !/^[1-9]\d{0,18}$/.test(values.id ?? '')) throw new Error('account_id_invalid');
   const key = env.YIR_ACCOUNT_API_KEY;
   if (!key?.startsWith('yir_ak_') || /\s/.test(key)) throw new Error('YIR_ACCOUNT_API_KEY_required');
-  const base = new URL(env.YIR_ACCOUNT_BASE_URL || 'https://api.yir.ai/account/v1');
-  if (!['https:','http:'].includes(base.protocol) || base.username || base.password || base.search || base.hash) throw new Error('account_base_url_invalid');
+  const rawBase = env.YIR_ACCOUNT_BASE_URL || 'https://api.yir.ai/account/v1';
+  let base;
+  try { base = new URL(rawBase); } catch { throw new Error('account_base_url_invalid'); }
+  // The Account Key is sent to this host: https only, plain http only for a local server.
+  if (base.protocol !== 'https:' && !(base.protocol === 'http:' && LOOPBACK.has(base.hostname))) throw new Error('YIR_ACCOUNT_BASE_URL_must_use_https_except_localhost');
+  if (base.username || base.password || /[?#]/.test(rawBase)) throw new Error('account_base_url_invalid');
   const url = new URL(base.href.replace(/\/$/, '') + template.replace(':id', values.id));
   if (values.query) {
     const query = JSON.parse(values.query);

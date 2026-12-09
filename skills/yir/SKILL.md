@@ -24,7 +24,7 @@ Use **Gateway Key** (`YIR_API_KEY`, `yir_sk_`) for generation commands. Use a se
 - Change settings only when requested by the user. Read the target first and use its exact ID. Write the intended patch to a local JSON file, then run `node scripts/account.mjs routing update --id ID --json patch.json --write`. The flag is an execution safeguard, not a substitute for user authorization.
 - Other supported resources: `alerts get|update` and `low-balance-alert get|update`. Webhooks support `list|get|create|update|delete|deliveries`. Routing supports `list|create|update|archive`.
 - The account script does not retry writes. If a create result is uncertain, list resources before retrying. Never automatically raise budgets, create/reveal/rotate/revoke keys, change identity or initiate payments; these remain Console sign-in operations.
-- Account data may be private. Summarize the requested findings; do not publish raw logs or keys. `YIR_ACCOUNT_BASE_URL` overrides only the Account API endpoint; gateway environment variables are not used.
+- Account data may be private. Summarize the requested findings; do not publish raw logs or keys. `YIR_ACCOUNT_BASE_URL` overrides only the Account API endpoint; gateway environment variables are not used. Like `YIR_BASE_URL` for generation, it must be `https://`; plain `http://` is accepted only for `localhost`, `127.0.0.1` or `[::1]`, because the key is sent to it.
 
 ## Workflow
 
@@ -39,7 +39,7 @@ Use **Gateway Key** (`YIR_API_KEY`, `yir_sk_`) for generation commands. Use a se
 3. **Quote before every job and get the user's OK**: `node scripts/yir.mjs quote image|video|audio|3d <same options as the job>`. It creates no Job and charges nothing. Check `supply.available` and `expected_amount` (USD; it includes reference-image input charges, fall back to `price.amount` when absent). Before submitting, tell the user in one line the model and spec, the Yir price, and, when `vs_official` is present, the official price (prefix `≈` when `official_is_estimate`) and the saving in USD and percent, e.g. `GPT Image 2 · 1K 16:9: $0.0085 (official ≈ $0.032, you save $0.024 / 74%). Generate?`. When `vs_official` is null, say the official price is not available; never invent one. Submit only after the user agrees, passing the agreed amount as `--max-cost` with a little headroom. Skip the question only when the user has already approved a budget that covers this job; still mention the price and saving. Quote does not download URL references: with a URL reference video or audio, an available quote can have no amount (`complete_price_unavailable`). For the exact price, download the file and pass it as a local path, which the script uploads.
 4. **Submit.** The script polls until the Job is terminal, downloads results to `--out` (default `./yir-output`) and prints a JSON summary with local `files[].path`, `charged_usd` and `final_provider`. Show the user the local paths.
 
-Give results meaningful names with `--name` (e.g. `--name hero-desktop`). Every saved result gets a `<name>.json` sidecar with the prompt, parameters, references, channel, Job ID and charge, so the asset can be reproduced or credited later. Keep it next to the file.
+Give results meaningful names with `--name` (e.g. `--name hero-desktop`). Generation and batch commands write a `<name>.json` sidecar with the prompt, parameters, references, channel, Job ID and charge, so the asset can be reproduced or credited later. `job <id> --download` can save the result again, but cannot reconstruct the original request: its sidecar has only the Job's own fields (model, channel, charge, files). Keep the sidecar next to the file.
 
 ## Many assets at once (pages, decks, articles)
 
@@ -240,7 +240,7 @@ Use this when the user wants existing fal code moved to Yir: `fal_client.subscri
 
 For file-upload replay errors: a failed upload returns non-retryable `400 YIR_INVALID_REQUEST`; an expired file returns `410 YIR_FILE_EXPIRED`. Create a new upload with a new idempotency key. Keep the same key for transient errors (`retryable: true`), including planning in progress.
 
-Failures print `{"error": {code, message, action, retryable, request_id}, "hint": ...}` and exit 1; usage errors exit 2 with a message naming the bad option or allowed values.
+API failures print `{"error": {code, message, action, retryable, request_id}, "hint": ...}` and exit 1; local failures (upload, download, files) print `error: ...` to stderr and exit 1. A Job that succeeded but saved no result file (the result expired or was removed) also exits 1, with a `message` in the summary; do not resubmit without asking, since that bills a new Job. Usage and configuration errors (a missing `YIR_API_KEY`, an unexpected extra argument, an invalid `--timeout`) exit 2 with a message naming the problem. `batch` differs: plan problems found while quoting (including API errors on a quote) are listed on stderr and exit 2 before anything is submitted; once jobs run, each job's failure is in `jobs[].error` of the stdout summary and the batch exits 1 (3 if a job is still running).
 
 - `YIR_INSUFFICIENT_BALANCE` or action `add_funds`: ask the user to top up in the Yir Console at https://yir.ai. Do not retry.
 - `YIR_SPEND_LIMIT_EXCEEDED`: the API Key's monthly limit is reached; the user can raise it in the Console.

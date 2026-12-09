@@ -70,6 +70,13 @@ const result = translate(dialect, endpoint, body)
 if (quote && result.ok) {
   const key = process.env.YIR_API_KEY
   if (!key) usage('--quote needs YIR_API_KEY')
+  // The API Key goes to YIR_BASE_URL: https only, plain http only for a local gateway.
+  let base
+  try { base = new URL(BASE_URL) } catch { usage('YIR_BASE_URL is not a valid URL; expected e.g. https://gateway.yir.ai') }
+  if (base.protocol !== 'https:' && !(base.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(base.hostname))) {
+    usage(`YIR_BASE_URL must use https:// (plain http:// is allowed only for localhost, 127.0.0.1 or [::1]); got ${base.protocol}//${base.host}`)
+  }
+  if (base.username || base.password || /[?#]/.test(BASE_URL)) usage('YIR_BASE_URL must not contain credentials, a query or a fragment')
   const quotePath = QUOTE_PATHS.get(dialect.endpoints[endpoint].operation)
   if (!quotePath) usage(`--quote does not support this endpoint's operation: ${endpoint}`)
   const response = await fetch(`${BASE_URL}${quotePath}`, {

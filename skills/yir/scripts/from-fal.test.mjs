@@ -68,3 +68,23 @@ test('quotes each translated operation on its own route', async t => {
   assert.equal(out.errors[0].field, 'voice_setting');
   assert.equal(requests.length, 3);
 });
+
+test('--quote sends the API Key only over https, or plain http to localhost', async t => {
+  let requests = 0;
+  const server = createServer((req, res) => { requests++; res.writeHead(200, { 'content-type': 'application/json' }); res.end('{"supply":{"available":true},"expected_amount":"0.01"}'); });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const body = JSON.stringify({ prompt: 'A red balloon', aspect_ratio: '1:1' });
+  for (const base of ['http://example.invalid', `http://127.0.0.2:${server.address().port}`, 'not a url', 'https://user:pw@example.invalid', 'https://example.invalid/v?', 'https://example.invalid/v#']) {
+    const { code, err } = await run(['meta/muse-image/text-to-image', '--json', body, '--quote'], { ...process.env, YIR_API_KEY: 'fixture-key', YIR_BASE_URL: base });
+    assert.equal(code, 2, base);
+    assert.match(err, /YIR_BASE_URL/);
+  }
+  assert.equal(requests, 0);
+  // Without --quote nothing is sent, so the base URL is not checked.
+  assert.equal((await run(['meta/muse-image/text-to-image', '--json', body], { ...process.env, YIR_BASE_URL: 'http://example.invalid' })).code, 0);
+  const { code } = await run(['meta/muse-image/text-to-image', '--json', body, '--quote'], { ...process.env, YIR_API_KEY: 'fixture-key', YIR_BASE_URL: `http://localhost:${server.address().port}` });
+  assert.equal(code, 0);
+  assert.equal(requests, 1);
+});
