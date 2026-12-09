@@ -10220,6 +10220,235 @@
         }
       }
     },
+    "google/nano-banana-3": {
+      "model": "google/nano-banana-3",
+      "operation": "generate_image",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "auto"
+        },
+        "background": {
+          "kind": "default_only",
+          "fal_default": "auto"
+        },
+        "enable_image_search": {
+          "kind": "default_only",
+          "fal_default": false
+        },
+        "enable_web_search": {
+          "kind": "default_only",
+          "fal_default": false
+        },
+        "limit_generations": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "num_images": {
+          "kind": "output_count"
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "png",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1K"
+        },
+        "safety_tolerance": {
+          "kind": "default_only",
+          "fal_default": "4"
+        },
+        "seed": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "sync_mode": {
+          "kind": "delivery",
+          "fal_default": false,
+          "note": "Yir always returns short-lived signed URLs, never data URIs"
+        },
+        "system_prompt": {
+          "kind": "default_only",
+          "fal_default": ""
+        },
+        "thinking_level": {
+          "kind": "default_only",
+          "fal_default": "medium"
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "1K",
+            "2K",
+            "4K",
+            "8K"
+          ],
+          "default": "1K"
+        },
+        "aspect_ratio": {
+          "values": [
+            "auto",
+            "21:9",
+            "16:9",
+            "3:2",
+            "4:3",
+            "5:4",
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:1",
+            "1:4",
+            "8:1",
+            "1:8"
+          ],
+          "default": "auto"
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "google/nano-banana-3/edit": {
+      "model": "google/nano-banana-3",
+      "operation": "generate_image",
+      "input_type": "image",
+      "references": {
+        "min": 1,
+        "max": 14
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "auto"
+        },
+        "background": {
+          "kind": "default_only",
+          "fal_default": "auto"
+        },
+        "enable_image_search": {
+          "kind": "default_only",
+          "fal_default": false
+        },
+        "enable_web_search": {
+          "kind": "default_only",
+          "fal_default": false
+        },
+        "image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": false
+        },
+        "limit_generations": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "mask_url": {
+          "kind": "unsupported",
+          "note": "Yir does not support mask inpainting"
+        },
+        "num_images": {
+          "kind": "output_count"
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "png",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "pdf_url": {
+          "kind": "unsupported",
+          "note": "Yir does not accept PDF input"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1K"
+        },
+        "safety_tolerance": {
+          "kind": "default_only",
+          "fal_default": "4"
+        },
+        "seed": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "sync_mode": {
+          "kind": "delivery",
+          "fal_default": false,
+          "note": "Yir always returns short-lived signed URLs, never data URIs"
+        },
+        "system_prompt": {
+          "kind": "default_only",
+          "fal_default": ""
+        },
+        "thinking_level": {
+          "kind": "default_only",
+          "fal_default": "medium"
+        },
+        "video_url": {
+          "kind": "unsupported",
+          "note": "Yir google/nano-banana-3 image mode does not accept reference_video files"
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "1K",
+            "2K",
+            "4K",
+            "8K"
+          ],
+          "default": "1K"
+        },
+        "aspect_ratio": {
+          "values": [
+            "auto",
+            "21:9",
+            "16:9",
+            "3:2",
+            "4:3",
+            "5:4",
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:1",
+            "1:4",
+            "8:1",
+            "1:8"
+          ],
+          "default": "auto"
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
     "heygen/heygen-video/image-to-video": {
       "model": "heygen/heygen-video-1",
       "operation": "generate_video",
