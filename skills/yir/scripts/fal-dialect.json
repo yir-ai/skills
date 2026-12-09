@@ -10318,6 +10318,11 @@
           ],
           "default": "auto"
         },
+        "output_format": {
+          "values": [
+            "svg"
+          ]
+        },
         "background": {
           "values": [
             "auto",
@@ -10464,6 +10469,11 @@
             "1:8"
           ],
           "default": "auto"
+        },
+        "output_format": {
+          "values": [
+            "svg"
+          ]
         },
         "background": {
           "values": [
