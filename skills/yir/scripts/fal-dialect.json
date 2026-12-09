@@ -10318,6 +10318,14 @@
           ],
           "default": "auto"
         },
+        "background": {
+          "values": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "default": "auto"
+        },
         "n": {
           "values": [
             1
@@ -10332,7 +10340,17 @@
       "input_type": "image",
       "references": {
         "min": 1,
-        "max": 14
+        "max": 15,
+        "by_role": {
+          "mask": {
+            "minimum": 0,
+            "maximum": 1
+          },
+          "reference_image": {
+            "minimum": 1,
+            "maximum": 14
+          }
+        }
       },
       "fields": {
         "aspect_ratio": {
@@ -10362,8 +10380,9 @@
           "fal_default": true
         },
         "mask_url": {
-          "kind": "unsupported",
-          "note": "Yir does not support mask inpainting"
+          "kind": "reference",
+          "role": "mask",
+          "required": false
         },
         "num_images": {
           "kind": "output_count"
@@ -10438,6 +10457,14 @@
             "1:4",
             "8:1",
             "1:8"
+          ],
+          "default": "auto"
+        },
+        "background": {
+          "values": [
+            "auto",
+            "opaque",
+            "transparent"
           ],
           "default": "auto"
         },
@@ -11662,7 +11689,7 @@
         },
         "mask_url": {
           "kind": "unsupported",
-          "note": "Yir does not support mask inpainting"
+          "note": "Yir openai/gpt-image-2.5-flare image mode does not accept mask files"
         },
         "num_images": {
           "kind": "output_count"
@@ -11859,7 +11886,7 @@
         },
         "mask_url": {
           "kind": "unsupported",
-          "note": "Yir does not support mask inpainting"
+          "note": "Yir openai/gpt-image-2.5-sunburst image mode does not accept mask files"
         },
         "num_images": {
           "kind": "output_count"
@@ -12056,7 +12083,7 @@
         },
         "mask_url": {
           "kind": "unsupported",
-          "note": "Yir does not support mask inpainting"
+          "note": "Yir openai/gpt-image-2 image mode does not accept mask files"
         },
         "num_images": {
           "kind": "output_count"

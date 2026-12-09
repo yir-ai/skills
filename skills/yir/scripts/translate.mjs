@@ -267,6 +267,8 @@ export function translate(dialect, endpoint, input) {
   }
 
   // Check input file counts (total and per role) before submitting, so Yir does not reject later.
+  // A mask (fal mask_url) applies to the first reference image, so Yir needs it after the images.
+  references.sort((a, b) => (a.role === 'mask') - (b.role === 'mask'))
   const limits = entry.references ?? { min: 0, max: 0 }
   if (references.length < limits.min || references.length > limits.max) {
     errors.push({ field: '(references)', reason: `Yir ${entry.model} ${entry.input_type} mode takes ${limits.min}–${limits.max} input files; the request has ${references.length}` })
