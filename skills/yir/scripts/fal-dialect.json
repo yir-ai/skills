@@ -5498,8 +5498,8 @@
         "image_size": {
           "kind": "image_size",
           "fal_default": {
-            "height": 2048,
-            "width": 2048
+            "width": 2048,
+            "height": 2048
           }
         },
         "image_urls": {
@@ -5573,8 +5573,8 @@
         "image_size": {
           "kind": "image_size",
           "fal_default": {
-            "height": 2048,
-            "width": 2048
+            "width": 2048,
+            "height": 2048
           }
         },
         "max_images": {
@@ -10284,7 +10284,8 @@
           "fal_default": ""
         },
         "thinking_level": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "thinking_level",
           "fal_default": "medium"
         }
       },
@@ -10330,6 +10331,14 @@
             "transparent"
           ],
           "default": "auto"
+        },
+        "thinking_level": {
+          "values": [
+            "minimal",
+            "medium",
+            "high"
+          ],
+          "default": "medium"
         },
         "n": {
           "values": [
@@ -10431,7 +10440,8 @@
           "fal_default": ""
         },
         "thinking_level": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "thinking_level",
           "fal_default": "medium"
         },
         "video_url": {
@@ -10483,11 +10493,64 @@
           ],
           "default": "auto"
         },
+        "thinking_level": {
+          "values": [
+            "minimal",
+            "medium",
+            "high"
+          ],
+          "default": "medium"
+        },
         "n": {
           "values": [
             1
           ],
           "default": 1
+        }
+      }
+    },
+    "google/nano-banana-3/upsample": {
+      "model": "google/nano-banana-3",
+      "operation": "generate_image",
+      "input_type": "upscale",
+      "references": {
+        "min": 1,
+        "max": 14
+      },
+      "fields": {
+        "image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": true
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "png",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "2K"
+        },
+        "safety_tolerance": {
+          "kind": "default_only",
+          "fal_default": "4"
+        },
+        "sync_mode": {
+          "kind": "delivery",
+          "fal_default": false,
+          "note": "Yir always returns short-lived signed URLs, never data URIs"
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "2K",
+            "4K",
+            "8K"
+          ],
+          "default": "2K"
         }
       }
     },

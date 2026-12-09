@@ -77,6 +77,8 @@ Generation options:
                             3d: one reference_image=PATH|URL (image-to-3D), or front_view plus
                             at least one of left_view, back_view, right_view (multiview); no prompt.
                             Local files are uploaded through the Files API first.
+  --upscale                 Image: enlarge 1-14 --image inputs, one output each, no --prompt
+                            (models whose \`model <id>\` lists the upscale input mode; -p resolution=2K|4K|8K).
   --lyrics TEXT             Music: song lyrics (lines separated by newlines, [Verse]/[Chorus] tags allowed)
   --lyrics-file PATH        Music: read the lyrics from a UTF-8 text file
                             Vocal music needs lyrics unless lyrics_optimizer=true writes them;
@@ -362,10 +364,17 @@ async function buildRequest(operation, values, params = parseParams(values.param
   const refs = parseRefs(operation, values);
   const layers = operation === "generate_image" && params.max_images !== undefined;
   if (layers && (refs.length !== 1 || refs[0].role !== "reference_image")) throw new UsageError("layer decomposition requires exactly one reference image");
-  const mode = layers ? "layer_decomposition" : inputMode(operation, refs);
+  // Upscale (e.g. google/nano-banana-3): 1-14 images, one larger image per input, no prompt.
+  const upscale = values.upscale === true;
+  if (upscale) {
+    if (operation !== "generate_image") throw new UsageError("--upscale is for image jobs");
+    if (values.prompt !== undefined) throw new UsageError("--upscale takes no --prompt; it enlarges the images as they are");
+    if (!refs.length || refs.length > 14 || refs.some(r => r.role !== "reference_image")) throw new UsageError("--upscale takes 1-14 images (--image or --ref reference_image=...)");
+  }
+  const mode = upscale ? "upscale" : layers ? "layer_decomposition" : inputMode(operation, refs);
   const imageTo3D = operation === "generate_3d" && mode !== "text";
   if (imageTo3D && values.prompt !== undefined) throw new UsageError(`3d ${mode} input takes no --prompt; the picture${mode === "multiview" ? "s describe" : " describes"} the object`);
-  if ((!values.prompt || !values.prompt.trim()) && (operation !== "generate_video" || mode !== "image") && !imageTo3D && !layers) throw new UsageError("--prompt is required");
+  if ((!values.prompt || !values.prompt.trim()) && (operation !== "generate_video" || mode !== "image") && !imageTo3D && !layers && !upscale) throw new UsageError("--prompt is required");
   params = with3DFlags(operation, values, params);
   if (values.duration !== undefined) {
     if (params.duration !== undefined) throw new UsageError("use --duration or -p duration=, not both");
@@ -608,7 +617,8 @@ function pendingPath(kind, values) {
   const id = JSON.stringify([kind, values.model, values.prompt, parseParams(values.param), refs, values.routing ?? null, values["max-cost"] ?? null, values.name ?? null,
     ...(values.duration !== undefined ? [values.duration] : []),
     ...(kind === "music" ? [values.lyrics ?? null, values["lyrics-file"] === undefined ? null : resolve(values["lyrics-file"])] : []),
-    ...(kind === "3d" ? Object.keys(FLAGS_3D).map(k => values[k] ?? null) : [])]);
+    ...(kind === "3d" ? Object.keys(FLAGS_3D).map(k => values[k] ?? null) : []),
+    ...(values.upscale ? ["upscale"] : [])]);
   return resolve(join(values.out || "yir-output", PENDING_DIR, `${createHash("sha256").update(id).digest("hex").slice(0, 32)}.json`));
 }
 
@@ -680,7 +690,7 @@ async function cmdCancel(id) {
   return 0;
 }
 
-// Batch plan: {"defaults": {...}, "jobs": [{name, type, model, prompt, lyrics, lyrics_file, duration, params, image, refs, routing, max_cost}]}
+// Batch plan: {"defaults": {...}, "jobs": [{name, type, model, prompt, lyrics, lyrics_file, duration, params, image, refs, upscale, routing, max_cost}]}
 // or a bare array of jobs. Each job's fields override defaults; params are merged.
 // Local reference paths resolve against the plan file's folder.
 async function loadPlan(file) {
@@ -705,6 +715,7 @@ async function loadPlan(file) {
       image: [].concat(job.image || []).map(local),
       ref: [].concat(job.refs || []).map(r => { const k = String(r).indexOf("="); return k > 0 ? `${r.slice(0, k)}=${local(r.slice(k + 1))}` : r; }),
       routing: job.routing === undefined ? undefined : JSON.stringify(job.routing),
+      upscale: job.upscale === true ? true : undefined,
     };
     if (job.max_cost !== undefined && !/^\d+(\.\d+)?$/.test(String(job.max_cost))) throw new UsageError(`${where}: max_cost must be a decimal USD amount`);
     return { name: job.name, kind: kindOf(job.type), values, params: job.params, maxCost: job.max_cost === undefined ? undefined : String(job.max_cost) };
@@ -959,6 +970,7 @@ async function main(argv) {
       wait: { type: "boolean" }, download: { type: "boolean" }, type: { type: "string" }, json: { type: "boolean" },
       name: { type: "string" }, "max-total": { type: "string" }, concurrency: { type: "string" },
       "dry-run": { type: "boolean" }, "retry-failed": { type: "boolean" },
+      upscale: { type: "boolean" },
       texture: { type: "string" }, pbr: { type: "boolean" }, "face-limit": { type: "string" }, topology: { type: "string" },
     },
   });

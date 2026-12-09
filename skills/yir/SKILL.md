@@ -82,6 +82,12 @@ node scripts/yir.mjs image -m openai/gpt-image-2 --prompt "make the sky stormy" 
 node scripts/yir.mjs quote image -m bytedance/seedream-5.5 --image ./poster.png -p resolution=1K -p max_images=6
 node scripts/yir.mjs image -m bytedance/seedream-5.5 --image ./poster.png -p resolution=1K -p max_images=6 --max-cost <approved-USD>
 
+# Nano Banana 3 upscale: 1-14 images, one larger image each, no prompt (2K, 4K or 8K)
+node scripts/yir.mjs image -m google/nano-banana-3 --upscale --image ./a.png --image ./b.png -p resolution=4K --max-cost <approved-USD>
+
+# Nano Banana 3 cutout: edit with a transparent background; -p thinking_level=high for busy scenes
+node scripts/yir.mjs image -m google/nano-banana-3 --prompt "keep only the red mug, everything else transparent" --image ./photo.png -p background=transparent -p thinking_level=high
+
 # Animated GIF (text or reference images) or vector SVG (text only), GPT Image 2.6
 node scripts/yir.mjs image -m openai/gpt-image-2.6-flare --prompt "..." -p output_format=gif -p frame_count=8 -p frame_duration_ms=120 -p quality=low
 node scripts/yir.mjs image -m openai/gpt-image-2.6-flare --prompt "she waves, then returns to the first pose, seamless loop" --image ./photo.png -p output_format=gif -p frame_count=8 -p quality=low

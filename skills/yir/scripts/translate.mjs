@@ -278,6 +278,10 @@ export function translate(dialect, endpoint, input) {
       errors.push({ field: '(references)', reason: `${ref.role} must be a public HTTPS URL; upload the file through the Yir Files API and pass its file_id instead` })
     }
   }
+  // Upscale returns one image per input, in order; Yir rejects the same image twice instead of merging it.
+  if (entry.input_type === 'upscale' && new Set(references.map(r => r.url)).size !== references.length) {
+    errors.push({ field: '(references)', reason: 'upscale takes each image once; remove the repeated image_urls entry' })
+  }
   const limits = entry.references ?? { min: 0, max: 0 }
   if (references.length < limits.min || references.length > limits.max) {
     errors.push({ field: '(references)', reason: `Yir ${entry.model} ${entry.input_type} mode takes ${limits.min}–${limits.max} input files; the request has ${references.length}` })
