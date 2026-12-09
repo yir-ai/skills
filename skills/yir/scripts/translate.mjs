@@ -269,6 +269,15 @@ export function translate(dialect, endpoint, input) {
   // Check input file counts (total and per role) before submitting, so Yir does not reject later.
   // A mask (fal mask_url) applies to the first reference image, so Yir needs it after the images.
   references.sort((a, b) => (a.role === 'mask') - (b.role === 'mask'))
+  if (references.some(r => r.role === 'mask') && !references.some(r => r.role === 'reference_image')) {
+    errors.push({ field: '(references)', reason: 'a mask applies to the first reference image; add image_urls with the image to edit' })
+  }
+  // Yir fetches only public HTTPS URLs; fal also takes http:// and data: URIs.
+  for (const ref of references) {
+    if (typeof ref.url !== 'string' || !/^https:\/\//i.test(ref.url.trim())) {
+      errors.push({ field: '(references)', reason: `${ref.role} must be a public HTTPS URL; upload the file through the Yir Files API and pass its file_id instead` })
+    }
+  }
   const limits = entry.references ?? { min: 0, max: 0 }
   if (references.length < limits.min || references.length > limits.max) {
     errors.push({ field: '(references)', reason: `Yir ${entry.model} ${entry.input_type} mode takes ${limits.min}–${limits.max} input files; the request has ${references.length}` })

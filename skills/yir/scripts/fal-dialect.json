@@ -10340,15 +10340,19 @@
       "input_type": "image",
       "references": {
         "min": 1,
-        "max": 15,
+        "max": 16,
         "by_role": {
           "mask": {
             "minimum": 0,
             "maximum": 1
           },
           "reference_image": {
-            "minimum": 1,
+            "minimum": 0,
             "maximum": 14
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 1
           }
         }
       },
@@ -10426,8 +10430,9 @@
           "fal_default": "medium"
         },
         "video_url": {
-          "kind": "unsupported",
-          "note": "Yir google/nano-banana-3 image mode does not accept reference_video files"
+          "kind": "reference",
+          "role": "reference_video",
+          "required": false
         }
       },
       "yir_parameters": {
