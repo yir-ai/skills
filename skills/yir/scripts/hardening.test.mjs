@@ -20,7 +20,7 @@ async function gateway(t) {
   import {appendFile} from 'node:fs/promises';
   globalThis.fetch = async (url, opts={}) => {
     const u = new URL(url); const p = u.pathname;
-    await appendFile(process.env.CALLS, JSON.stringify({url: String(url), auth: opts.headers?.Authorization ?? null})+'\\n');
+    await appendFile(process.env.CALLS, JSON.stringify({url: String(url), auth: opts.headers?.Authorization ?? null, idem: opts.headers?.['Idempotency-Key'] ?? null})+'\\n');
     let data;
     if (p === '/v1/models') data = {models: []};
     else if (p.includes('/models/')) data = {operations:[{operation:'generate_image',input_modes:['text'],parameters:[]}]};
@@ -146,15 +146,23 @@ test('a damaged pending record stops the command instead of submitting a second 
   assert.equal(await readFile(record, 'utf8'), '{"idempotency_key": "abc", "bo', 'the damaged record is kept for inspection');
 });
 
-test('concurrent runs of the same command never collide on the pending record', async t => {
+test('concurrent runs of the same command share one Idempotency-Key and never collide on the pending record', async t => {
   const g = await gateway(t);
   const out = join(g.dir, 'concurrent');
   const args = ['image', '-m', 'test/image', '--prompt', 'cat', '--out', out, '--no-wait'];
-  const runs = await Promise.all(Array.from({ length: 6 }, () => g.run(args)));
-  // A later run may resume an earlier run's Job; what matters here is that no write of the record fails.
-  for (const r of runs) assert.doesNotMatch(r.stderr ?? '', /ENOENT|EPERM|EACCES|EBUSY|rename/, r.stderr);
+  // All runs log to one file the runner does not clear, so every request is kept.
+  const calls = join(g.dir, 'concurrent-calls');
+  const runs = await Promise.all(Array.from({ length: 6 }, () => g.run(args, { CALLS: calls })));
+  for (const r of runs) {
+    assert.equal(r.code, 0, r.stderr);
+    assert.doesNotMatch(r.stderr ?? '', /ENOENT|EPERM|EACCES|EBUSY|rename|cannot read/, r.stderr);
+  }
   const names = await readdir(join(out, '.yir-pending')).catch(() => []);
   assert.deepEqual(names.filter(n => n.endsWith('.tmp')), [], 'no temporary file is left behind');
+  // Whichever run saved its record first, every submit carries that one Idempotency-Key, so the gateway makes one Job.
+  const submits = (await readFile(calls, 'utf8')).trim().split('\n').map(JSON.parse).filter(c => c.url.endsWith('/generations'));
+  assert.ok(submits.length >= 1);
+  assert.equal(new Set(submits.map(c => c.idem)).size, 1, 'all submits share one Idempotency-Key');
 });
 
 test('YIR_ACCOUNT_RESTRICTED hint matches SKILL.md: reserved, do not retry', async t => {
