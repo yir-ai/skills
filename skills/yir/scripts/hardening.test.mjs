@@ -24,6 +24,7 @@ async function gateway(t) {
     let data;
     if (p === '/v1/models') data = {models: []};
     else if (p.includes('/models/')) data = {operations:[{operation:'generate_image',input_modes:['text'],parameters:[]}]};
+    else if (p.endsWith('/generations') && process.env.SUBMIT_ERROR) return new Response(JSON.stringify({error:{code:process.env.SUBMIT_ERROR, message:'mock rejection', action:'contact_support', retryable:false}}), {status:403});
     else if (p.endsWith('/generations')) data = {id:'7', status:'queued'};
     else if (p.endsWith('/status')) data = {status:'succeeded'};
     else if (p.startsWith('/v1/jobs/')) {
@@ -143,6 +144,29 @@ test('a damaged pending record stops the command instead of submitting a second 
   assert.match(again.stderr, /cannot read pending record .*it may belong to a submitted Job/);
   assert.deepEqual(again.calls.filter(c => c.url.endsWith('/generations')), [], 'no second submit');
   assert.equal(await readFile(record, 'utf8'), '{"idempotency_key": "abc", "bo', 'the damaged record is kept for inspection');
+});
+
+test('concurrent runs of the same command never collide on the pending record', async t => {
+  const g = await gateway(t);
+  const out = join(g.dir, 'concurrent');
+  const args = ['image', '-m', 'test/image', '--prompt', 'cat', '--out', out, '--no-wait'];
+  const runs = await Promise.all(Array.from({ length: 6 }, () => g.run(args)));
+  // A later run may resume an earlier run's Job; what matters here is that no write of the record fails.
+  for (const r of runs) assert.doesNotMatch(r.stderr ?? '', /ENOENT|EPERM|EACCES|EBUSY|rename/, r.stderr);
+  const names = await readdir(join(out, '.yir-pending')).catch(() => []);
+  assert.deepEqual(names.filter(n => n.endsWith('.tmp')), [], 'no temporary file is left behind');
+});
+
+test('YIR_ACCOUNT_RESTRICTED hint matches SKILL.md: reserved, do not retry', async t => {
+  const g = await gateway(t);
+  const r = await g.run(['image', '-m', 'test/image', '--prompt', 'cat', '--out', join(g.dir, 'restricted')], { SUBMIT_ERROR: 'YIR_ACCOUNT_RESTRICTED' });
+  assert.equal(r.code, 1);
+  const out = JSON.parse(r.stdout);
+  assert.equal(out.error.code, 'YIR_ACCOUNT_RESTRICTED');
+  assert.match(out.hint, /^Reserved and not currently returned; content safety rejections fail only that Job\. Do not retry/);
+  assert.doesNotMatch(out.hint, /paused/);
+  const skill = await readFile(fileURLToPath(new URL('../SKILL.md', import.meta.url)), 'utf8');
+  assert.match(skill, /`YIR_ACCOUNT_RESTRICTED`: reserved and not currently returned; content safety rejections fail only that Job/);
 });
 
 test('help states which commands write a full sidecar and how failures are reported', async () => {
