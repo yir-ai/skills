@@ -125,6 +125,26 @@ test('a succeeded Job that saves no result file exits 1 with the reason', async 
   assert.match(summary.files[0].path, /cat\.png$/);
 });
 
+test('a damaged pending record stops the command instead of submitting a second paid Job', async t => {
+  const g = await gateway(t);
+  const out = join(g.dir, 'pending');
+  const args = ['image', '-m', 'test/image', '--prompt', 'cat', '--out', out, '--no-wait'];
+  const first = await g.run(args);
+  assert.equal(first.code, 0, first.stderr);
+  // The record is written through a temporary file and renamed, so only the final record remains.
+  const names = await readdir(join(out, '.yir-pending'));
+  assert.equal(names.length, 1);
+  assert.match(names[0], /^[0-9a-f]{32}\.json$/);
+  const record = join(out, '.yir-pending', names[0]);
+  assert.equal(JSON.parse(await readFile(record, 'utf8')).job_id, '7');
+  await writeFile(record, '{"idempotency_key": "abc", "bo');
+  const again = await g.run(args);
+  assert.equal(again.code, 2);
+  assert.match(again.stderr, /cannot read pending record .*it may belong to a submitted Job/);
+  assert.deepEqual(again.calls.filter(c => c.url.endsWith('/generations')), [], 'no second submit');
+  assert.equal(await readFile(record, 'utf8'), '{"idempotency_key": "abc", "bo', 'the damaged record is kept for inspection');
+});
+
 test('help states which commands write a full sidecar and how failures are reported', async () => {
   const { stdout } = await exec(process.execPath, [script, '--help']);
   assert.match(stdout, /Generation and batch commands write a <name>\.json sidecar/);
