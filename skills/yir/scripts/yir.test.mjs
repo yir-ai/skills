@@ -408,3 +408,11 @@ test('3d batch quotes and submits on the 3d endpoints; models --type 3d lists 3D
  const m=await exec(process.execPath,['--import',pathToFileURL(join(f.dir,'mock.mjs')).href,script,'models','--type','3d'],{env:{...process.env,YIR_API_KEY:'mock',YIR_BASE_URL:'https://mock'}});
  assert.match(m.stdout,/test\/mesh\t3d\[image,multiview,text\]/); assert.doesNotMatch(m.stdout,/test\/image/);
 });
+test('local upload declares the type its bytes show, not its extension', async t => {
+ const f=await fixture(t,['unused']);
+ const mock=join(f.dir,'mock.mjs'); const env={...process.env,YIR_API_KEY:'mock',YIR_BASE_URL:'https://mock',CALLS:join(f.dir,'calls')};
+ await writeFile(join(f.dir,'song.mp3'),Buffer.from('RIFF\x00\x00\x00\x00WAVEfmt ','latin1'));
+ const r=await exec(process.execPath,['--import',pathToFileURL(mock).href,script,'audio','-m','test/suno','--prompt','acoustic folk cover','--out',f.dir,'--no-wait','--ref',`reference_audio=${join(f.dir,'song.mp3')}`,'--lyrics','[Verse]\nnew words'],{env});
+ assert.match(r.stderr,/song\.mp3 is really audio\/wav, not audio\/mpeg; uploading as audio\/wav/);
+ assert.deepEqual(JSON.parse((await readFile(join(f.dir,'calls.files'),'utf8')).trim()),{name:'song.mp3',media_type:'audio/wav',size:16});
+});

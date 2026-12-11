@@ -7,7 +7,7 @@ import { readFile, writeFile, mkdir, stat, rm, rename, link } from "node:fs/prom
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { createHash, randomUUID } from "node:crypto";
 
-const VERSION = "0.5.5";
+const VERSION = "0.5.6";
 const CONSOLE_URL = "https://yir.ai";
 const BASE_URL = (process.env.YIR_BASE_URL || "https://gateway.yir.ai").trim().replace(/\/+$/, "");
 // The API Key goes to BASE_URL on every request, so plain http is allowed only for a local gateway.
@@ -272,12 +272,30 @@ function inputMode(operation, refs) {
   return framed ? "image" : "reference";
 }
 
+// sniffMediaType reads the leading bytes, so a PNG saved as .jpg uploads as image/png;
+// Yir checks the bytes against the declared type. null when the format is not recognized.
+function sniffMediaType(b) {
+  const ascii = (from, to) => b.subarray(from, to).toString("latin1");
+  if (b.length >= 8 && ascii(0, 8) === "\x89PNG\r\n\x1a\n") return "image/png";
+  if (b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "image/jpeg";
+  if (b.length >= 12 && ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP") return "image/webp";
+  if (b.length >= 12 && ascii(0, 4) === "RIFF" && ascii(8, 12) === "WAVE") return "audio/wav";
+  if (b.length >= 4 && b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3) return "video/webm";
+  if (b.length >= 12 && ascii(4, 8) === "ftyp") return "video/mp4";
+  if (b.length >= 3 && ascii(0, 3) === "ID3") return "audio/mpeg";
+  if (b.length >= 2 && b[0] === 0xff && (b[1] & 0xe0) === 0xe0 && ((b[1] >> 1) & 3) === 1) return "audio/mpeg"; // MPEG Layer III frame
+  return null;
+}
+
 async function uploadLocal(path) {
   const full = resolve(path);
-  const media_type = MEDIA_TYPES[extname(full).toLowerCase()];
-  if (!media_type) throw new UsageError(`unsupported file type ${extname(full) || "(none)"}; use ${Object.keys(MEDIA_TYPES).join(" ")}`);
+  const declared = MEDIA_TYPES[extname(full).toLowerCase()];
   const bytes = await readFile(full);
   if (!bytes.length) throw new UsageError(`file is empty: ${path}`);
+  const sniffed = sniffMediaType(bytes);
+  const media_type = sniffed || declared;
+  if (!media_type) throw new UsageError(`unsupported file type ${extname(full) || "(none)"}; use ${Object.keys(MEDIA_TYPES).join(" ")}`);
+  if (declared && sniffed && sniffed !== declared) log(`${basename(full)} is really ${sniffed}, not ${declared}; uploading as ${sniffed}`);
   const meta = { name: basename(full), media_type, size: bytes.length };
   log(`uploading ${meta.name} (${meta.size} bytes)`);
   const created = await api("POST", "/v1/files", { body: { files: [meta], upload_mode: "multipart" }, headers: { "Idempotency-Key": randomUUID() } });
