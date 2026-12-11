@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+# Test stub for curl: answers the Yir gateway and result URLs from canned data.
+# YIR_FAULT="op:kind[,op:kind]" injects failures; kind may end in "-once".
+import json, os, sys
+a = sys.argv[1:]; i = 0; o = {'header': [], 'flags': set()}
+vals = {'--max-time', '--request', '--header', '--output', '--write-out', '--data', '--proto'}
+url = None
+while i < len(a):
+    x = a[i]
+    if x in vals:
+        v = a[i + 1]; i += 2
+        if x == '--header': o['header'].append(v)
+        else: o[x[2:]] = v
+    elif x.startswith('--'): o['flags'].add(x); i += 1
+    else: url = x; i += 1
+hdrs = list(o['header'])
+if '@-' in hdrs:
+    hdrs.remove('@-'); hdrs += [l for l in sys.stdin.read().splitlines() if l.strip()]
+auth = any(h.lower().startswith('authorization:') for h in hdrs)
+idem = next((h.split(':', 1)[1].strip() for h in hdrs if h.lower().startswith('idempotency-key:')), None)
+method = o.get('request', 'GET')
+body = None
+if 'data' in o:
+    body = open(o['data'][1:]).read() if o['data'].startswith('@') else o['data']
+state = os.environ['STUB_STATE']
+path = url.split('://', 1)[1].split('/', 1)[1] if '/' in url.split('://', 1)[1] else ''
+path = '/' + path
+gw = url.startswith('https://gateway.yir.ai/')
+op = 'download'
+if gw:
+    p = path.split('?')[0]
+    if p == '/v1/models': op = 'models'
+    elif p.startswith('/v1/models/'): op = 'contract'
+    elif p.endswith('/quotes'): op = 'quote'
+    elif p.endswith('/generations'): op = 'submit'
+    elif p.endswith('/status'): op = 'status'
+    elif p.startswith('/v1/jobs/'): op = 'job'
+with open(os.path.join(state, 'calls.jsonl'), 'a') as f:
+    f.write(json.dumps({'op': op, 'method': method, 'url': url, 'auth': auth, 'idem': idem, 'body': json.loads(body) if body else None}) + '\n')
+ok = {
+    'models': {'models': [{'id': 'openai/gpt-image-2', 'operations': [{'operation': 'generate_image'}]}]},
+    'contract': {'operations': [{'operation': 'generate_image', 'input_modes': ['text'], 'parameters': [{'name': 'resolution', 'required': False, 'values': ['1K'], 'default': '1K'}]}]},
+    'quote': {'supply': {'available': True}, 'expected_amount': '0.04', 'official': {'amount': '0.05'}},
+    'submit': {'id': '123', 'status': 'queued'},
+    'status': {'status': 'succeeded'},
+    'job': {'id': '123', 'status': 'succeeded', 'billing': {'total_charged_by_yir': '0.04'}, 'result': {'files': [{'url': 'https://cdn.example/out/a.png?sig=1'}]}},
+}
+fault = None
+for spec in filter(None, os.environ.get('YIR_FAULT', '').split(',')):
+    fop, kind = spec.split(':')
+    if fop != op: continue
+    if kind.endswith('-once'):
+        mark = os.path.join(state, 'once-' + spec.replace(':', '_'))
+        if os.path.exists(mark): continue
+        open(mark, 'w').close(); kind = kind[:-5]
+    fault = kind
+out = o.get('output')
+def finish(code, text, rc=0):
+    if out is not None: open(out, 'w').write(text)
+    else: sys.stdout.write(text)
+    if 'write-out' in o: sys.stdout.write(o['write-out'].replace('%{http_code}', str(code)))
+    sys.exit(rc)
+if fault == 'transport':
+    sys.stderr.write('curl: (28) Operation timed out\n'); finish('000', '', 28)
+if op == 'download':
+    if fault == 'http403':
+        sys.stderr.write('curl: (22) The requested URL returned error: 403\n'); sys.exit(22)
+    finish(200, 'PNGDATA')
+err = lambda c: json.dumps({'error': {'code': c, 'message': 'mock ' + c, 'action': 'fix'}})
+table = {
+    None: (200, json.dumps(ok[op])), 'http500': (500, err('YIR_INTERNAL')), 'http404': (404, err('YIR_NOT_FOUND')),
+    'http500html': (502, '<html>bad gateway</html>'), 'malformed': (200, '<html>oops'), 'empty': (200, ''),
+    'null': (200, 'null'), 'array': (200, '[]'), 'missing': (200, '{}'), 'error200': (200, err('YIR_INVALID_REQUEST')),
+    'unavailable': (200, json.dumps({'supply': {'available': False}, 'expected_amount': None})),
+    'running': (200, json.dumps({'status': 'running'})),
+}
+finish(*table[fault])
