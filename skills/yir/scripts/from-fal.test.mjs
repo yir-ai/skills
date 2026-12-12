@@ -88,3 +88,22 @@ test('--quote sends the API Key only over https, or plain http to localhost', as
   assert.equal(code, 0);
   assert.equal(requests, 1);
 });
+
+test('imports FLUX 3.1 Video Fast, Klein 4B and Recraft V4.1 using their own model IDs', async () => {
+  for (const [endpoint, model, input, parameters] of [
+    ['blackforestlabs/flux-3.1/fast/text-to-video', 'bfl/flux-3.1-video-fast', { duration: 6, resolution: '2160p' }, { duration: 6, resolution: '4K', aspect_ratio: 'auto' }],
+    ['fal-ai/flux-2/klein/4b', 'bfl/flux-2-klein-4b', { seed: 0 }, { size: '1024x768', seed: 0 }],
+    ['fal-ai/recraft/v4.1/text-to-image', 'recraft/recraft-v4.1', {}, { size: '1024x1024' }],
+  ]) {
+    const { code, out } = await run([endpoint, '--json', JSON.stringify({ prompt: 'a sailboat', ...input })]);
+    assert.equal(code, 0);
+    assert.equal(out.request.model, model);
+    assert.deepEqual(out.request.parameters, parameters);
+  }
+  const unsupported = await run(['fal-ai/flux-2/klein/4b', '--json', JSON.stringify({ prompt: 'a sailboat', image_size: { width: 512, height: 384 } })]);
+  assert.equal(unsupported.code, 1);
+  assert.equal(unsupported.out.errors[0].field, 'image_size');
+  const edit = await run(['fal-ai/flux-2/klein/4b/edit', '--json', JSON.stringify({ prompt: 'a sailboat', image_urls: ['https://example.com/boat.png'] })]);
+  assert.equal(edit.code, 1);
+  assert.equal(edit.out.errors[0].field, 'image_size');
+});

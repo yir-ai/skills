@@ -6,7 +6,7 @@
 // with a reason, never approximated. Source of truth: Yir repository scripts/channel-import/.
 
 // Pixel sizes of fal's image_size presets (fixed enum in fal's docs).
-const FAL_IMAGE_SIZE_PRESETS = {
+export const FAL_IMAGE_SIZE_PRESETS = {
   square_hd: [1024, 1024],
   square: [512, 512],
   portrait_4_3: [768, 1024],
@@ -207,6 +207,10 @@ export function translate(dialect, endpoint, input) {
         break
       }
       case 'image_size': {
+        if (!present && field.require_explicit_size) {
+          errors.push({ field: name, reason: 'fal uses the input image size by default. Set image_size to a supported width and height before importing.' })
+          break
+        }
         const raw = present ? value : field.fal_default
         if (raw === undefined || raw === null) break
         const mapped = imageSizeToParameters(raw, entry.yir_parameters, field.exact_size_presets)
