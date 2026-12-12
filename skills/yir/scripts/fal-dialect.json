@@ -2,6 +2,372 @@
   "channel": "fal",
   "yir_contract_schema": "v1",
   "endpoints": {
+    "blackforestlabs/flux-3.1/text-to-image": {
+      "model": "bfl/flux-3.1-image",
+      "operation": "generate_image",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "auto"
+        },
+        "bounding_boxes": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "enable_prompt_expansion": {
+          "kind": "default_only",
+          "fal_default": false
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "jpeg",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1k"
+        },
+        "safety_tolerance": {
+          "kind": "default_only",
+          "fal_default": 2
+        },
+        "sync_mode": {
+          "kind": "delivery",
+          "fal_default": false,
+          "note": "Yir always returns short-lived signed URLs, never data URIs"
+        },
+        "version": {
+          "kind": "default_only",
+          "fal_default": "latest"
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "1K",
+            "1.5K",
+            "2K",
+            "2.5K",
+            "3.5K",
+            "4K"
+          ],
+          "default": "1K"
+        },
+        "aspect_ratio": {
+          "values": [
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "21:9",
+            "9:21",
+            "2:1",
+            "1:2",
+            "7:5",
+            "5:7",
+            "5:4",
+            "4:5"
+          ],
+          "default": "1:1"
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "blackforestlabs/flux-3.1/edit-image": {
+      "model": "bfl/flux-3.1-image",
+      "operation": "generate_image",
+      "input_type": "image",
+      "references": {
+        "min": 1,
+        "max": 10
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "auto"
+        },
+        "bounding_boxes": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "enable_prompt_expansion": {
+          "kind": "default_only",
+          "fal_default": false
+        },
+        "image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": true
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "jpeg",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1k"
+        },
+        "safety_tolerance": {
+          "kind": "default_only",
+          "fal_default": 2
+        },
+        "sync_mode": {
+          "kind": "delivery",
+          "fal_default": false,
+          "note": "Yir always returns short-lived signed URLs, never data URIs"
+        },
+        "version": {
+          "kind": "default_only",
+          "fal_default": "latest"
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "1K",
+            "1.5K",
+            "2K",
+            "2.5K",
+            "3.5K",
+            "4K"
+          ],
+          "default": "1K"
+        },
+        "aspect_ratio": {
+          "values": [
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "21:9",
+            "9:21",
+            "2:1",
+            "1:2",
+            "7:5",
+            "5:7",
+            "5:4",
+            "4:5"
+          ],
+          "default": "1:1"
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "blackforestlabs/flux-3.1/fast/text-to-image": {
+      "model": "bfl/flux-3.1-image-fast",
+      "operation": "generate_image",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "auto"
+        },
+        "bounding_boxes": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "enable_prompt_expansion": {
+          "kind": "default_only",
+          "fal_default": false
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "jpeg",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1k"
+        },
+        "safety_tolerance": {
+          "kind": "default_only",
+          "fal_default": 2
+        },
+        "sync_mode": {
+          "kind": "delivery",
+          "fal_default": false,
+          "note": "Yir always returns short-lived signed URLs, never data URIs"
+        },
+        "version": {
+          "kind": "default_only",
+          "fal_default": "latest"
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "1K",
+            "1.5K",
+            "2K",
+            "2.5K",
+            "3.5K",
+            "4K"
+          ],
+          "default": "1K"
+        },
+        "aspect_ratio": {
+          "values": [
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "21:9",
+            "9:21",
+            "2:1",
+            "1:2",
+            "7:5",
+            "5:7",
+            "5:4",
+            "4:5"
+          ],
+          "default": "1:1"
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "blackforestlabs/flux-3.1/fast/edit-image": {
+      "model": "bfl/flux-3.1-image-fast",
+      "operation": "generate_image",
+      "input_type": "image",
+      "references": {
+        "min": 1,
+        "max": 10
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "auto"
+        },
+        "bounding_boxes": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "enable_prompt_expansion": {
+          "kind": "default_only",
+          "fal_default": false
+        },
+        "image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": true
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "jpeg",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "1k"
+        },
+        "safety_tolerance": {
+          "kind": "default_only",
+          "fal_default": 2
+        },
+        "sync_mode": {
+          "kind": "delivery",
+          "fal_default": false,
+          "note": "Yir always returns short-lived signed URLs, never data URIs"
+        },
+        "version": {
+          "kind": "default_only",
+          "fal_default": "latest"
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "1K",
+            "1.5K",
+            "2K",
+            "2.5K",
+            "3.5K",
+            "4K"
+          ],
+          "default": "1K"
+        },
+        "aspect_ratio": {
+          "values": [
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "21:9",
+            "9:21",
+            "2:1",
+            "1:2",
+            "7:5",
+            "5:7",
+            "5:4",
+            "4:5"
+          ],
+          "default": "1:1"
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
     "kling/v4/text-to-image": {
       "model": "klingai/kling-image-4.0",
       "operation": "generate_image",
@@ -1495,6 +1861,10 @@
           "reference_image": {
             "minimum": 0,
             "maximum": 7
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 1
           }
         }
       },
@@ -1545,6 +1915,107 @@
         "start_image_url": {
           "kind": "unsupported",
           "note": "Yir klingai/kling-3.0-omni reference mode does not accept first_frame files"
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 5,
+          "minimum": 3,
+          "maximum": 15
+        },
+        "resolution": {
+          "values": [
+            "720p",
+            "1080p",
+            "4K"
+          ],
+          "default": "720p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": false
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      },
+      "fixed_parameters": {
+        "resolution": "720p"
+      }
+    },
+    "fal-ai/kling-video/o3/standard/video-to-video/reference": {
+      "model": "klingai/kling-3.0-omni",
+      "operation": "generate_video",
+      "input_type": "reference",
+      "references": {
+        "min": 1,
+        "max": 7,
+        "by_role": {
+          "reference_image": {
+            "minimum": 0,
+            "maximum": 7
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "auto"
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": null
+        },
+        "elements": {
+          "kind": "unsupported",
+          "note": "Yir does not support element inputs"
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": false
+        },
+        "keep_audio": {
+          "kind": "fixed",
+          "value": false,
+          "fal_default": true,
+          "require_matching_default": true
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "shot_type": {
+          "kind": "default_only",
+          "fal_default": "customize"
+        },
+        "video_url": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": true
         }
       },
       "yir_parameters": {
@@ -1771,6 +2242,10 @@
           "reference_image": {
             "minimum": 0,
             "maximum": 7
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 1
           }
         }
       },
@@ -1821,6 +2296,107 @@
         "start_image_url": {
           "kind": "unsupported",
           "note": "Yir klingai/kling-3.0-omni reference mode does not accept first_frame files"
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 5,
+          "minimum": 3,
+          "maximum": 15
+        },
+        "resolution": {
+          "values": [
+            "720p",
+            "1080p",
+            "4K"
+          ],
+          "default": "720p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": false
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      },
+      "fixed_parameters": {
+        "resolution": "1080p"
+      }
+    },
+    "fal-ai/kling-video/o3/pro/video-to-video/reference": {
+      "model": "klingai/kling-3.0-omni",
+      "operation": "generate_video",
+      "input_type": "reference",
+      "references": {
+        "min": 1,
+        "max": 7,
+        "by_role": {
+          "reference_image": {
+            "minimum": 0,
+            "maximum": 7
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "auto"
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": null
+        },
+        "elements": {
+          "kind": "unsupported",
+          "note": "Yir does not support element inputs"
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": false
+        },
+        "keep_audio": {
+          "kind": "fixed",
+          "value": false,
+          "fal_default": true,
+          "require_matching_default": true
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "shot_type": {
+          "kind": "default_only",
+          "fal_default": "customize"
+        },
+        "video_url": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": true
         }
       },
       "yir_parameters": {
@@ -2047,6 +2623,10 @@
           "reference_image": {
             "minimum": 0,
             "maximum": 7
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 1
           }
         }
       },
@@ -2097,6 +2677,107 @@
         "start_image_url": {
           "kind": "unsupported",
           "note": "Yir klingai/kling-3.0-omni reference mode does not accept first_frame files"
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 5,
+          "minimum": 3,
+          "maximum": 15
+        },
+        "resolution": {
+          "values": [
+            "720p",
+            "1080p",
+            "4K"
+          ],
+          "default": "720p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": false
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      },
+      "fixed_parameters": {
+        "resolution": "4K"
+      }
+    },
+    "fal-ai/kling-video/o3/4k/video-to-video/reference": {
+      "model": "klingai/kling-3.0-omni",
+      "operation": "generate_video",
+      "input_type": "reference",
+      "references": {
+        "min": 1,
+        "max": 7,
+        "by_role": {
+          "reference_image": {
+            "minimum": 0,
+            "maximum": 7
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "auto"
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": null
+        },
+        "elements": {
+          "kind": "unsupported",
+          "note": "Yir does not support element inputs"
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": false
+        },
+        "keep_audio": {
+          "kind": "fixed",
+          "value": false,
+          "fal_default": true,
+          "require_matching_default": true
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "shot_type": {
+          "kind": "default_only",
+          "fal_default": "customize"
+        },
+        "video_url": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": true
         }
       },
       "yir_parameters": {
@@ -4608,6 +5289,369 @@
         }
       }
     },
+    "bytedance/seedance-2.5/flash/image-to-video": {
+      "model": "bytedance/seedance-2.5-flash",
+      "operation": "generate_video",
+      "input_type": "image",
+      "references": {
+        "min": 1,
+        "max": 2,
+        "by_role": {
+          "first_frame": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "last_frame": {
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "auto"
+        },
+        "bitrate_mode": {
+          "kind": "default_only",
+          "fal_default": "standard"
+        },
+        "codec": {
+          "kind": "default_only",
+          "fal_default": "auto"
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": "auto"
+        },
+        "end_image_url": {
+          "kind": "reference",
+          "role": "last_frame",
+          "required": false
+        },
+        "end_user_id": {
+          "kind": "metadata"
+        },
+        "generate_audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "image_url": {
+          "kind": "reference",
+          "role": "first_frame",
+          "required": true
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "mp4",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "720p"
+        },
+        "return_last_frame": {
+          "kind": "default_only",
+          "fal_default": false
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 5,
+          "minimum": 4,
+          "maximum": 30
+        },
+        "resolution": {
+          "values": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "auto"
+          ],
+          "default": "auto"
+        },
+        "return_last_frame": {
+          "values": [
+            false,
+            true
+          ],
+          "default": false
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "bytedance/seedance-2.5/flash/reference-to-video": {
+      "model": "bytedance/seedance-2.5-flash",
+      "operation": "generate_video",
+      "input_type": "reference",
+      "references": {
+        "min": 1,
+        "max": 20,
+        "by_role": {
+          "reference_audio": {
+            "minimum": 0,
+            "maximum": 5
+          },
+          "reference_image": {
+            "minimum": 0,
+            "maximum": 10
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 5
+          }
+        }
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "auto"
+        },
+        "audio_urls": {
+          "kind": "reference",
+          "role": "reference_audio",
+          "required": false
+        },
+        "bitrate_mode": {
+          "kind": "default_only",
+          "fal_default": "standard"
+        },
+        "codec": {
+          "kind": "default_only",
+          "fal_default": "auto"
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": "auto"
+        },
+        "end_user_id": {
+          "kind": "metadata"
+        },
+        "generate_audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": false
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "mp4",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "720p"
+        },
+        "return_last_frame": {
+          "kind": "default_only",
+          "fal_default": false
+        },
+        "seed": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "task": {
+          "kind": "default_only",
+          "fal_default": "reference"
+        },
+        "video_urls": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": false
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "string_values": [
+            "auto"
+          ],
+          "default": 5,
+          "minimum": 4,
+          "maximum": 30
+        },
+        "resolution": {
+          "values": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "auto",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "auto"
+        },
+        "return_last_frame": {
+          "values": [
+            false,
+            true
+          ],
+          "default": false
+        },
+        "task_type": {
+          "values": [
+            "auto",
+            "reference",
+            "edit",
+            "extend"
+          ],
+          "default": "auto"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "bytedance/seedance-2.5/flash/text-to-video": {
+      "model": "bytedance/seedance-2.5-flash",
+      "operation": "generate_video",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "auto"
+        },
+        "bitrate_mode": {
+          "kind": "default_only",
+          "fal_default": "standard"
+        },
+        "codec": {
+          "kind": "default_only",
+          "fal_default": "auto"
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": "auto"
+        },
+        "end_user_id": {
+          "kind": "metadata"
+        },
+        "generate_audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "mp4",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "720p"
+        },
+        "return_last_frame": {
+          "kind": "default_only",
+          "fal_default": false
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 5,
+          "minimum": 4,
+          "maximum": 30
+        },
+        "resolution": {
+          "values": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "auto",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "auto"
+        },
+        "return_last_frame": {
+          "values": [
+            false,
+            true
+          ],
+          "default": false
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
     "bytedance/seedance-2.5/image-to-video": {
       "model": "bytedance/seedance-2.5",
       "operation": "generate_video",
@@ -4964,6 +6008,153 @@
             true
           ],
           "default": false
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "bytedance/seedream/v5/flash/edit": {
+      "model": "bytedance/seedream-5.0-flash",
+      "operation": "generate_image",
+      "input_type": "image",
+      "references": {
+        "min": 1,
+        "max": 10
+      },
+      "fields": {
+        "background": {
+          "kind": "default_only",
+          "fal_default": "opaque"
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "image_size": {
+          "kind": "image_size",
+          "fal_default": "auto_2K"
+        },
+        "image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": true
+        },
+        "num_images": {
+          "kind": "output_count"
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "jpeg",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "sync_mode": {
+          "kind": "delivery",
+          "fal_default": false,
+          "note": "Yir always returns short-lived signed URLs, never data URIs"
+        },
+        "watermark": {
+          "kind": "default_only",
+          "fal_default": false
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "1K",
+            "2K"
+          ],
+          "default": "2K"
+        },
+        "aspect_ratio": {
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "3:2",
+            "2:3",
+            "2:1",
+            "1:2",
+            "21:9"
+          ],
+          "default": "1:1"
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "bytedance/seedream/v5/flash/text-to-image": {
+      "model": "bytedance/seedream-5.0-flash",
+      "operation": "generate_image",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "image_size": {
+          "kind": "image_size",
+          "fal_default": "auto_2K"
+        },
+        "num_images": {
+          "kind": "output_count"
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "jpeg",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "sync_mode": {
+          "kind": "delivery",
+          "fal_default": false,
+          "note": "Yir always returns short-lived signed URLs, never data URIs"
+        },
+        "watermark": {
+          "kind": "default_only",
+          "fal_default": false
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "1K",
+            "2K"
+          ],
+          "default": "2K"
+        },
+        "aspect_ratio": {
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "3:2",
+            "2:3",
+            "2:1",
+            "1:2",
+            "21:9"
+          ],
+          "default": "1:1"
         },
         "n": {
           "values": [
@@ -8536,6 +9727,584 @@
         }
       }
     },
+    "recraft/v4.1/flash/text-to-image": {
+      "model": "recraft/recraft-v4.1-flash",
+      "operation": "generate_image",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "background_color": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "colors": {
+          "kind": "default_only",
+          "fal_default": []
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "image_size": {
+          "kind": "image_size",
+          "fal_default": "square_hd"
+        },
+        "prompt": {
+          "kind": "prompt"
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "1K"
+          ],
+          "default": "1K"
+        },
+        "aspect_ratio": {
+          "values": [
+            "1:1"
+          ],
+          "default": "1:1"
+        },
+        "size": {
+          "values": [
+            "1024x1024"
+          ]
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "recraft/v4.1/flash/v2/text-to-image": {
+      "model": "recraft/recraft-v4.1-flash-v2",
+      "operation": "generate_image",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "background_color": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "colors": {
+          "kind": "default_only",
+          "fal_default": []
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "image_size": {
+          "kind": "image_size",
+          "fal_default": "square_hd",
+          "exact_size_presets": {
+            "square_hd": [
+              1024,
+              1024
+            ],
+            "square": [
+              1024,
+              1024
+            ],
+            "portrait_4_3": [
+              896,
+              1216
+            ],
+            "portrait_16_9": [
+              768,
+              1344
+            ],
+            "landscape_4_3": [
+              1216,
+              896
+            ],
+            "landscape_16_9": [
+              1344,
+              768
+            ]
+          }
+        },
+        "prompt": {
+          "kind": "prompt"
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "1K"
+          ],
+          "default": "1K"
+        },
+        "aspect_ratio": {
+          "values": [
+            "1:1",
+            "2:1",
+            "1:2",
+            "3:2",
+            "2:3",
+            "4:3",
+            "3:4",
+            "5:4",
+            "4:5",
+            "6:10",
+            "14:10",
+            "10:14",
+            "16:9",
+            "9:16"
+          ],
+          "default": "1:1"
+        },
+        "size": {
+          "values": [
+            "1024x1024",
+            "1536x768",
+            "768x1536",
+            "1280x832",
+            "832x1280",
+            "1216x896",
+            "896x1216",
+            "1152x896",
+            "896x1152",
+            "832x1344",
+            "1280x896",
+            "896x1280",
+            "1344x768",
+            "768x1344"
+          ]
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "minimax/h3-image/text-to-image": {
+      "model": "minimax/minimax-h3-image",
+      "operation": "generate_image",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "enable_prompt_expansion": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "image_size": {
+          "kind": "image_size",
+          "fal_default": {
+            "height": 2048,
+            "width": 2048
+          }
+        },
+        "loras": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "num_images": {
+          "kind": "output_count"
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "png",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "sync_mode": {
+          "kind": "delivery",
+          "fal_default": false,
+          "note": "Yir always returns short-lived signed URLs, never data URIs"
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "1K",
+            "2K",
+            "4K"
+          ],
+          "default": "4K"
+        },
+        "aspect_ratio": {
+          "values": [
+            "1:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "21:9"
+          ],
+          "default": "1:1"
+        },
+        "size": {
+          "values": [
+            "1024x1024",
+            "832x1248",
+            "1248x832",
+            "896x1184",
+            "1184x896",
+            "928x1152",
+            "1152x928",
+            "768x1376",
+            "1376x768",
+            "1568x672",
+            "2048x2048",
+            "1664x2496",
+            "2496x1664",
+            "1760x2368",
+            "2368x1760",
+            "1824x2304",
+            "2304x1824",
+            "1536x2720",
+            "2720x1536",
+            "3136x1344",
+            "4096x4096",
+            "3328x4992",
+            "4992x3328",
+            "3520x4704",
+            "4704x3520",
+            "3648x4576",
+            "4576x3648",
+            "3072x5440",
+            "5440x3072",
+            "6240x2656"
+          ]
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "minimax/h3-image/edit": {
+      "model": "minimax/minimax-h3-image",
+      "operation": "generate_image",
+      "input_type": "image",
+      "references": {
+        "min": 1,
+        "max": 16
+      },
+      "fields": {
+        "image_size": {
+          "kind": "image_size",
+          "fal_default": "auto"
+        },
+        "image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": true
+        },
+        "loras": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "num_images": {
+          "kind": "output_count"
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "png",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "sync_mode": {
+          "kind": "delivery",
+          "fal_default": false,
+          "note": "Yir always returns short-lived signed URLs, never data URIs"
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "1K",
+            "2K",
+            "4K"
+          ],
+          "default": "4K"
+        },
+        "aspect_ratio": {
+          "values": [
+            "1:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "21:9"
+          ],
+          "default": "1:1"
+        },
+        "size": {
+          "values": [
+            "1024x1024",
+            "832x1248",
+            "1248x832",
+            "896x1184",
+            "1184x896",
+            "928x1152",
+            "1152x928",
+            "768x1376",
+            "1376x768",
+            "1568x672",
+            "2048x2048",
+            "1664x2496",
+            "2496x1664",
+            "1760x2368",
+            "2368x1760",
+            "1824x2304",
+            "2304x1824",
+            "1536x2720",
+            "2720x1536",
+            "3136x1344",
+            "4096x4096",
+            "3328x4992",
+            "4992x3328",
+            "3520x4704",
+            "4704x3520",
+            "3648x4576",
+            "4576x3648",
+            "3072x5440",
+            "5440x3072",
+            "6240x2656"
+          ]
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "minimax/h3-image/highspeed/text-to-image": {
+      "model": "minimax/minimax-h3-image-highspeed",
+      "operation": "generate_image",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "enable_prompt_expansion": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "image_size": {
+          "kind": "image_size",
+          "fal_default": {
+            "height": 2048,
+            "width": 2048
+          }
+        },
+        "num_images": {
+          "kind": "output_count"
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "png",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "sync_mode": {
+          "kind": "delivery",
+          "fal_default": false,
+          "note": "Yir always returns short-lived signed URLs, never data URIs"
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "1K",
+            "2K",
+            "4K"
+          ],
+          "default": "4K"
+        },
+        "aspect_ratio": {
+          "values": [
+            "1:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "21:9"
+          ],
+          "default": "1:1"
+        },
+        "size": {
+          "values": [
+            "1024x1024",
+            "832x1248",
+            "1248x832",
+            "896x1184",
+            "1184x896",
+            "928x1152",
+            "1152x928",
+            "768x1376",
+            "1376x768",
+            "1568x672",
+            "2048x2048",
+            "1664x2496",
+            "2496x1664",
+            "1760x2368",
+            "2368x1760",
+            "1824x2304",
+            "2304x1824",
+            "1536x2720",
+            "2720x1536",
+            "3136x1344",
+            "4096x4096",
+            "3328x4992",
+            "4992x3328",
+            "3520x4704",
+            "4704x3520",
+            "3648x4576",
+            "4576x3648",
+            "3072x5440",
+            "5440x3072",
+            "6240x2656"
+          ]
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "minimax/h3-image/highspeed/edit": {
+      "model": "minimax/minimax-h3-image-highspeed",
+      "operation": "generate_image",
+      "input_type": "image",
+      "references": {
+        "min": 1,
+        "max": 16
+      },
+      "fields": {
+        "image_size": {
+          "kind": "image_size",
+          "fal_default": "auto"
+        },
+        "image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": true
+        },
+        "num_images": {
+          "kind": "output_count"
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "png",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "sync_mode": {
+          "kind": "delivery",
+          "fal_default": false,
+          "note": "Yir always returns short-lived signed URLs, never data URIs"
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "1K",
+            "2K",
+            "4K"
+          ],
+          "default": "4K"
+        },
+        "aspect_ratio": {
+          "values": [
+            "1:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "21:9"
+          ],
+          "default": "1:1"
+        },
+        "size": {
+          "values": [
+            "1024x1024",
+            "832x1248",
+            "1248x832",
+            "896x1184",
+            "1184x896",
+            "928x1152",
+            "1152x928",
+            "768x1376",
+            "1376x768",
+            "1568x672",
+            "2048x2048",
+            "1664x2496",
+            "2496x1664",
+            "1760x2368",
+            "2368x1760",
+            "1824x2304",
+            "2304x1824",
+            "1536x2720",
+            "2720x1536",
+            "3136x1344",
+            "4096x4096",
+            "3328x4992",
+            "4992x3328",
+            "3520x4704",
+            "4704x3520",
+            "3648x4576",
+            "4576x3648",
+            "3072x5440",
+            "5440x3072",
+            "6240x2656"
+          ]
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
     "fal-ai/veo3.1": {
       "model": "google/veo-3.1-generate-001",
       "operation": "generate_video",
@@ -9911,6 +11680,254 @@
         },
         "resolution": {
           "values": [
+            "720p",
+            "1080p",
+            "4K"
+          ],
+          "default": "720p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "16:9",
+            "9:16"
+          ],
+          "default": "16:9"
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "google/gemini-omni-flash/v1.2/image-to-video": {
+      "model": "google/gemini-omni-1.2-flash",
+      "operation": "generate_video",
+      "input_type": "image",
+      "references": {
+        "min": 1,
+        "max": 2,
+        "by_role": {
+          "first_frame": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "last_frame": {
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "16:9"
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 8
+        },
+        "end_image_url": {
+          "kind": "reference",
+          "role": "last_frame",
+          "required": false
+        },
+        "image_url": {
+          "kind": "reference",
+          "role": "first_frame",
+          "required": true
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "720p"
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "values": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "default": 10,
+          "minimum": 3,
+          "maximum": 15
+        },
+        "resolution": {
+          "values": [
+            "360p",
+            "720p",
+            "1080p",
+            "4K"
+          ],
+          "default": "720p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "16:9",
+            "9:16"
+          ],
+          "default": "16:9"
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "google/gemini-omni-flash/v1.2/reference-to-video": {
+      "model": "google/gemini-omni-1.2-flash",
+      "operation": "generate_video",
+      "input_type": "reference",
+      "references": {
+        "min": 1,
+        "max": 6
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "16:9"
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 8
+        },
+        "image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": false
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "reference_video_urls": {
+          "kind": "unsupported",
+          "note": "Yir google/gemini-omni-1.2-flash reference mode does not accept reference_video files"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "720p"
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "values": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "default": 10,
+          "minimum": 3,
+          "maximum": 15
+        },
+        "resolution": {
+          "values": [
+            "360p",
+            "720p",
+            "1080p",
+            "4K"
+          ],
+          "default": "720p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "16:9",
+            "9:16"
+          ],
+          "default": "16:9"
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "google/gemini-omni-flash/v1.2/text-to-video": {
+      "model": "google/gemini-omni-1.2-flash",
+      "operation": "generate_video",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "16:9"
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 8
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "720p"
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "values": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "default": 10,
+          "minimum": 3,
+          "maximum": 15
+        },
+        "resolution": {
+          "values": [
+            "360p",
             "720p",
             "1080p",
             "4K"
