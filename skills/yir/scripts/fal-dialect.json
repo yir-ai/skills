@@ -7179,8 +7179,8 @@
         "image_size": {
           "kind": "image_size",
           "fal_default": {
-            "width": 2048,
-            "height": 2048
+            "height": 2048,
+            "width": 2048
           }
         },
         "image_urls": {
@@ -7254,8 +7254,8 @@
         "image_size": {
           "kind": "image_size",
           "fal_default": {
-            "width": 2048,
-            "height": 2048
+            "height": 2048,
+            "width": 2048
           }
         },
         "max_images": {
@@ -14669,6 +14669,289 @@
         },
         "generate_audio": {
           "values": [
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "sand-ai/magi-2/text-to-video": {
+      "model": "sand-ai/magi-2",
+      "operation": "generate_video",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "16:9"
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 5
+        },
+        "enable_prompt_expansion": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "generate_audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "seed": {
+          "kind": "default_only",
+          "fal_default": null
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 5,
+          "minimum": 4,
+          "maximum": 30
+        },
+        "resolution": {
+          "values": [
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "16:9"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "sand-ai/magi-2/image-to-video": {
+      "model": "sand-ai/magi-2",
+      "operation": "generate_video",
+      "input_type": "image",
+      "references": {
+        "min": 1,
+        "max": 2,
+        "by_role": {
+          "first_frame": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "last_frame": {
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "16:9"
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 5
+        },
+        "enable_prompt_expansion": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "end_image_url": {
+          "kind": "reference",
+          "role": "last_frame",
+          "required": false
+        },
+        "generate_audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "image_url": {
+          "kind": "reference",
+          "role": "first_frame",
+          "required": true
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "seed": {
+          "kind": "default_only",
+          "fal_default": null
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 5,
+          "minimum": 4,
+          "maximum": 30
+        },
+        "resolution": {
+          "values": [
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "16:9"
+        },
+        "generate_audio": {
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "sand-ai/magi-2/reference-to-video": {
+      "model": "sand-ai/magi-2",
+      "operation": "generate_video",
+      "input_type": "reference",
+      "references": {
+        "min": 1,
+        "max": 20,
+        "by_role": {
+          "reference_audio": {
+            "minimum": 0,
+            "maximum": 5
+          },
+          "reference_image": {
+            "minimum": 0,
+            "maximum": 10
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 5
+          }
+        }
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "16:9"
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 5
+        },
+        "enable_prompt_expansion": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "generate_audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "reference_audio_urls": {
+          "kind": "reference",
+          "role": "reference_audio",
+          "required": false
+        },
+        "reference_image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": false
+        },
+        "reference_video_urls": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": false
+        },
+        "seed": {
+          "kind": "default_only",
+          "fal_default": null
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 5,
+          "minimum": 4,
+          "maximum": 30
+        },
+        "resolution": {
+          "values": [
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "16:9"
+        },
+        "generate_audio": {
+          "values": [
+            false,
             true
           ],
           "default": true
