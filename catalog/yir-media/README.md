@@ -27,10 +27,16 @@ and the body with one blank line between them.
 
 `test/run_tests.py` extracts the five bash blocks under "How It Works" and runs
 them in bash against `test/curl`, a curl stub that answers the gateway from
-canned data and injects failures. It covers the success flow and, for every
-request, no response, HTTP errors, malformed, empty, `null`, non-object,
-missing-field and `error` bodies, plus an unknown-outcome resend that must
-reuse the same idempotency key. No network access or API key is needed.
+canned data in the documented response shapes (Jobs carry `"error": null`)
+and injects failures. It covers the success flow, a Job that ends `failed`
+and, for every request, no response, HTTP errors, malformed, empty, `null`,
+non-object, missing-field and `error` bodies, plus unknown-outcome resends
+(including an accepted 202 without a readable Job id) that must reuse the same
+body and idempotency key. No network access or API key is needed.
+
+The stub cannot catch a wrong assumption about the real response shape, so
+after changing a request or a field check, also run the blocks once against
+the real gateway with the cheapest image model and a small `approved_cap`.
 
 Requirements: bash, jq (1.6 or later), Python 3. The runner puts the stub first
 on `PATH`, so real curl is not called.

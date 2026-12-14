@@ -39,11 +39,19 @@ with open(os.path.join(state, 'calls.jsonl'), 'a') as f:
     f.write(json.dumps({'op': op, 'method': method, 'url': url, 'auth': auth, 'idem': idem, 'body': json.loads(body) if body else None}) + '\n')
 ok = {
     'models': {'models': [{'id': 'openai/gpt-image-2', 'operations': [{'operation': 'generate_image'}]}]},
-    'contract': {'operations': [{'operation': 'generate_image', 'input_modes': ['text'], 'parameters': [{'name': 'resolution', 'required': False, 'values': ['1K'], 'default': '1K'}]}]},
+    # GET /v1/models/{id}?view=contract wraps the model under "model".
+    'contract': {'schema_version': '1', 'model': {'id': 'openai/gpt-image-2', 'operations': [{'operation': 'generate_image', 'input_modes': ['text'], 'parameters': [{'name': 'resolution', 'type': 'string', 'required': False, 'values': ['1K'], 'default': '1K'}]}]}},
     'quote': {'supply': {'available': True}, 'expected_amount': '0.04', 'official': {'amount': '0.05'}},
-    'submit': {'id': '123', 'status': 'queued'},
-    'status': {'status': 'succeeded'},
-    'job': {'id': '123', 'status': 'succeeded', 'billing': {'total_charged_by_yir': '0.04'}, 'result': {'files': [{'url': 'https://cdn.example/out/a.png?sig=1'}]}},
+    # Job envelopes as documented: a successful Job carries "error": null.
+    'submit': {'id': '123', 'object': 'job', 'status': 'queued', 'model': 'openai/gpt-image-2', 'error': None, 'created_at': 1790000000, 'urls': {'get': '/v1/jobs/123', 'cancel': '/v1/jobs/123/cancel'}},
+    'status': {'id': '123', 'object': 'job', 'status': 'succeeded', 'error': None},
+    'job': {'id': '123', 'object': 'job', 'status': 'succeeded', 'error': None, 'billing': {'status': 'settled', 'total_charged_by_yir': '0.04'}, 'result': {'availability': 'available', 'files': [{'url': 'https://cdn.example/out/a.png?sig=1', 'media_type': 'image/png'}]}},
+}
+okcode = 202 if op == 'submit' else 200
+job_error = {'code': 'YIR_PROVIDER_FAILED', 'message': 'mock provider failure', 'action': 'retry_or_change_model'}
+failed = {
+    'status': {'id': '123', 'object': 'job', 'status': 'failed', 'error': job_error},
+    'job': {'id': '123', 'object': 'job', 'status': 'failed', 'error': job_error, 'billing': {'status': 'settled', 'total_charged_by_yir': '0.01'}, 'result': None},
 }
 fault = None
 for spec in filter(None, os.environ.get('YIR_FAULT', '').split(',')):
@@ -68,9 +76,10 @@ if op == 'download':
     finish(200, 'PNGDATA')
 err = lambda c: json.dumps({'error': {'code': c, 'message': 'mock ' + c, 'action': 'fix'}})
 table = {
-    None: (200, json.dumps(ok[op])), 'http500': (500, err('YIR_INTERNAL')), 'http404': (404, err('YIR_NOT_FOUND')),
-    'http500html': (502, '<html>bad gateway</html>'), 'malformed': (200, '<html>oops'), 'empty': (200, ''),
-    'null': (200, 'null'), 'array': (200, '[]'), 'missing': (200, '{}'), 'error200': (200, err('YIR_INVALID_REQUEST')),
+    None: (okcode, json.dumps(ok[op])), 'http500': (500, err('YIR_INTERNAL')), 'http404': (404, err('YIR_NOT_FOUND')),
+    'http500html': (502, '<html>bad gateway</html>'), 'malformed': (okcode, '<html>oops'), 'empty': (okcode, ''),
+    'null': (okcode, 'null'), 'array': (okcode, '[]'), 'missing': (okcode, '{}'), 'error200': (okcode, err('YIR_INVALID_REQUEST')),
+    'failedjob': (200, json.dumps(failed.get(op, {}))),
     'unavailable': (200, json.dumps({'supply': {'available': False}, 'expected_amount': None})),
     'running': (200, json.dumps({'status': 'running'})),
 }

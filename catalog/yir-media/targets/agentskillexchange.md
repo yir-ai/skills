@@ -36,5 +36,5 @@ The `skills` npm package is maintained by Vercel Labs / third parties. If you us
 package version:
 
 ```bash
-npm exec --package=skills@1.5.7 -- skills add agentskillexchange/skills --skill generate-media-with-yir
+npm exec --package=skills@1.5.7 -- skills add agentskillexchange/skills --skill 'Generate Media with Yir'
 ```
