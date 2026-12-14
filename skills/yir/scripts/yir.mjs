@@ -142,6 +142,8 @@ class APIError extends Error {
     this.retryable = err.retryable ?? false;
     this.action = err.action;
     this.requestId = body && typeof body === "object" ? body.request_id : undefined;
+    // Docs entry that explains the error and how to fix it.
+    this.docUrl = typeof err.doc_url === "string" && err.doc_url ? err.doc_url : undefined;
     // Retry-After of a 429 YIR_RATE_LIMITED (per-API-key requests per minute), in ms.
     const seconds = Number.parseInt(retryAfter ?? "", 10);
     this.retryAfterMs = seconds > 0 ? Math.min(seconds, 60) * 1000 : undefined;
@@ -1008,7 +1010,7 @@ async function cmdBatch(file, values) {
         }
       }
       if (s.status === "succeeded") s.download_status = "failed";
-      s.error = e instanceof APIError ? { code: e.code, message: e.message, request_id: e.requestId } : { message: e.message };
+      s.error = e instanceof APIError ? { code: e.code, message: e.message, request_id: e.requestId, doc_url: e.docUrl } : { message: e.message };
       log(`${j.name}: ${e.code || ""} ${e.message}`);
     } finally {
       await persist();
@@ -1096,7 +1098,7 @@ main(process.argv.slice(2)).then(code => { process.exitCode = code ?? 0; }, e =>
     log(`error: ${e.message}`);
     process.exitCode = 2;
   } else if (e instanceof APIError) {
-    print({ error: { http_status: e.status, code: e.code, message: e.message, retryable: e.retryable, action: e.action, request_id: e.requestId }, hint: hint(e) });
+    print({ error: { http_status: e.status, code: e.code, message: e.message, retryable: e.retryable, action: e.action, request_id: e.requestId, doc_url: e.docUrl }, hint: hint(e) });
     process.exitCode = 1;
   } else {
     log(`error: ${e?.message || e}`);
