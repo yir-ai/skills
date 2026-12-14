@@ -248,7 +248,7 @@ API failures print `{"error": {code, message, action, retryable, request_id}, "h
 - `YIR_BUDGET_EXCEEDED`: the current price exceeds `--max-cost`; the message names the lowest current estimate. Quote again and tell the user the old cap and the new price, then let them choose: raise `--max-cost`, or pick a cheaper model or spec. Do not raise the cap or relax `fidelity` on your own.
 - `YIR_INVALID_REQUEST`, `YIR_MODEL_NOT_FOUND`: re-check with `models` / `model <id>`.
 - `YIR_FIDELITY_EXCLUDED`: no channel meets the requested `fidelity`; use `genuine`, or another model.
-- `YIR_CONTENT_REJECTED`: the prompt or input was refused; ask the user to change it.
+- `YIR_CONTENT_REJECTED`: the prompt or input was refused; ask the user to change it. With action `fix_request`, the message names a routing setting (such as `fidelity`) that ruled out channels that might accept it: tell the user, and relax it only if they agree.
 - `YIR_INPUT_REJECTED`: the provider rejected the parameters or input files; `error.provider_error.message` says why (for example a reference video below the pixel minimum). Fix the input and submit again; do not retry unchanged.
 - `YIR_NO_EXECUTABLE_ROUTE` with `Retry-After`: every channel that can run this request is temporarily down. Do not retry immediately or in a loop; wait at least the `Retry-After` seconds (the hint names them), or offer the user another model.
 - `YIR_NO_EXECUTABLE_ROUTE`, `YIR_TEMPORARILY_UNAVAILABLE`, `YIR_RATE_LIMITED`: try other parameters or another model, or retry later.
