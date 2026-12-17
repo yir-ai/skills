@@ -17357,6 +17357,10 @@
           "kind": "default_only",
           "fal_default": true
         },
+        "hdr": {
+          "kind": "default_only",
+          "fal_default": false
+        },
         "prompt": {
           "kind": "prompt"
         },
@@ -17547,6 +17551,10 @@
           "kind": "reference",
           "role": "last_frame",
           "required": false
+        },
+        "hdr": {
+          "kind": "default_only",
+          "fal_default": false
         },
         "prompt": {
           "kind": "prompt"
@@ -17763,6 +17771,10 @@
         "enable_safety_checker": {
           "kind": "default_only",
           "fal_default": true
+        },
+        "hdr": {
+          "kind": "default_only",
+          "fal_default": false
         },
         "prompt": {
           "kind": "prompt"
@@ -17992,6 +18004,10 @@
         "enable_safety_checker": {
           "kind": "default_only",
           "fal_default": true
+        },
+        "hdr": {
+          "kind": "default_only",
+          "fal_default": false
         },
         "prompt": {
           "kind": "prompt"
@@ -18231,6 +18247,10 @@
         "enable_safety_checker": {
           "kind": "default_only",
           "fal_default": true
+        },
+        "hdr": {
+          "kind": "default_only",
+          "fal_default": false
         },
         "prompt": {
           "kind": "prompt"
