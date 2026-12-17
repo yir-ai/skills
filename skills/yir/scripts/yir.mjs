@@ -393,8 +393,26 @@ async function withDefaults(model, operation, mode, params, refs = []) {
   if (!op) throw new UsageError(`${model} ${operation} supports input modes ${ops.flatMap(o => o.input_modes).join(", ")}, not "${mode}"`);
   if (op.operation === "generate_3d") checkReferences(model, mode, op.input_constraints?.[mode], refs);
   const rules = new Map((op.parameters || []).map(p => [p.name, p]));
+  const pixels = rules.get("size")?.pixel_size;
+  let pixelRatio;
+  if (pixels && params.size !== undefined) {
+    const match = /^([1-9]\d{0,4})x([1-9]\d{0,4})$/.exec(params.size);
+    const w = Number(match?.[1]), h = Number(match?.[2]);
+    if (!match || Math.min(w, h) < pixels.min_side || Math.max(w, h) > pixels.max_side) {
+      throw new UsageError(`size must be WIDTHxHEIGHT with both sides between ${pixels.min_side} and ${pixels.max_side} pixels`);
+    }
+    let a = w, b = h;
+    while (b) [a, b] = [b, a % b];
+    pixelRatio = `${w / a}:${h / a}`;
+    const tier = w * h > pixels.max_1k_pixels ? "2K" : "1K";
+    if ((params.resolution !== undefined && params.resolution !== tier) ||
+        (params.aspect_ratio !== undefined && !["auto", pixelRatio].includes(params.aspect_ratio))) {
+      throw new UsageError("size conflicts with resolution or aspect_ratio. Specify size alone.");
+    }
+  }
   for (const [name, value] of Object.entries(params)) {
     const p = rules.get(name);
+    if (p && name === "aspect_ratio" && pixelRatio && value === pixelRatio) continue;
     if (!p) throw new UsageError(`${model} (${mode} input) has no parameter "${name}"; allowed: ${[...rules.keys()].join(", ")}`);
     if (p.values && !p.values.includes(value)) throw new UsageError(`${name}=${JSON.stringify(value)} is not allowed for ${model}; values: ${JSON.stringify(p.values)}`);
     if (typeof value === "number" && ((p.minimum !== undefined && value < p.minimum) || (p.maximum !== undefined && value > p.maximum))) {
@@ -637,7 +655,9 @@ async function cmdModel(id, values) {
     }
     out.push("  parameters:");
     for (const p of op.parameters || []) {
-      const range = (p.values ? `values ${JSON.stringify(p.values)}` : `${p.minimum ?? ""}..${p.maximum ?? ""}`) + (p.string_values ? ` or ${JSON.stringify(p.string_values)}` : "");
+      const range = p.pixel_size
+        ? `WIDTHxHEIGHT, ${p.pixel_size.min_side}..${p.pixel_size.max_side} px per side, 2K above ${p.pixel_size.max_1k_pixels} pixels`
+        : (p.values ? `values ${JSON.stringify(p.values)}` : `${p.minimum ?? ""}..${p.maximum ?? ""}`) + (p.string_values ? ` or ${JSON.stringify(p.string_values)}` : "");
       out.push(`    ${p.name} (${p.type}${p.required ? ", required" : ""}) ${range}${p.default !== undefined ? ` default ${JSON.stringify(p.default)}` : ""}`);
     }
   }

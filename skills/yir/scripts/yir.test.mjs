@@ -27,6 +27,7 @@ async function fixture(t, jobs, state = {jobs:{}}) {
     else if(p.includes('/models/test/suno')) data={operations:[{operation:'generate_music',input_modes:['text','reference'],parameters:[{name:'instrumental',type:'boolean',required:false,default:false},{name:'lyrics_optimizer',type:'boolean',required:false,default:false},{name:'n',type:'integer',required:false,values:[2],default:2}]}]};
     else if(p==='/v1/files') { const meta=JSON.parse(opts.body).files[0]; await appendFile(process.env.CALLS+'.files',JSON.stringify(meta)+'\\n'); data={files:[{id:'file_11111111-1111-4111-8111-111111111111',status:'ready'}]}; }
     else if(p.includes('/models/test/sfx')) data={operations:[{operation:'generate_sound_effect',input_modes:['text'],parameters:[{name:'duration',type:'integer',required:false,default:5,minimum:1,maximum:22},{name:'n',type:'integer',required:false,values:[1]}]}]};
+    else if(p.includes('/models/test/pixels')) data={operations:[{operation:'generate_image',input_modes:['text'],parameters:[{name:'size',type:'string',pixel_size:{min_side:512,max_side:2048,max_1k_pixels:2250000}},{name:'resolution',values:['1K','2K'],default:'1K'},{name:'aspect_ratio',values:['1:1','auto'],default:'1:1'}]}]};
     else if(p.includes('/models/')) data={operations:[{operation:'generate_image',input_modes:['text'],parameters:[{name:'size',type:'string',required:false,values:['3136x1344']}]},{operation:'generate_video',input_modes:['text','image','reference'],parameters:[{name:'fps',type:'integer',required:false,values:[24]}]},{operation:'generate_music',input_modes:['text'],parameters:[{name:'instrumental',type:'boolean',required:false,default:false},{name:'lyrics_optimizer',type:'boolean',required:false,default:false},{name:'duration',type:'integer',required:false,values:[30,60,120],default:60},{name:'n',type:'integer',required:false,values:[1,2]}]}]};
     else if(p.endsWith('/quotes')) { await appendFile(process.env.CALLS+'.paths',p+'\\n'); if ('max_cost' in JSON.parse(opts.body)) return new Response(JSON.stringify({error:{code:'YIR_INVALID_REQUEST',message:'max_cost is not allowed in this request.'}}),{status:400}); data=process.env.UNKNOWN_QUOTE==='1'?{primary:{amount:null},supply:{available:true}}:{expected_amount:'0.05',primary:{amount:'0.05',kind:'fixed'},official:process.env.OFFICIAL?{amount:process.env.OFFICIAL,kind:'estimate'}:{amount:null,kind:'unavailable'},supply:{available:true}}; }
     else if(p.endsWith('/generations')) {
@@ -176,6 +177,16 @@ test('exact pixels pass through without synthesized resolution defaults', async 
  const f=await fixture(t,['exact']); const path=join(f.dir,'plan.json'); const plan=JSON.parse(await readFile(path,'utf8'));
  plan.jobs[0].params={size:'3136x1344'}; await writeFile(path,JSON.stringify(plan));
  const r=await f.run(); assert.equal(r.code,0); assert.deepEqual(r.calls[0].parameters,{size:'3136x1344'});
+});
+
+test('continuous pixel sizes preserve exact intent and reject invalid input before submission', async t => {
+ for(const [params,valid] of [[{size:'699x725'},true],[{size:'631x732',aspect_ratio:'631:732'},true],[{size:'511x725'},false],[{size:'699x725',resolution:'2K'},false]]){
+  const f=await fixture(t,['pixels']); const path=join(f.dir,'plan.json'); const plan=JSON.parse(await readFile(path,'utf8'));
+  plan.defaults.model='test/pixels'; plan.jobs[0].params=params; await writeFile(path,JSON.stringify(plan));
+  const r=await f.run();
+  if(valid){assert.equal(r.code,0,r.stderr); assert.deepEqual(r.calls[0].parameters,params);}
+  else {assert.notEqual(r.code,0); assert.equal(r.calls.length,0);assert.match(r.stderr,/size/);}
+ }
 });
 
 test('native video fps passes through without a synthesized default', async t => {
