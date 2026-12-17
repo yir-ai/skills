@@ -386,7 +386,8 @@
           "kind": "output_count"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 21000
         },
         "resolution": {
           "kind": "param",
@@ -464,7 +465,8 @@
           "kind": "output_count"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 21000
         },
         "resolution": {
           "kind": "param",
@@ -904,7 +906,8 @@
           "fal_default": null
         },
         "motion_prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 1200
         },
         "resolution": {
           "kind": "param",
@@ -996,7 +999,8 @@
           "kind": "output_count"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 10000
         },
         "quality": {
           "kind": "param",
@@ -1189,7 +1193,8 @@
           "fal_default": null
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 26000
         },
         "resolution": {
           "kind": "param",
@@ -1270,7 +1275,8 @@
           "fal_default": null
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 26000
         },
         "resolution": {
           "kind": "param",
@@ -1385,7 +1391,8 @@
         },
         "prompt": {
           "kind": "prompt",
-          "reference_tokens": "kling4"
+          "reference_tokens": "kling4",
+          "max_characters": 26000
         },
         "resolution": {
           "kind": "param",
@@ -1485,7 +1492,8 @@
           "required": false
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 52000
         },
         "resolution": {
           "kind": "param",
@@ -1555,7 +1563,8 @@
           "fal_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 52000
         },
         "resolution": {
           "kind": "param",
@@ -1861,7 +1870,8 @@
           "fal_default": null
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2500
         },
         "shot_type": {
           "kind": "default_only",
@@ -1956,7 +1966,8 @@
           "fal_default": null
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2500
         },
         "shot_type": {
           "kind": "default_only",
@@ -2057,7 +2068,8 @@
           "fal_default": null
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2500
         },
         "shot_type": {
           "kind": "default_only",
@@ -2157,7 +2169,8 @@
           "require_matching_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2500
         },
         "shot_type": {
           "kind": "default_only",
@@ -2242,7 +2255,8 @@
           "fal_default": null
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2500
         },
         "shot_type": {
           "kind": "default_only",
@@ -2337,7 +2351,8 @@
           "fal_default": null
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2500
         },
         "shot_type": {
           "kind": "default_only",
@@ -2438,7 +2453,8 @@
           "fal_default": null
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2500
         },
         "shot_type": {
           "kind": "default_only",
@@ -2538,7 +2554,8 @@
           "require_matching_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2500
         },
         "shot_type": {
           "kind": "default_only",
@@ -2623,7 +2640,8 @@
           "fal_default": null
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2500
         },
         "shot_type": {
           "kind": "default_only",
@@ -2718,7 +2736,8 @@
           "fal_default": null
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2500
         },
         "shot_type": {
           "kind": "default_only",
@@ -2819,7 +2838,8 @@
           "fal_default": null
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2500
         },
         "shot_type": {
           "kind": "default_only",
@@ -2919,7 +2939,8 @@
           "require_matching_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2500
         },
         "shot_type": {
           "kind": "default_only",
@@ -3075,7 +3096,8 @@
           "required": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2500
         },
         "resolution": {
           "kind": "param",
@@ -3148,7 +3170,8 @@
           "fal_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2500
         },
         "resolution": {
           "kind": "param",
@@ -3236,7 +3259,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 20000
         },
         "prompt_expander": {
           "kind": "default_only",
@@ -3314,7 +3338,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 20000
         },
         "prompt_expander": {
           "kind": "default_only",
@@ -3559,7 +3584,8 @@
           "required": false
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 20000
         },
         "resolution": {
           "kind": "param",
@@ -3671,7 +3697,8 @@
           "note": "Yir does not accept this file input"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 20000
         },
         "reference_audio_urls": {
           "kind": "reference",
@@ -3779,7 +3806,8 @@
           "fal_default": false
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 20000
         },
         "resolution": {
           "kind": "param",
@@ -3883,7 +3911,8 @@
           "required": false
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 20000
         },
         "resolution": {
           "kind": "param",
@@ -3995,7 +4024,8 @@
           "note": "Yir does not accept this file input"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 20000
         },
         "reference_audio_urls": {
           "kind": "reference",
@@ -4103,7 +4133,8 @@
           "fal_default": false
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 20000
         },
         "resolution": {
           "kind": "param",
@@ -4690,7 +4721,8 @@
           "required": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "reasoning_level": {
           "kind": "default_only",
@@ -4765,7 +4797,8 @@
           "fal_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "reasoning_level": {
           "kind": "default_only",
@@ -6693,7 +6726,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 5000
         },
         "sync_mode": {
           "kind": "delivery",
@@ -6762,7 +6796,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 5000
         },
         "sync_mode": {
           "kind": "delivery",
@@ -7192,7 +7227,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 5000
         },
         "sync_mode": {
           "kind": "delivery",
@@ -7268,7 +7304,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 5000
         },
         "sync_mode": {
           "kind": "delivery",
@@ -7986,7 +8023,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "safety_tolerance": {
           "kind": "default_only",
@@ -8111,7 +8149,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "safety_tolerance": {
           "kind": "default_only",
@@ -9588,7 +9627,8 @@
           "required": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2000
         },
         "prompt_optimizer": {
           "kind": "default_only",
@@ -9656,7 +9696,8 @@
           "required": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2000
         },
         "prompt_optimizer": {
           "kind": "default_only",
@@ -9719,7 +9760,8 @@
           "required": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2000
         },
         "prompt_optimizer": {
           "kind": "default_only",
@@ -9777,7 +9819,8 @@
           "fal_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2000
         },
         "prompt_optimizer": {
           "kind": "default_only",
@@ -9845,7 +9888,8 @@
           "required": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2000
         },
         "prompt_optimizer": {
           "kind": "default_only",
@@ -9908,7 +9952,8 @@
           "fal_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 2000
         },
         "prompt_optimizer": {
           "kind": "default_only",
@@ -9990,7 +10035,8 @@
           "require_matching_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 10000
         },
         "pronunciation_dict": {
           "kind": "default_only",
@@ -10150,7 +10196,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "resolution": {
           "kind": "param",
@@ -10308,7 +10355,8 @@
           "note": "Yir does not accept PDF input"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "resolution": {
           "kind": "param",
@@ -10452,7 +10500,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "resolution": {
           "kind": "param",
@@ -10578,7 +10627,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "resolution": {
           "kind": "param",
@@ -10782,7 +10832,8 @@
           }
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 10000
         }
       },
       "yir_parameters": {
@@ -11002,7 +11053,8 @@
           }
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 10000
         }
       },
       "yir_parameters": {
@@ -11904,7 +11956,8 @@
           "fal_default": 0.5
         },
         "text": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 5000
         },
         "timestamps": {
           "kind": "default_only",
@@ -12049,7 +12102,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 5000
         },
         "seed": {
           "kind": "default_only",
@@ -12222,7 +12276,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 5000
         },
         "seed": {
           "kind": "default_only",
@@ -12281,7 +12336,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 5000
         },
         "seed": {
           "kind": "default_only",
@@ -12359,7 +12415,8 @@
           "fal_default": null
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 5000
         },
         "reference_image_urls": {
           "kind": "reference",
@@ -12448,7 +12505,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 5000
         },
         "seed": {
           "kind": "default_only",
@@ -12519,7 +12577,8 @@
           "fal_default": null
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 5000
         },
         "resolution": {
           "kind": "param",
@@ -12606,7 +12665,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 800
         },
         "seed": {
           "kind": "default_only",
@@ -13229,7 +13289,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "resolution": {
           "kind": "param",
@@ -13335,7 +13396,8 @@
           "note": "Yir does not accept PDF input"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "resolution": {
           "kind": "param",
@@ -13444,7 +13506,8 @@
           "note": "the file format depends on the delivering channel; Yir cannot set it yet"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "resolution": {
           "kind": "param",
@@ -13600,7 +13663,8 @@
           "note": "Yir does not accept PDF input"
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "resolution": {
           "kind": "param",
@@ -14059,7 +14123,8 @@
           "required": false
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "prompt_expansion_mode": {
           "kind": "default_only",
@@ -14156,7 +14221,8 @@
           "required": false
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "prompt_expansion_mode": {
           "kind": "default_only",
@@ -14238,7 +14304,8 @@
           "fal_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "prompt_expansion_mode": {
           "kind": "default_only",
@@ -14355,7 +14422,8 @@
           "fal_default": null
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "prompt_expansion_mode": {
           "kind": "default_only",
@@ -14462,7 +14530,8 @@
           "fal_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 50000
         },
         "prompt_expansion_mode": {
           "kind": "default_only",
@@ -14564,7 +14633,8 @@
           "required": false
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 7000
         },
         "prompt_expansion_mode": {
           "kind": "default_only",
@@ -14662,7 +14732,8 @@
           "fal_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 7000
         },
         "prompt_expansion_mode": {
           "kind": "default_only",
@@ -14767,7 +14838,8 @@
           "fal_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 7000
         },
         "prompt_expansion_mode": {
           "kind": "default_only",
@@ -14861,7 +14933,8 @@
           "fal_default": false
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 20000
         },
         "resolution": {
           "kind": "param",
@@ -14945,7 +15018,8 @@
           "required": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 20000
         },
         "resolution": {
           "kind": "param",
@@ -15044,7 +15118,8 @@
           "fal_default": null
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 20000
         },
         "resolution": {
           "kind": "param",
@@ -15137,7 +15212,8 @@
           "fal_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 8000
         },
         "seed": {
           "kind": "default_only",
@@ -15235,7 +15311,8 @@
           "required": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 8000
         },
         "seed": {
           "kind": "default_only",
@@ -15327,7 +15404,8 @@
           "fal_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 8000
         },
         "reference_audio_urls": {
           "kind": "reference",
@@ -15385,6 +15463,385 @@
           ],
           "default": 1
         }
+      }
+    },
+    "meta/muse-video-2/text-to-video": {
+      "model": "meta/muse-video-2.0",
+      "operation": "generate_video",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "16:9"
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 5
+        },
+        "prompt": {
+          "kind": "prompt",
+          "max_characters": 8000
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "720p"
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 10,
+          "minimum": 4,
+          "maximum": 30
+        },
+        "resolution": {
+          "values": [
+            "720p"
+          ],
+          "default": "720p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "16:9"
+        },
+        "generate_audio": {
+          "values": [
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "meta/muse-video-2/reference-to-video": {
+      "model": "meta/muse-video-2.0",
+      "operation": "generate_video",
+      "input_type": "reference",
+      "references": {
+        "min": 1,
+        "max": 20,
+        "by_role": {
+          "reference_audio": {
+            "minimum": 0,
+            "maximum": 5
+          },
+          "reference_image": {
+            "minimum": 0,
+            "maximum": 20
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 5
+          }
+        }
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": "16:9"
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 5
+        },
+        "prompt": {
+          "kind": "prompt",
+          "reference_tokens": "typed",
+          "max_characters": 8000
+        },
+        "reference_audio_urls": {
+          "kind": "reference",
+          "role": "reference_audio",
+          "required": false
+        },
+        "reference_image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": false
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "720p"
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 10,
+          "minimum": 4,
+          "maximum": 30
+        },
+        "resolution": {
+          "values": [
+            "720p"
+          ],
+          "default": "720p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "auto"
+          ],
+          "default": "16:9"
+        },
+        "task_type": {
+          "values": [
+            "auto",
+            "reference",
+            "extend"
+          ],
+          "default": "auto"
+        },
+        "generate_audio": {
+          "values": [
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "meta/muse-video-2/video-to-video": {
+      "model": "meta/muse-video-2.0",
+      "operation": "generate_video",
+      "input_type": "reference",
+      "references": {
+        "min": 1,
+        "max": 20,
+        "by_role": {
+          "reference_audio": {
+            "minimum": 0,
+            "maximum": 5
+          },
+          "reference_image": {
+            "minimum": 0,
+            "maximum": 20
+          },
+          "reference_video": {
+            "minimum": 1,
+            "maximum": 5
+          }
+        }
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "param",
+          "param": "aspect_ratio",
+          "fal_default": null
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 5
+        },
+        "prompt": {
+          "kind": "prompt",
+          "reference_tokens": "typed",
+          "max_characters": 8000
+        },
+        "reference_audio_urls": {
+          "kind": "reference",
+          "role": "reference_audio",
+          "required": false
+        },
+        "reference_image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": false
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "720p"
+        },
+        "video_urls": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": true
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 10,
+          "minimum": 4,
+          "maximum": 30
+        },
+        "resolution": {
+          "values": [
+            "720p"
+          ],
+          "default": "720p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "auto"
+          ],
+          "default": "16:9"
+        },
+        "task_type": {
+          "values": [
+            "auto",
+            "reference",
+            "extend"
+          ],
+          "default": "auto"
+        },
+        "generate_audio": {
+          "values": [
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "meta/muse-video-2/continue-video": {
+      "model": "meta/muse-video-2.0",
+      "operation": "generate_video",
+      "input_type": "reference",
+      "references": {
+        "min": 1,
+        "max": 20,
+        "by_role": {
+          "reference_audio": {
+            "minimum": 0,
+            "maximum": 5
+          },
+          "reference_image": {
+            "minimum": 0,
+            "maximum": 20
+          },
+          "reference_video": {
+            "minimum": 1,
+            "maximum": 1
+          }
+        }
+      },
+      "fields": {
+        "aspect_ratio": {
+          "kind": "unsupported",
+          "note": "Yir extends follow the input video aspect ratio; omit aspect_ratio"
+        },
+        "duration": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": 5
+        },
+        "prompt": {
+          "kind": "prompt",
+          "reference_tokens": "typed",
+          "max_characters": 8000
+        },
+        "reference_audio_urls": {
+          "kind": "reference",
+          "role": "reference_audio",
+          "required": false
+        },
+        "reference_image_urls": {
+          "kind": "reference",
+          "role": "reference_image",
+          "required": false
+        },
+        "resolution": {
+          "kind": "param",
+          "param": "resolution",
+          "fal_default": "720p"
+        },
+        "video_url": {
+          "kind": "reference",
+          "role": "reference_video",
+          "required": true,
+          "first": true
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 10,
+          "minimum": 4,
+          "maximum": 30
+        },
+        "resolution": {
+          "values": [
+            "720p"
+          ],
+          "default": "720p"
+        },
+        "aspect_ratio": {
+          "values": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "auto"
+          ],
+          "default": "16:9"
+        },
+        "task_type": {
+          "values": [
+            "auto",
+            "reference",
+            "extend"
+          ],
+          "default": "auto"
+        },
+        "generate_audio": {
+          "values": [
+            true
+          ],
+          "default": true
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      },
+      "fixed_parameters": {
+        "task_type": "extend"
       }
     },
     "openai/gpt-image-2": {
@@ -16107,7 +16564,8 @@
           "fal_default": ""
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 1500
         },
         "resolution": {
           "kind": "param",
@@ -17062,7 +17520,8 @@
           "required": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 300
         }
       },
       "yir_parameters": {
@@ -17280,7 +17739,8 @@
           "fal_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 25000
         },
         "resolution": {
           "kind": "param",
@@ -17362,7 +17822,8 @@
           "fal_default": false
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 25000
         },
         "resolution": {
           "kind": "param",
@@ -17455,7 +17916,8 @@
           "required": false
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 25000
         },
         "resolution": {
           "kind": "param",
@@ -17557,7 +18019,8 @@
           "fal_default": false
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 25000
         },
         "resolution": {
           "kind": "param",
@@ -17654,7 +18117,8 @@
           "fal_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 25000
         },
         "reference_audio_urls": {
           "kind": "reference",
@@ -17777,7 +18241,8 @@
           "fal_default": false
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 25000
         },
         "reference_audio_urls": {
           "kind": "reference",
@@ -17886,7 +18351,8 @@
           "fal_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 25000
         },
         "reference_audio_urls": {
           "kind": "reference",
@@ -18010,7 +18476,8 @@
           "fal_default": false
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 25000
         },
         "reference_audio_urls": {
           "kind": "reference",
@@ -18135,7 +18602,8 @@
           "fal_default": true
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 25000
         },
         "reference_video_urls": {
           "kind": "reference",
@@ -18253,7 +18721,8 @@
           "fal_default": false
         },
         "prompt": {
-          "kind": "prompt"
+          "kind": "prompt",
+          "max_characters": 25000
         },
         "reference_video_urls": {
           "kind": "reference",

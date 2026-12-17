@@ -146,6 +146,10 @@ export function translate(dialect, endpoint, input) {
         if (present) prompt = String(value)
         // fal Kling 4.0 numbers references as @Image1 / @Video1; Yir's portable spelling is @image_1 / @video_1.
         if (present && field.reference_tokens === 'kling4') prompt = prompt.replace(/@(Image|Video)(\d+)\b/g, (_, media, index) => `@${media.toLowerCase()}_${index}`)
+        if (present && field.reference_tokens === 'typed') prompt = prompt.replace(/@(Image|Video|Audio)(\d+)\b/g, (_, media, index) => `@${media.toLowerCase()}_${index}`)
+        if (present && field.max_characters && [...prompt].length > field.max_characters) {
+          errors.push({ field: name, reason: `prompt has ${[...prompt].length} characters; Yir accepts at most ${field.max_characters} for this model` })
+        }
         break
       case 'hdr':
         if (present && typeof value !== 'boolean') {
@@ -161,6 +165,10 @@ export function translate(dialect, endpoint, input) {
           break
         }
         const urls = Array.isArray(value) ? value : [value]
+        if (field.required && urls.length === 0) {
+          errors.push({ field: name, reason: 'required input file is missing' })
+          break
+        }
         // A source video (fal HappyWan edit/extend video_url) must be the first reference video: Yir edits or extends Video 1.
         // It is exactly one URL; an empty or multi-item array would let a helper reference video become Video 1.
         if (field.first && (urls.length !== 1 || typeof urls[0] !== 'string' || !urls[0].trim())) {
