@@ -96,6 +96,9 @@ node scripts/yir.mjs image -m openai/gpt-image-2.6-flare --prompt "..." -p outpu
 # Text to video
 node scripts/yir.mjs video -m bytedance/seedance-2.0-mini --prompt "..." -p duration=5 -p resolution=480p
 
+# Seedance 2.6 accepts 4–30 seconds at 720p, 1080p or 4K. Specify the ratio for text generation.
+node scripts/yir.mjs video -m bytedance/seedance-2.6 --prompt "A sailboat rounds the headland" -p resolution=4K -p aspect_ratio=16:9 -p duration=5
+
 # Native 4K (Seedance 2.5 via APIMart or KIE). Text and reference generation use 16:9; first-frame video uses auto.
 node scripts/yir.mjs video -m bytedance/seedance-2.5 --prompt "A small boat on a calm lake" -p resolution=4K -p aspect_ratio=16:9 -p duration=4
 
@@ -121,7 +124,10 @@ node scripts/yir.mjs video -m klingai/kling-3.0 --prompt "@hero hands a coffee t
   --ref reference_image@hero=./hero-front.png --ref reference_image@hero=./hero-side.png \
   --ref reference_image@friend=./friend-front.png --ref reference_image@friend=./friend-side.png
 
-# Edit a video (Seedance 2.5): a 4-30 s clip; output length and aspect follow it
+# Extend a clip with Seedance 2.6. Set duration to the length of the new segment.
+node scripts/yir.mjs video -m bytedance/seedance-2.6 --prompt "Continue as the boat leaves the bay" --ref reference_video=./clip.mp4 -p task_type=extend -p duration=5
+
+# Edit a video (Seedance 2.5 or 2.6): a 4-30 s clip; output length and aspect follow it
 node scripts/yir.mjs video -m bytedance/seedance-2.5 --prompt "replace the man with a woman in a red coat" --ref reference_video=./clip.mp4 -p task_type=edit
 
 # New video that copies a clip's motion (Seedance 2.5): describe the motion, not "replace" or "copy exactly",

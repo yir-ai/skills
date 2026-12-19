@@ -107,3 +107,16 @@ test('imports FLUX 3.1 Video Fast, Klein 4B and Recraft V4.1 using their own mod
   assert.equal(edit.code, 1);
   assert.equal(edit.out.errors[0].field, 'image_size');
 });
+
+test('Seedance 2.6 keeps the reference default and follows the clip on edits', async () => {
+  for (const task of [undefined, 'editing', 'extension']) {
+    const { code, out } = await run(['bytedance/seedance-2.6/reference-to-video', '--json', JSON.stringify({
+      prompt: 'a boat at sea', video_urls: ['https://example.com/a.mp4'], task, duration: '5', resolution: '4k',
+    })]);
+    assert.equal(code, 0);
+    assert.equal(out.request.model, 'bytedance/seedance-2.6');
+    assert.equal(out.request.parameters.task_type, task === 'editing' ? 'edit' : task === 'extension' ? 'extend' : 'reference');
+    assert.equal(out.request.parameters.duration, task === 'editing' ? 'auto' : 5);
+    assert.equal(out.request.parameters.resolution, '4K');
+  }
+});

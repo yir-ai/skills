@@ -184,7 +184,11 @@ export function translate(dialect, endpoint, input) {
         const spec = entry.yir_parameters[field.param]
         const raw = present ? value : field.fal_default
         if (raw === undefined || raw === null) break
-        const normalized = normalizeValue(field.param, raw, spec)
+        if (field.values && (typeof raw !== 'string' || !Object.hasOwn(field.values, raw))) {
+          errors.push({ field: name, reason: 'expected one of ' + Object.keys(field.values).join(', ') })
+          break
+        }
+        const normalized = normalizeValue(field.param, field.values ? field.values[raw] : raw, spec)
         if (!allowed(spec, normalized)) {
           const source = present ? 'value' : `${dialect.channel} default`
           errors.push({ field: name, reason: `${source} ${JSON.stringify(raw)} is not an allowed ${field.param} for Yir ${entry.model} (allowed: ${describeAllowed(spec)})${present ? '' : '; pass one of the allowed values explicitly'}` })
@@ -262,6 +266,25 @@ export function translate(dialect, endpoint, input) {
         break
       default:
         errors.push({ field: name, reason: `unknown field kind ${field.kind}` })
+    }
+  }
+
+  // fal coerces the ratio for editing and extension and the duration for editing.
+  // Yir only uses automatic duration to follow a source video, never to pick a new clip length.
+  if (endpoint === 'bytedance/seedance-2.6/reference-to-video') {
+    const edit = parameters.task_type === 'edit'
+    if (edit || parameters.task_type === 'extend') {
+      if (!references.some(ref => ref.role === 'reference_video')) {
+        errors.push({ field: 'video_urls', reason: 'editing and extension require a source video' })
+      }
+      for (const name of edit ? ['aspect_ratio', 'duration'] : ['aspect_ratio']) {
+        if (parameters[name] === 'auto') continue
+        parameters[name] = 'auto'
+        report.push({ field: name, action: 'mapped', detail: 'fal follows the source video for this task, so Yir uses auto' })
+      }
+    }
+    if (!edit && parameters.duration === 'auto') {
+      errors.push({ field: 'duration', reason: 'specify 4–30 seconds explicitly for this task, or use task="editing" to follow the source duration' })
     }
   }
 
