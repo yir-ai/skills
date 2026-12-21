@@ -120,3 +120,27 @@ test('Seedance 2.6 keeps the reference default and follows the clip on edits', a
     assert.equal(out.request.parameters.resolution, '4K');
   }
 });
+
+test('imports Muse text ratios and MAI edit canvases without overriding automatic edits', async () => {
+  for (const [endpoint, input, expected] of [
+    ['meta/muse-image/text-to-image', { aspect_ratio: '9:16' }, { aspect_ratio: '9:16' }],
+    ['meta/muse-image/text-to-image', {}, { aspect_ratio: 'auto' }],
+    ['meta/muse-image/edit', { image_urls: ['https://example.com/a.png'], aspect_ratio: '9:21' }, { aspect_ratio: '9:21' }],
+    ['microsoft/mai-image-2.7/edit', { image_urls: ['https://example.com/a.png'], image_size: 'landscape_3_2' }, { aspect_ratio: '3:2', resolution: '1K' }],
+    ['microsoft/mai-image-2.7/edit', { image_urls: ['https://example.com/a.png'] }, {}],
+    ['microsoft/mai-image-2.7/flash/edit', { image_urls: ['https://example.com/a.png'], image_size: 'landscape_16_9', resolution: '2K' }, { aspect_ratio: '16:9', resolution: '2K' }],
+    ['microsoft/mai-image-2.7/edit', { image_urls: ['https://example.com/a.png'], image_size: { width: 1440, height: 2560 } }, { size: '1440x2560' }],
+  ]) {
+    const { code, out } = await run([endpoint, '--json', JSON.stringify({ prompt: 'a boat', ...input })]);
+    assert.equal(code, 0, endpoint);
+    assert.deepEqual(out.request.parameters, expected, endpoint);
+  }
+});
+
+test('rejects automatic resolution with a fixed MAI preset before quoting', async () => {
+  for (const endpoint of ['microsoft/mai-image-2.7/edit', 'microsoft/mai-image-2.7/flash/edit']) {
+    const { code, out } = await run([endpoint, '--json', JSON.stringify({ prompt: 'a boat', image_urls: ['https://example.com/a.png'], image_size: 'landscape_16_9', resolution: 'auto' })]);
+    assert.equal(code, 1, endpoint);
+    assert.ok(out.errors.some(error => error.field === 'resolution'));
+  }
+});

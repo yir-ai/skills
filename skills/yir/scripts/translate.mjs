@@ -15,6 +15,14 @@ export const FAL_IMAGE_SIZE_PRESETS = {
   landscape_16_9: [1024, 576],
 }
 
+// MAI scales these framing presets to a separate resolution tier.
+const MAI_EDIT_PRESET_RATIOS = {
+  square_hd: '1:1',
+  portrait_4_3: '3:4', landscape_4_3: '4:3',
+  portrait_3_2: '2:3', landscape_3_2: '3:2',
+  portrait_16_9: '9:16', landscape_16_9: '16:9',
+}
+
 // normalizeValue writes a channel value the Yir way: "5s" becomes 5, strings take the contract's spelling.
 export function normalizeValue(param, value, spec) {
   if (param === 'duration' && typeof value === 'string') {
@@ -129,6 +137,8 @@ export function translate(dialect, endpoint, input) {
     return { ok: false, jobs: 0, report, errors: [{ field: '(endpoint)', reason: entry.unsupported }] }
   }
   const body = input ?? {}
+  const maiEdit = endpoint === 'microsoft/mai-image-2.7/edit' || endpoint === 'microsoft/mai-image-2.7/flash/edit'
+  const maiPreset = maiEdit && typeof body.image_size === 'string' && Object.hasOwn(MAI_EDIT_PRESET_RATIOS, body.image_size)
   const parameters = {}
   const references = []
   let prompt
@@ -184,6 +194,18 @@ export function translate(dialect, endpoint, input) {
         const spec = entry.yir_parameters[field.param]
         const raw = present ? value : field.fal_default
         if (raw === undefined || raw === null) break
+        if (maiEdit && field.param === 'resolution') {
+          const tier = normalizeValue(field.param, raw, spec)
+          if (tier !== '1K' && tier !== '2K') {
+            errors.push({ field: name, reason: 'MAI edit resolution must be 1K or 2K' })
+            break
+          }
+          // fal ignores resolution for custom sizes and reference-led edits.
+          if (!maiPreset) {
+            if (present) report.push({ field: name, action: 'ignored', detail: 'fal resolution applies only to image_size presets' })
+            break
+          }
+        }
         if (field.values && (typeof raw !== 'string' || !Object.hasOwn(field.values, raw))) {
           errors.push({ field: name, reason: 'expected one of ' + Object.keys(field.values).join(', ') })
           break
@@ -225,7 +247,10 @@ export function translate(dialect, endpoint, input) {
         }
         const raw = present ? value : field.fal_default
         if (raw === undefined || raw === null) break
-        const mapped = imageSizeToParameters(raw, entry.yir_parameters, field.exact_size_presets)
+        // A preset expresses a ratio, not a fixed pixel count, on MAI.
+        const mapped = maiPreset
+          ? { aspect_ratio: MAI_EDIT_PRESET_RATIOS[raw] }
+          : imageSizeToParameters(raw, entry.yir_parameters, maiEdit ? {} : field.exact_size_presets)
         if (!mapped) {
           errors.push({ field: name, reason: `${present ? 'value' : `${dialect.channel} default`} ${JSON.stringify(raw)} has no exact Yir resolution tier and aspect ratio; set resolution / aspect_ratio from the Yir model contract instead` })
           break
