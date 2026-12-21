@@ -29,7 +29,15 @@ async function fixture(t, jobs, state = {jobs:{}}) {
     else if(p.includes('/models/test/sfx')) data={operations:[{operation:'generate_sound_effect',input_modes:['text'],parameters:[{name:'duration',type:'integer',required:false,default:5,minimum:1,maximum:22},{name:'n',type:'integer',required:false,values:[1]}]}]};
     else if(p.includes('/models/test/pixels')) data={operations:[{operation:'generate_image',input_modes:['text'],parameters:[{name:'size',type:'string',pixel_size:{min_side:512,max_side:2048,max_1k_pixels:2250000}},{name:'resolution',values:['1K','2K'],default:'1K'},{name:'aspect_ratio',values:['1:1','auto'],default:'1:1'}]}]};
     else if(p.includes('/models/')) data={operations:[{operation:'generate_image',input_modes:['text'],parameters:[{name:'size',type:'string',required:false,values:['3136x1344']}]},{operation:'generate_video',input_modes:['text','image','reference'],parameters:[{name:'fps',type:'integer',required:false,values:[24]}]},{operation:'generate_music',input_modes:['text'],parameters:[{name:'instrumental',type:'boolean',required:false,default:false},{name:'lyrics_optimizer',type:'boolean',required:false,default:false},{name:'duration',type:'integer',required:false,values:[30,60,120],default:60},{name:'n',type:'integer',required:false,values:[1,2]}]}]};
-    else if(p.endsWith('/quotes')) { await appendFile(process.env.CALLS+'.paths',p+'\\n'); if ('max_cost' in JSON.parse(opts.body)) return new Response(JSON.stringify({error:{code:'YIR_INVALID_REQUEST',message:'max_cost is not allowed in this request.'}}),{status:400}); data=process.env.UNKNOWN_QUOTE==='1'?{primary:{amount:null},supply:{available:true}}:{expected_amount:'0.05',primary:{amount:'0.05',kind:'fixed'},official:process.env.OFFICIAL?{amount:process.env.OFFICIAL,kind:'estimate'}:{amount:null,kind:'unavailable'},supply:{available:true}}; }
+    else if(p.endsWith('/quotes')) {
+      await appendFile(process.env.CALLS+'.paths',p+'\\n');
+      const cap=JSON.parse(opts.body).max_cost;
+      data=process.env.UNKNOWN_QUOTE==='1'?{primary:{amount:null},supply:{available:true}}:{
+        expected_amount:'0.05',primary:{amount:'0.05',kind:'fixed'},supply:{available:true},
+        official:process.env.OFFICIAL?{amount:process.env.OFFICIAL,kind:'estimate'}:{amount:null,kind:'unavailable'}
+      };
+      if(cap==='0.05') data.fallback={enabled:true,available:false,reason:'budget_insufficient',minimum_budget:'0.156'};
+    }
     else if(p.endsWith('/generations')) {
       if(process.env.MODEL_DOWN==='1') return new Response(JSON.stringify({error:{code:'YIR_NO_EXECUTABLE_ROUTE',message:'every channel is temporarily unavailable',retryable:true,action:'retry_later',doc_url:'https://yir.ai/docs/production/error-codes#yir_no_executable_route'}}),{status:422,headers:{'retry-after':'1200'}});
       await appendFile(process.env.CALLS,JSON.stringify(JSON.parse(opts.body))+'\\n'); await appendFile(process.env.CALLS+'.paths',p+'\\n');
@@ -345,6 +353,21 @@ test('keyframes stay image input in --ref order and may repeat a shot', async t 
  assert.equal(call.input.type,'image');
  assert.deepEqual(call.input.references.map(r=>r.role),['first_frame','keyframe','last_frame','keyframe']);
  await assert.rejects(()=>exec(process.execPath,[...base,'--ref','first_frame=https://example.com/a.png','--ref','keyframe=https://example.com/b.png','--ref','reference_image=https://example.com/c.png'],{env}),e=>e.code===2);
+});
+
+test('quote and batch dry run forward the explicit cap and expose the fallback preview',async t=>{
+ const f=await fixture(t,['a']);
+ const mock=join(f.dir,'mock.mjs');
+ const env={...process.env,YIR_API_KEY:'mock',YIR_BASE_URL:'https://mock',CALLS:join(f.dir,'calls')};
+ const quote=await exec(process.execPath,['--import',pathToFileURL(mock).href,script,'quote','image','-m','test/image','--prompt','test','--max-cost','0.05'],{env});
+ const expected={enabled:true,available:false,reason:'budget_insufficient',minimum_budget:'0.156'};
+ assert.deepEqual(JSON.parse(quote.stdout).fallback,expected);
+ for (const cap of ['0.0000001','9223372036854.775808']) {
+   await assert.rejects(exec(process.execPath,['--import',pathToFileURL(mock).href,script,'quote','image','-m','test/image','--prompt','test','--max-cost',cap],{env}),/--max-cost must be/);
+ }
+ const batch=await f.run(['--dry-run']);
+ assert.equal(batch.code,0);assert.equal(batch.calls.length,0);
+ assert.deepEqual(JSON.parse(batch.stdout).jobs[0].fallback,expected);
 });
 
 test('dry run compares each quote with the official price and sums the savings',async t=>{

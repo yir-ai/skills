@@ -105,7 +105,7 @@ Generation options:
                             published assets) or any.
                             accelerate: true (default) moves a stalled image attempt to the
                             next channel; false waits for the first channel.
-  --max-cost USD            Cap the Job's total charge (e.g. 0.20)
+  --max-cost USD            Preview fallback in quote, cap the total charge in generation (e.g. 0.20)
   --out DIR                 Result directory (default ./yir-output)
   --name STEM               Result file name without extension (default yir-<job id>)
   --no-wait                 Submit and print the Job ID without polling
@@ -498,7 +498,7 @@ function vsOfficial(q) {
 function summarizeQuote(q) {
   return { model: q.model, operation: q.operation, input_mode: q.input_mode, parameters: q.parameters,
     currency: q.currency, price: q.primary, expected_amount: q.expected_amount, official_price: q.official, vs_official: vsOfficial(q),
-    supply: q.supply, parameter_notices: q.parameter_notices, expires_at: q.expires_at };
+    supply: q.supply, fallback: q.fallback, parameter_notices: q.parameter_notices, expires_at: q.expires_at };
 }
 
 function summarizeJob(job, paths = []) {
@@ -674,10 +674,21 @@ async function cmdModel(id, values) {
   return 0;
 }
 
+function validMaxCost(value) {
+  if (!/^\d{1,13}(?:\.\d{1,6})?$/.test(value)) return false;
+  const [whole, fraction = ""] = value.split(".");
+  return BigInt(whole + fraction.padEnd(6, "0")) <= 9223372036854775807n;
+}
+
 async function cmdQuote(name, values) {
   const kind = kindOf(name);
   if (!KINDS.includes(kind)) throw new UsageError("usage: quote <image|video|audio|3d> --model M --prompt P ...");
+  const cap = values["max-cost"];
+  if (cap !== undefined && !validMaxCost(cap)) {
+    throw new UsageError("--max-cost must be a USD decimal with up to six decimal places");
+  }
   const body = await buildRequest(`generate_${kind}`, values);
+  if (cap !== undefined) body.max_cost = cap;
   print(summarizeQuote(await api("POST", `${endpoint(kind)}/quotes`, { body })));
   return 0;
 }
@@ -708,7 +719,7 @@ async function whileBusy(fn) {
 
 async function cmdGenerate(kind, values) {
   if (values.name !== undefined) stemOf(values, {});
-  if (values["max-cost"] && !/^\d+(\.\d+)?$/.test(values["max-cost"])) throw new UsageError("--max-cost must be a decimal USD amount, e.g. 0.20");
+  if (values["max-cost"] !== undefined && !validMaxCost(values["max-cost"])) throw new UsageError("--max-cost must be a decimal USD amount, e.g. 0.20");
   const path = pendingPath(kind, values);
   const readPending = async () => {
     try { return JSON.parse(await whileBusy(() => readFile(path, "utf8"))); } catch (e) {
@@ -830,7 +841,7 @@ async function loadPlan(file) {
       routing: job.routing === undefined ? undefined : JSON.stringify(job.routing),
       upscale: job.upscale === true ? true : undefined,
     };
-    if (job.max_cost !== undefined && !/^\d+(\.\d+)?$/.test(String(job.max_cost))) throw new UsageError(`${where}: max_cost must be a decimal USD amount`);
+    if (job.max_cost !== undefined && !validMaxCost(String(job.max_cost))) throw new UsageError(`${where}: max_cost must be a decimal USD amount`);
     return { name: job.name, kind: kindOf(job.type), values, params: job.params, maxCost: job.max_cost === undefined ? undefined : String(job.max_cost) };
   });
 }
@@ -916,8 +927,10 @@ async function cmdBatch(file, values) {
     try {
       j.body = await buildRequest(`generate_${j.kind}`, j.values, j.params);
       if (j.maxCost) j.body.max_cost = j.maxCost;
-      const { max_cost, ...quoteBody } = j.body; // Quotes do not accept the generation-only spending cap.
-      const q = await api("POST", `${endpoint(j.kind)}/quotes`, { body: quoteBody });
+      const q = await api("POST", `${endpoint(j.kind)}/quotes`, { body: j.body });
+      // With a batch total, the per-job cap may be assigned only after this quote.
+      // An uncapped preview would not describe the capped submit in that case.
+      if (j.maxCost !== undefined || maxTotal === undefined) j.fallback = q.fallback;
       // expected_amount includes reference-input charges an output-only primary estimate leaves out.
       const amount = q.expected_amount ?? q.primary?.amount;
       j.quote = amount == null ? null : Number(amount);
@@ -948,7 +961,7 @@ async function cmdBatch(file, values) {
     const official = compared.reduce((sum, j) => sum + Number(j.vsOfficial.official_usd), 0);
     return print({ dry_run: true, quoted_total_usd: unknownQuotes ? null : quoted.toFixed(4),
       vs_official: compared.length ? { jobs_compared: compared.length, jobs_total: todo.length, official_usd: official.toFixed(4), saved_usd: saved.toFixed(4) } : null,
-      jobs: todo.map(j => ({ name: j.name, model: j.values.model, quoted_usd: j.quote, vs_official: j.vsOfficial ?? null, resume_job_id: state.jobs[j.name]?.job_id })) }), 0;
+      jobs: todo.map(j => ({ name: j.name, model: j.values.model, quoted_usd: j.quote, fallback: j.fallback, vs_official: j.vsOfficial ?? null, resume_job_id: state.jobs[j.name]?.job_id })) }), 0;
   }
   if (maxTotal !== undefined && quoted > maxTotal) throw new UsageError(`quoted total $${quoted.toFixed(4)} exceeds --max-total ${maxTotal}; drop jobs or raise the limit`);
 
