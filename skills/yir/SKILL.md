@@ -99,7 +99,7 @@ node scripts/yir.mjs video -m bytedance/seedance-2.0-mini --prompt "..." -p dura
 # Seedance 2.6 accepts 4–30 seconds at 720p, 1080p or 4K. Specify the ratio for text generation.
 node scripts/yir.mjs video -m bytedance/seedance-2.6 --prompt "A sailboat rounds the headland" -p resolution=4K -p aspect_ratio=16:9 -p duration=5
 
-# Native 4K (Seedance 2.5 via APIMart or KIE). Text and reference generation use 16:9; first-frame video uses auto.
+# Native 4K (Seedance 2.5 via APIMart or KIE). Text and reference generation accept any listed aspect ratio; first-frame video uses auto.
 node scripts/yir.mjs video -m bytedance/seedance-2.5 --prompt "A small boat on a calm lake" -p resolution=4K -p aspect_ratio=16:9 -p duration=4
 
 # First-frame video, optional last frame

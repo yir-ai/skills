@@ -14534,6 +14534,11 @@
           "role": "last_frame",
           "required": false
         },
+        "generate_audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
         "image_url": {
           "kind": "reference",
           "role": "first_frame",
@@ -14575,7 +14580,8 @@
         "resolution": {
           "values": [
             "480p",
-            "768P"
+            "768P",
+            "1080p"
           ],
           "default": "480p"
         },
@@ -14826,6 +14832,11 @@
           "kind": "unsupported",
           "note": "Yir minimax/minimax-h3-max reference mode does not accept last_frame files"
         },
+        "generate_audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
         "image_url": {
           "kind": "unsupported",
           "note": "Yir minimax/minimax-h3-max reference mode does not accept first_frame files"
@@ -14893,7 +14904,8 @@
         "resolution": {
           "values": [
             "480p",
-            "768P"
+            "768P",
+            "1080p"
           ],
           "default": "768P"
         },
@@ -14946,6 +14958,11 @@
           "kind": "default_only",
           "fal_default": true
         },
+        "generate_audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
         "prompt": {
           "kind": "prompt",
           "max_characters": 50000
@@ -14982,7 +14999,8 @@
         "resolution": {
           "values": [
             "480p",
-            "768P"
+            "768P",
+            "1080p"
           ],
           "default": "480p"
         },
