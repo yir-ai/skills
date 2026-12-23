@@ -3502,10 +3502,12 @@
             "4:3",
             "3:4",
             "16:9",
-            "9:16"
+            "9:16",
+            "auto"
           ],
           "default": "1:1"
         },
+        "size": {},
         "n": {
           "values": [
             1
@@ -3574,10 +3576,12 @@
             "4:3",
             "3:4",
             "16:9",
-            "9:16"
+            "9:16",
+            "auto"
           ],
           "default": "1:1"
         },
+        "size": {},
         "n": {
           "values": [
             1
@@ -7773,8 +7777,8 @@
         "image_size": {
           "kind": "image_size",
           "fal_default": {
-            "height": 2048,
-            "width": 2048
+            "width": 2048,
+            "height": 2048
           }
         },
         "image_urls": {
@@ -7848,8 +7852,8 @@
         "image_size": {
           "kind": "image_size",
           "fal_default": {
-            "height": 2048,
-            "width": 2048
+            "width": 2048,
+            "height": 2048
           }
         },
         "max_images": {
@@ -12526,7 +12530,14 @@
         },
         "aspect_ratio": {
           "values": [
-            "auto"
+            "auto",
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3"
           ],
           "default": "auto"
         },
@@ -12700,7 +12711,14 @@
         },
         "aspect_ratio": {
           "values": [
-            "auto"
+            "auto",
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3"
           ],
           "default": "auto"
         },
@@ -14041,6 +14059,16 @@
         "enable_web_search": {
           "kind": "default_only",
           "fal_default": false
+        },
+        "image_size": {
+          "kind": "image_size",
+          "fal_default": null,
+          "overrides": [
+            "resolution",
+            "aspect_ratio"
+          ],
+          "tier_by_area": true,
+          "conflicts_with": "mask_url"
         },
         "image_urls": {
           "kind": "reference",
@@ -18253,8 +18281,8 @@
           "fal_default": true
         },
         "hdr": {
-          "kind": "default_only",
-          "fal_default": false
+          "kind": "hdr",
+          "required_resolution": "4K"
         },
         "prompt": {
           "kind": "prompt",
@@ -18276,7 +18304,8 @@
           "values": [
             "480p",
             "720p",
-            "1080p"
+            "1080p",
+            "4K"
           ],
           "default": "1080p"
         },
@@ -18298,6 +18327,13 @@
             true
           ],
           "default": true
+        },
+        "dynamic_range": {
+          "values": [
+            "sdr",
+            "hdr"
+          ],
+          "default": "sdr"
         },
         "n": {
           "values": [
@@ -18450,8 +18486,8 @@
           "required": false
         },
         "hdr": {
-          "kind": "default_only",
-          "fal_default": false
+          "kind": "hdr",
+          "required_resolution": "4K"
         },
         "prompt": {
           "kind": "prompt",
@@ -18478,7 +18514,8 @@
           "values": [
             "480p",
             "720p",
-            "1080p"
+            "1080p",
+            "4K"
           ],
           "default": "1080p"
         },
@@ -18500,6 +18537,13 @@
             true
           ],
           "default": true
+        },
+        "dynamic_range": {
+          "values": [
+            "sdr",
+            "hdr"
+          ],
+          "default": "sdr"
         },
         "n": {
           "values": [
@@ -18672,8 +18716,8 @@
           "fal_default": true
         },
         "hdr": {
-          "kind": "default_only",
-          "fal_default": false
+          "kind": "hdr",
+          "required_resolution": "4K"
         },
         "prompt": {
           "kind": "prompt",
@@ -18713,7 +18757,8 @@
           "values": [
             "480p",
             "720p",
-            "1080p"
+            "1080p",
+            "4K"
           ],
           "default": "1080p"
         },
@@ -18744,6 +18789,13 @@
             true
           ],
           "default": true
+        },
+        "dynamic_range": {
+          "values": [
+            "sdr",
+            "hdr"
+          ],
+          "default": "sdr"
         },
         "n": {
           "values": [
@@ -18907,8 +18959,8 @@
           "fal_default": true
         },
         "hdr": {
-          "kind": "default_only",
-          "fal_default": false
+          "kind": "hdr",
+          "required_resolution": "4K"
         },
         "prompt": {
           "kind": "prompt",
@@ -18954,7 +19006,8 @@
           "values": [
             "480p",
             "720p",
-            "1080p"
+            "1080p",
+            "4K"
           ],
           "default": "1080p"
         },
@@ -18985,6 +19038,13 @@
             true
           ],
           "default": true
+        },
+        "dynamic_range": {
+          "values": [
+            "sdr",
+            "hdr"
+          ],
+          "default": "sdr"
         },
         "n": {
           "values": [
@@ -19152,8 +19212,8 @@
           "fal_default": true
         },
         "hdr": {
-          "kind": "default_only",
-          "fal_default": false
+          "kind": "hdr",
+          "required_resolution": "4K"
         },
         "prompt": {
           "kind": "prompt",
@@ -19189,7 +19249,8 @@
           "values": [
             "480p",
             "720p",
-            "1080p"
+            "1080p",
+            "4K"
           ],
           "default": "1080p"
         },
@@ -19220,6 +19281,13 @@
             true
           ],
           "default": true
+        },
+        "dynamic_range": {
+          "values": [
+            "sdr",
+            "hdr"
+          ],
+          "default": "sdr"
         },
         "n": {
           "values": [
