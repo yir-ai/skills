@@ -55,7 +55,8 @@ Usage:
                     [--duration SEC] [--ref reference_audio=PATH|URL]
                                                     Song, instrumental, sound effect or speech (mp3/wav; Suno saves
                                                     two tracks). With --ref, a Suno cover of that song in the
-                                                    --prompt style. \`music\` is the old name and still works
+                                                    --prompt style, or HeyGen Voice 1 reading --prompt in
+                                                    the voice of that recording. \`music\` is the old name and still works
   node yir.mjs 3d     --model M (--prompt P | --image PATH|URL | --ref front_view=... --ref back_view=...)
                     [--texture none|standard|hd] [--pbr] [--face-limit N] [--topology triangle|quad]
                                                     Text-to-3D, image-to-3D or multiview-to-3D; saves one .glb
@@ -80,7 +81,8 @@ Generation options:
                             NAME has no photos (models listing "voices"); reference_video@NAME=PATH
                             makes NAME a video character (models listing "video characters").
                             audio: one reference_audio=PATH|URL is the source song of a cover
-                            (Suno, up to 8 minutes; lyrics rules as for a new song).
+                            (Suno, up to 8 minutes; lyrics rules as for a new song), or the
+                            voice to read --prompt in (HeyGen Voice 1; no -p voice=).
                             3d: one reference_image=PATH|URL (image-to-3D), or front_view plus
                             at least one of left_view, back_view, right_view (multiview); no prompt.
                             Local files are uploaded through the Files API first.
@@ -232,7 +234,7 @@ function parseParams(list = []) {
 
 function parseRefs(operation, values) {
   const refs = [];
-  if (operation === "generate_music" && values.image?.length) throw new UsageError("audio takes no --image; a cover takes one --ref reference_audio=PATH|URL");
+  if (operation === "generate_music" && values.image?.length) throw new UsageError("audio takes no --image; a cover or a recorded voice takes one --ref reference_audio=PATH|URL");
   for (const src of values.image || []) refs.push({ role: operation === "generate_image" || operation === "generate_3d" ? "reference_image" : "first_frame", src });
   for (const item of values.ref || []) {
     const i = item.indexOf("=");
@@ -250,9 +252,9 @@ function parseRefs(operation, values) {
   } else if (refs.some(r => VIEW_ROLES.has(r.role))) {
     throw new UsageError("front_view, left_view, back_view and right_view are 3d multiview roles");
   }
-  // A cover (Suno) remakes exactly one source song.
+  // A cover (Suno) remakes exactly one source song; reference speech reads in the voice of one recording.
   if (operation === "generate_music" && refs.length && (refs.length > 1 || refs[0].role !== "reference_audio" || refs[0].subject !== undefined)) {
-    throw new UsageError("audio takes one --ref reference_audio=PATH|URL (the source song for a cover)");
+    throw new UsageError("audio takes one --ref reference_audio=PATH|URL (the source song for a cover, or the voice for text-to-speech)");
   }
   return refs;
 }

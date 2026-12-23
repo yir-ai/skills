@@ -24,6 +24,7 @@ async function fixture(t, jobs, state = {jobs:{}}) {
     if(p==='/v1/models') data={models:[{id:'test/image',operations:[{operation:'generate_image',input_modes:['text']}]},{id:'test/speech',operations:[{operation:'generate_speech',input_modes:['text']}]},{id:'test/music',operations:[{operation:'generate_music',input_modes:['text']}]},{id:'test/mesh',operations:[{operation:'generate_3d',input_modes:['image','multiview','text']}]}]};
     else if(p.includes('/models/test/mesh')||p.includes('/models/test/tripo')) data={operations:[{operation:'generate_3d',input_modes:p.includes('mesh')?['image','multiview','text']:['image','text'],input_constraints:{text:{min_references:0,max_references:0,allowed_reference_roles:[]},image:{min_references:1,max_references:1,allowed_reference_roles:['reference_image'],required_reference_roles:['reference_image']},multiview:{min_references:2,max_references:4,allowed_reference_roles:['front_view','left_view','back_view','right_view'],required_reference_roles:['front_view'],reference_counts_by_role:{front_view:{minimum:1,maximum:1},back_view:{minimum:0,maximum:1},left_view:{minimum:0,maximum:1},right_view:{minimum:0,maximum:1}}}},parameters:[{name:'texture',type:'string',required:false,values:p.includes('mesh')?['none','standard']:['none','standard','hd'],default:'standard'},{name:'pbr',type:'boolean',required:false,values:[false,true],default:false},{name:'face_limit',type:'integer',required:false,default:30000,minimum:100,maximum:300000},{name:'topology',type:'string',required:false,values:['triangle'],default:'triangle'},{name:'n',type:'integer',required:false,values:[1],default:1}]}]};
     else if(p.includes('/models/test/speech')) data={operations:[{operation:'generate_speech',input_modes:['text'],parameters:[{name:'voice',type:'string',required:false,default:'English_expressive_narrator',control:'text'},{name:'n',type:'integer',required:false,values:[1]}]}]};
+    else if(p.includes('/models/test/voice')) data={operations:[{operation:'generate_speech',input_modes:['text','reference'],parameters:[{name:'voice',type:'string',required:false,default:'Jonah'},{name:'n',type:'integer',required:false,values:[1],default:1}]}]};
     else if(p.includes('/models/test/suno')) data={operations:[{operation:'generate_music',input_modes:['text','reference'],parameters:[{name:'instrumental',type:'boolean',required:false,default:false},{name:'lyrics_optimizer',type:'boolean',required:false,default:false},{name:'n',type:'integer',required:false,values:[2],default:2}]}]};
     else if(p==='/v1/files') { const meta=JSON.parse(opts.body).files[0]; await appendFile(process.env.CALLS+'.files',JSON.stringify(meta)+'\\n'); data={files:[{id:'file_11111111-1111-4111-8111-111111111111',status:'ready'}]}; }
     else if(p.includes('/models/test/sfx')) data={operations:[{operation:'generate_sound_effect',input_modes:['text'],parameters:[{name:'duration',type:'integer',required:false,default:5,minimum:1,maximum:22},{name:'n',type:'integer',required:false,values:[1]}]}]};
@@ -257,6 +258,15 @@ test('audio --ref reference_audio makes a cover: URL or uploaded local song, lyr
  // Models without the reference input mode refuse a cover before any quote or submit.
  await assert.rejects(()=>exec(process.execPath,[...base.slice(0,5),'test/music',...base.slice(6),'--ref',song,'-p','instrumental=true'],{env}),e=>e.code===2&&/not "reference"/.test(e.stderr));
  assert.equal((await readFile(join(f.dir,'calls'),'utf8')).trim().split('\n').length,2);
+});
+test('audio --ref reference_audio reads --prompt in the voice of the recording for text-to-speech', async t => {
+ const f=await fixture(t,['unused']);
+ const mock=join(f.dir,'mock.mjs'); const env={...process.env,YIR_API_KEY:'mock',YIR_BASE_URL:'https://mock',CALLS:join(f.dir,'calls')};
+ const base=['--import',pathToFileURL(mock).href,script,'audio','-m','test/voice','--prompt','Good morning.','--out',f.dir,'--no-wait','--ref','reference_audio=https://example.com/voice.wav'];
+ await exec(process.execPath,base,{env});
+ const calls=(await readFile(join(f.dir,'calls'),'utf8')).trim().split('\n').map(JSON.parse);
+ assert.deepEqual(calls[0].input,{type:'reference',prompt:'Good morning.',references:[{role:'reference_audio',url:'https://example.com/voice.wav'}]});
+ await assert.rejects(()=>exec(process.execPath,[...base,'--lyrics','la'],{env}),e=>e.code===2&&/takes no lyrics/.test(e.stderr));
 });
 test('models --type audio lists music and speech models; music is an alias', async t => {
  const f=await fixture(t,['unused']);

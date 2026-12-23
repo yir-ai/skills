@@ -147,6 +147,8 @@ node scripts/yir.mjs audio -m elevenlabs/sound-effects-v2 --prompt "heavy wooden
 
 # Text-to-speech: --prompt is the exact text to read; -p voice= picks a preset voice (see Speech below)
 node scripts/yir.mjs audio -m minimax/speech-2.8-hd --prompt "清晨六点，城市还没有完全醒来。" -p "voice=Chinese (Mandarin)_News_Anchor"
+# Read text in the voice of your recording (HeyGen Voice 1)
+node scripts/yir.mjs audio -m heygen/heygen-voice-1 --prompt "Good morning. The city is still waking up." --ref reference_audio=./voice.wav
 node scripts/yir.mjs audio -m elevenlabs/eleven-v3 --prompt "[whispers] The sea was finally quiet."
 
 # 3D model (.glb) from text, from one picture, or from several views of the same object (see 3D below)
@@ -180,7 +182,7 @@ Models (check `model <id>` or `quote audio` for current prices):
 - `elevenlabs/sound-effects-v2`: short sound effects, `--duration` 1-22 s (default 5), no lyrics or switches. About $0.002 per second.
 - `suno/suno-v6`, `suno/suno-v6-wild` (experimental), `suno/suno-v6-mini` (efficient, may return shorter tracks): all three forms; every request makes two tracks (`n` is 2), about $0.05-0.06 per request. Suno has no official API; Yir accesses it unofficially through third-party channels. Say so when the user picks it.
 
-**Cover of an uploaded song (Suno only):** add `--ref reference_audio=./song.mp3` (local mp3/wav, uploaded first, or an https URL). Exactly one source song, up to 8 minutes; the cover keeps its melody and `--prompt` describes the new style. Lyrics follow the same three forms: new lyrics with `--lyrics`/`--lyrics-file`, `-p lyrics_optimizer=true`, or `-p instrumental=true`. Same price as a new Suno request, two tracks. Other audio models reject `--ref`.
+**Cover of an uploaded song (Suno):** add `--ref reference_audio=./song.mp3` (local mp3/wav, uploaded first, or an https URL). Exactly one source song, up to 8 minutes; the cover keeps its melody and `--prompt` describes the new style. Lyrics follow the same three forms: new lyrics with `--lyrics`/`--lyrics-file`, `-p lyrics_optimizer=true`, or `-p instrumental=true`. Same price as a new Suno request, two tracks. HeyGen Voice 1 also takes `--ref`, as the voice to read in (see Speech); other audio models reject it.
 
 ## Speech
 
@@ -189,7 +191,11 @@ Text-to-speech models also run through `audio`. `--prompt` is the exact text to 
 - `minimax/speech-2.8-hd`: strong Chinese, up to 10000 characters, $0.0001 per character ($0.10 per 1000). Voices are MiniMax system voice IDs such as `Chinese (Mandarin)_News_Anchor`, `Chinese (Mandarin)_Gentleman`, `Chinese (Mandarin)_Sweet_Lady`; default `English_expressive_narrator`.
 - `elevenlabs/eleven-v3`: expressive English and multilingual, up to 5000 characters, $0.0001 per character; audio tags such as `[whispers]`, `[laughs]` steer delivery and are billed but not spoken. Default voice `JBFqnCBsd6RMkjVDRZzb`.
 
-Only preset voices are available; voice cloning is not offered. A wrong voice ID fails the Job without a charge.
+- `heygen/heygen-voice-1`: about 40 languages, up to 5000 characters, $0.00003 per character ($0.03 per 1000); `heygen/heygen-voice-1-turbo` is faster at $0.000004 per character. 24 preset voice names such as `Nadine` or `Gareth`, default `Jonah`; delivers WAV.
+
+A wrong voice ID fails the Job without a charge; HeyGen names are checked before the Job is created.
+
+**Read in the voice of a recording (HeyGen Voice 1 and Turbo):** add `--ref reference_audio=./voice.wav` (local mp3/wav, uploaded first, or an https URL) and no `-p voice=`. Use one recording of a single speaker; about a minute of clear speech works best and only the first 3 minutes are used. Same price as a preset voice. No voice is stored and there is no voice ID, so pass the recording each time. Before the first use, ask the user to confirm they have the right to use that voice; do not clone a voice without that.
 
 There is no tempo or key control. Each delivered track is saved with its type's extension (`.mp3`, or `.wav` for Music 3); two tracks save as `<name>-1` and `<name>-2`. The measured length is `files[].duration_ms` in the summary and `durations` in the sidecar, which also records the lyrics. Tell the user the length.
 
