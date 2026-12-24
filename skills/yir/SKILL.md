@@ -168,7 +168,7 @@ Options: `-p key=value` (repeatable), `--image` (reference_image for image jobs,
 
 ## Audio
 
-`audio` runs music, sound-effect and text-to-speech models (the `/v1/audio` endpoints). `music` is its old name and still works, as do `--type music`, `quote music` and batch `type: "music"`. It runs music and sound-effect models from a text prompt (style, mood, scene, or the sound) and optional lyrics (lines separated by newlines, tags such as `[Verse]` and `[Chorus]` allowed). Prompt and lyrics limits are per model. Only a Suno cover takes a reference file (below). Pick one of three forms; the script rejects other combinations before sending anything, and the API rejects forms a model does not offer:
+`audio` runs music, sound-effect and text-to-speech models (the `/v1/audio` endpoints). `music` is its old name and still works, as do `--type music`, `quote music` and batch `type: "music"`. It runs music and sound-effect models from a text prompt (style, mood, scene, or the sound) and optional lyrics (lines separated by newlines, tags such as `[Verse]` and `[Chorus]` allowed). Prompt and lyrics limits are per model. Only a Suno cover and HeyGen Voice 1 take a reference file (below). Pick one of three forms; the script rejects other combinations before sending anything, and the API rejects forms a model does not offer:
 
 - **Song with your lyrics:** `--lyrics-file ./lyrics.txt` (or `--lyrics "..."` for short text). Vocal music needs lyrics.
 - **Instrumental:** `-p instrumental=true`, no lyrics.
