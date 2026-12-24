@@ -1134,7 +1134,49 @@
         },
         "image_size": {
           "kind": "image_size",
-          "fal_default": "auto"
+          "fal_default": "auto",
+          "canvases": {
+            "1024x1024": {
+              "resolution": "1K",
+              "aspect_ratio": "1:1"
+            },
+            "1152x864": {
+              "resolution": "1K",
+              "aspect_ratio": "4:3"
+            },
+            "864x1152": {
+              "resolution": "1K",
+              "aspect_ratio": "3:4"
+            },
+            "1280x720": {
+              "resolution": "1K",
+              "aspect_ratio": "16:9"
+            },
+            "720x1280": {
+              "resolution": "1K",
+              "aspect_ratio": "9:16"
+            },
+            "2048x2048": {
+              "resolution": "2K",
+              "aspect_ratio": "1:1"
+            },
+            "2304x1728": {
+              "resolution": "2K",
+              "aspect_ratio": "4:3"
+            },
+            "1728x2304": {
+              "resolution": "2K",
+              "aspect_ratio": "3:4"
+            },
+            "2560x1440": {
+              "resolution": "2K",
+              "aspect_ratio": "16:9"
+            },
+            "1440x2560": {
+              "resolution": "2K",
+              "aspect_ratio": "9:16"
+            }
+          }
         },
         "image_urls": {
           "kind": "reference",
@@ -1164,6 +1206,117 @@
         "regions": {
           "kind": "default_only",
           "fal_default": null
+        },
+        "seed": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "sync_mode": {
+          "kind": "delivery",
+          "fal_default": false,
+          "note": "Yir always returns short-lived signed URLs, never data URIs"
+        }
+      },
+      "yir_parameters": {
+        "resolution": {
+          "values": [
+            "1K",
+            "2K"
+          ],
+          "default": "1K"
+        },
+        "aspect_ratio": {
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16"
+          ],
+          "default": "1:1"
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "krea/v3/text-to-image": {
+      "model": "krea/krea-3",
+      "operation": "generate_image",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "image_size": {
+          "kind": "image_size",
+          "fal_default": "auto",
+          "canvases": {
+            "1024x1024": {
+              "resolution": "1K",
+              "aspect_ratio": "1:1"
+            },
+            "1152x864": {
+              "resolution": "1K",
+              "aspect_ratio": "4:3"
+            },
+            "864x1152": {
+              "resolution": "1K",
+              "aspect_ratio": "3:4"
+            },
+            "1280x720": {
+              "resolution": "1K",
+              "aspect_ratio": "16:9"
+            },
+            "720x1280": {
+              "resolution": "1K",
+              "aspect_ratio": "9:16"
+            },
+            "2048x2048": {
+              "resolution": "2K",
+              "aspect_ratio": "1:1"
+            },
+            "2304x1728": {
+              "resolution": "2K",
+              "aspect_ratio": "4:3"
+            },
+            "1728x2304": {
+              "resolution": "2K",
+              "aspect_ratio": "3:4"
+            },
+            "2560x1440": {
+              "resolution": "2K",
+              "aspect_ratio": "16:9"
+            },
+            "1440x2560": {
+              "resolution": "2K",
+              "aspect_ratio": "9:16"
+            }
+          }
+        },
+        "negative_prompt": {
+          "kind": "default_only",
+          "fal_default": ""
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "png",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt"
+        },
+        "reasoning_level": {
+          "kind": "default_only",
+          "fal_default": "medium"
         },
         "seed": {
           "kind": "default_only",
@@ -6842,6 +6995,13 @@
           ],
           "default": "auto"
         },
+        "return_last_frame": {
+          "values": [
+            false,
+            true
+          ],
+          "default": false
+        },
         "generate_audio": {
           "values": [
             false,
@@ -6983,6 +7143,13 @@
           ],
           "default": "auto"
         },
+        "return_last_frame": {
+          "values": [
+            false,
+            true
+          ],
+          "default": false
+        },
         "task_type": {
           "values": [
             "auto",
@@ -7085,6 +7252,13 @@
             "9:16"
           ],
           "default": "auto"
+        },
+        "return_last_frame": {
+          "values": [
+            false,
+            true
+          ],
+          "default": false
         },
         "generate_audio": {
           "values": [
@@ -8459,7 +8633,11 @@
         },
         "aspect_ratio": {
           "values": [
-            "1:1"
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16"
           ],
           "default": "1:1"
         },
@@ -8513,13 +8691,20 @@
       "yir_parameters": {
         "resolution": {
           "values": [
-            "1MP"
+            "1MP",
+            "2MP",
+            "3MP",
+            "4MP"
           ],
           "default": "1MP"
         },
         "aspect_ratio": {
           "values": [
-            "1:1"
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16"
           ],
           "default": "1:1"
         },
@@ -8585,7 +8770,11 @@
         },
         "aspect_ratio": {
           "values": [
-            "1:1"
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16"
           ],
           "default": "1:1"
         },
@@ -14237,6 +14426,152 @@
         }
       }
     },
+    "heygen/heygen-voice": {
+      "model": "heygen/heygen-voice-1",
+      "operation": "generate_speech",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "expressiveness_boost": {
+          "kind": "default_only",
+          "fal_default": 1
+        },
+        "language": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "reference_audio_url": {
+          "kind": "unsupported",
+          "note": "in Yir send input.type \"reference\" with one reference_audio file instead, and drop voice"
+        },
+        "text": {
+          "kind": "prompt",
+          "max_characters": 5000
+        },
+        "voice": {
+          "kind": "param",
+          "param": "voice",
+          "fal_default": "Jonah"
+        }
+      },
+      "yir_parameters": {
+        "voice": {
+          "values": [
+            "Jonah",
+            "Nadine",
+            "Tabitha",
+            "Soren",
+            "Elowen",
+            "Vincent",
+            "Jocelyn",
+            "Marielle",
+            "Corinne",
+            "Lucian",
+            "Kieran",
+            "Hugh",
+            "Noelle",
+            "Bram",
+            "Ewan",
+            "Iona",
+            "Cecily",
+            "Simon",
+            "Weston",
+            "Felicity",
+            "Gareth",
+            "Rory",
+            "Meredith",
+            "Sabrina"
+          ],
+          "default": "Jonah"
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "heygen/heygen-voice/turbo": {
+      "model": "heygen/heygen-voice-1-turbo",
+      "operation": "generate_speech",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "expressiveness_boost": {
+          "kind": "default_only",
+          "fal_default": 1
+        },
+        "language": {
+          "kind": "default_only",
+          "fal_default": null
+        },
+        "reference_audio_url": {
+          "kind": "unsupported",
+          "note": "in Yir send input.type \"reference\" with one reference_audio file instead, and drop voice"
+        },
+        "text": {
+          "kind": "prompt",
+          "max_characters": 5000
+        },
+        "voice": {
+          "kind": "param",
+          "param": "voice",
+          "fal_default": "Jonah"
+        }
+      },
+      "yir_parameters": {
+        "voice": {
+          "values": [
+            "Jonah",
+            "Nadine",
+            "Tabitha",
+            "Soren",
+            "Elowen",
+            "Vincent",
+            "Jocelyn",
+            "Marielle",
+            "Corinne",
+            "Lucian",
+            "Kieran",
+            "Hugh",
+            "Noelle",
+            "Bram",
+            "Ewan",
+            "Iona",
+            "Cecily",
+            "Simon",
+            "Weston",
+            "Felicity",
+            "Gareth",
+            "Rory",
+            "Meredith",
+            "Sabrina"
+          ],
+          "default": "Jonah"
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
     "heygen/heygen-video/image-to-video": {
       "model": "heygen/heygen-video-1",
       "operation": "generate_video",
@@ -14666,6 +15001,11 @@
           "role": "last_frame",
           "required": false
         },
+        "generate_audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
         "image_url": {
           "kind": "reference",
           "role": "first_frame",
@@ -14707,7 +15047,8 @@
         "resolution": {
           "values": [
             "480p",
-            "768P"
+            "768P",
+            "1080p"
           ],
           "default": "768P"
         },
@@ -14754,6 +15095,11 @@
           "kind": "default_only",
           "fal_default": true
         },
+        "generate_audio": {
+          "kind": "param",
+          "param": "generate_audio",
+          "fal_default": true
+        },
         "prompt": {
           "kind": "prompt",
           "max_characters": 50000
@@ -14790,7 +15136,8 @@
         "resolution": {
           "values": [
             "480p",
-            "768P"
+            "768P",
+            "1080p"
           ],
           "default": "768P"
         },

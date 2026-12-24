@@ -79,7 +79,7 @@ const TIER_BY_LONG_EDGE = { 512: '0.5K', 1024: '1K', 1536: '1.5K', 2048: '2K', 4
 
 // imageSizeToParameters maps fal image_size (preset, "WxH", "auto", "auto_2K" or {width,height}) to Yir
 // parameters, or returns null. Yir delivers a tier plus aspect ratio; exact pixels depend on the channel.
-function imageSizeToParameters(value, yirParameters, exactSizePresets, tierByArea) {
+function imageSizeToParameters(value, yirParameters, exactSizePresets, tierByArea, canvases) {
   if (typeof value === 'string' && !exactSizePresets) {
     const auto = value.trim().toLowerCase().match(/^auto(?:_(\d+(?:\.\d+)?k))?$/)
     if (auto) {
@@ -105,6 +105,8 @@ function imageSizeToParameters(value, yirParameters, exactSizePresets, tierByAre
   const exact = `${width}x${height}`
   if (allowed(yirParameters.size, exact)) return { size: exact }
   if (exactSizePresets) return null
+  // Canvases the model lists by name; a preset name still means a framing, not these pixels.
+  if (canvases && Object.hasOwn(canvases, exact)) return { ...canvases[exact] }
   const gcd = (a, b) => (b ? gcd(b, a % b) : a)
   const g = gcd(width, height)
   const ratio = `${width / g}:${height / g}`
@@ -270,7 +272,7 @@ export function translate(dialect, endpoint, input) {
         // A preset expresses a ratio, not a fixed pixel count, on MAI.
         const mapped = maiPreset
           ? { aspect_ratio: MAI_EDIT_PRESET_RATIOS[raw] }
-          : imageSizeToParameters(raw, entry.yir_parameters, maiEdit ? {} : field.exact_size_presets, field.tier_by_area)
+          : imageSizeToParameters(raw, entry.yir_parameters, maiEdit ? {} : field.exact_size_presets, field.tier_by_area, field.canvases)
         if (!mapped) {
           errors.push({ field: name, reason: `${present ? 'value' : `${dialect.channel} default`} ${JSON.stringify(raw)} has no exact Yir resolution tier and aspect ratio; set resolution / aspect_ratio from the Yir model contract instead` })
           break
