@@ -25,7 +25,7 @@ async function fixture(t, jobs, state = {jobs:{}}) {
     else if(p.includes('/models/test/mesh')||p.includes('/models/test/tripo')) data={operations:[{operation:'generate_3d',input_modes:p.includes('mesh')?['image','multiview','text']:['image','text'],input_constraints:{text:{min_references:0,max_references:0,allowed_reference_roles:[]},image:{min_references:1,max_references:1,allowed_reference_roles:['reference_image'],required_reference_roles:['reference_image']},multiview:{min_references:2,max_references:4,allowed_reference_roles:['front_view','left_view','back_view','right_view'],required_reference_roles:['front_view'],reference_counts_by_role:{front_view:{minimum:1,maximum:1},back_view:{minimum:0,maximum:1},left_view:{minimum:0,maximum:1},right_view:{minimum:0,maximum:1}}}},parameters:[{name:'texture',type:'string',required:false,values:p.includes('mesh')?['none','standard']:['none','standard','hd'],default:'standard'},{name:'pbr',type:'boolean',required:false,values:[false,true],default:false},{name:'face_limit',type:'integer',required:false,default:30000,minimum:100,maximum:300000},{name:'topology',type:'string',required:false,values:['triangle'],default:'triangle'},{name:'n',type:'integer',required:false,values:[1],default:1}]}]};
     else if(p.includes('/models/test/speech')) data={operations:[{operation:'generate_speech',input_modes:['text'],parameters:[{name:'voice',type:'string',required:false,default:'English_expressive_narrator',control:'text'},{name:'n',type:'integer',required:false,values:[1]}]}]};
     else if(p.includes('/models/test/voice')) data={operations:[{operation:'generate_speech',input_modes:['text','reference'],parameters:[{name:'voice',type:'string',required:false,default:'Jonah'},{name:'n',type:'integer',required:false,values:[1],default:1}]}]};
-    else if(p.includes('/models/test/suno')) data={operations:[{operation:'generate_music',input_modes:['text','reference'],parameters:[{name:'instrumental',type:'boolean',required:false,default:false},{name:'lyrics_optimizer',type:'boolean',required:false,default:false},{name:'n',type:'integer',required:false,values:[2],default:2}]}]};
+    else if(p.includes('/models/test/suno')) data={operations:[{operation:'generate_music',input_modes:['text','reference'],parameters:[{name:'style_weight',type:'number',minimum:0,maximum:1},{name:'audio_weight',type:'number',minimum:0,maximum:1},{name:'instrumental',type:'boolean',required:false,default:false},{name:'lyrics_optimizer',type:'boolean',required:false,default:false},{name:'n',type:'integer',required:false,values:[2],default:2}]}]};
     else if(p==='/v1/files') { const meta=JSON.parse(opts.body).files[0]; await appendFile(process.env.CALLS+'.files',JSON.stringify(meta)+'\\n'); data={files:[{id:'file_11111111-1111-4111-8111-111111111111',status:'ready'}]}; }
     else if(p.includes('/models/test/sfx')) data={operations:[{operation:'generate_sound_effect',input_modes:['text'],parameters:[{name:'duration',type:'integer',required:false,default:5,minimum:1,maximum:22},{name:'n',type:'integer',required:false,values:[1]}]}]};
     else if(p.includes('/models/test/pixels')) data={operations:[{operation:'generate_image',input_modes:['text'],parameters:[{name:'size',type:'string',pixel_size:{min_side:512,max_side:2048,max_1k_pixels:2250000}},{name:'resolution',values:['1K','2K'],default:'1K'},{name:'aspect_ratio',values:['1:1','auto'],default:'1:1'}]}]};
@@ -237,17 +237,18 @@ test('audio --ref reference_audio makes a cover: URL or uploaded local song, lyr
  const f=await fixture(t,['unused']);
  const mock=join(f.dir,'mock.mjs'); const env={...process.env,YIR_API_KEY:'mock',YIR_BASE_URL:'https://mock',CALLS:join(f.dir,'calls')};
  const base=['--import',pathToFileURL(mock).href,script,'audio','-m','test/suno','--prompt','acoustic folk cover','--out',f.dir,'--no-wait'];
- await exec(process.execPath,[...base,'--ref','reference_audio=https://example.com/song.mp3','-p','lyrics_optimizer=true'],{env});
+ await exec(process.execPath,[...base,'--ref','reference_audio=https://example.com/song.mp3','-p','lyrics_optimizer=true','-p','style_weight=0','-p','audio_weight=0.29'],{env});
  await writeFile(join(f.dir,'song.mp3'),'mp3');
  await exec(process.execPath,[...base,'--ref',`reference_audio=${join(f.dir,'song.mp3')}`,'--lyrics','[Verse]\nnew words'],{env});
  const calls=(await readFile(join(f.dir,'calls'),'utf8')).trim().split('\n').map(JSON.parse);
  assert.deepEqual(calls[0].input,{type:'reference',prompt:'acoustic folk cover',references:[{role:'reference_audio',url:'https://example.com/song.mp3'}]});
- assert.deepEqual(calls[0].parameters,{lyrics_optimizer:true});
+ assert.deepEqual(calls[0].parameters,{lyrics_optimizer:true,style_weight:0,audio_weight:0.29});
  assert.deepEqual(calls[1].input,{type:'reference',prompt:'acoustic folk cover',lyrics:'[Verse]\nnew words',references:[{role:'reference_audio',file_id:'file_11111111-1111-4111-8111-111111111111'}]});
  assert.deepEqual(JSON.parse((await readFile(join(f.dir,'calls.files'),'utf8')).trim()),{name:'song.mp3',media_type:'audio/mpeg',size:3});
  assert.deepEqual((await readFile(join(f.dir,'calls.paths'),'utf8')).trim().split('\n'),['/v1/audio/generations','/v1/audio/generations']);
  const song='reference_audio=https://example.com/song.mp3';
  for (const [args,msg] of [
+  [['--ref',song,'--lyrics','la','-p','style_weight=0.123'],/two decimal places/],
   [['--ref',song],/vocal music needs/],
   [['--ref',song,'--ref','reference_audio=https://example.com/b.mp3','-p','instrumental=true'],/one --ref reference_audio/],
   [['--ref','reference_image=https://example.com/a.png','-p','instrumental=true'],/one --ref reference_audio/],

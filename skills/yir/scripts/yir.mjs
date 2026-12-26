@@ -416,6 +416,10 @@ async function withDefaults(model, operation, mode, params, refs = []) {
     const p = rules.get(name);
     if (p && name === "aspect_ratio" && pixelRatio && value === pixelRatio) continue;
     if (!p) throw new UsageError(`${model} (${mode} input) has no parameter "${name}"; allowed: ${[...rules.keys()].join(", ")}`);
+    if (op.operation === "generate_music" && ["style_weight", "audio_weight"].includes(name) &&
+        (typeof value !== "number" || !(value >= 0 && value <= 1) || Math.round(value * 100) / 100 !== value)) {
+      throw new UsageError(`${name} must be between 0 and 1 with at most two decimal places`);
+    }
     if (p.values && !p.values.includes(value)) throw new UsageError(`${name}=${JSON.stringify(value)} is not allowed for ${model}; values: ${JSON.stringify(p.values)}`);
     if (typeof value === "number" && ((p.minimum !== undefined && value < p.minimum) || (p.maximum !== undefined && value > p.maximum))) {
       throw new UsageError(`${name}=${value} is outside ${p.minimum ?? ""}..${p.maximum ?? ""} for ${model}`);
