@@ -27,7 +27,7 @@ async function fixture(t, jobs, state = {jobs:{}}) {
     else if(p.includes('/models/test/voice')) data={operations:[{operation:'generate_speech',input_modes:['text','reference'],parameters:[{name:'voice',type:'string',required:false,default:'Jonah'},{name:'n',type:'integer',required:false,values:[1],default:1}]}]};
     else if(p.includes('/models/test/suno')) data={operations:[{operation:'generate_music',input_modes:['text','reference'],parameters:[{name:'style_weight',type:'number',minimum:0,maximum:1},{name:'audio_weight',type:'number',minimum:0,maximum:1},{name:'instrumental',type:'boolean',required:false,default:false},{name:'lyrics_optimizer',type:'boolean',required:false,default:false},{name:'n',type:'integer',required:false,values:[2],default:2}]}]};
     else if(p==='/v1/files') { const meta=JSON.parse(opts.body).files[0]; await appendFile(process.env.CALLS+'.files',JSON.stringify(meta)+'\\n'); data={files:[{id:'file_11111111-1111-4111-8111-111111111111',status:'ready'}]}; }
-    else if(p.includes('/models/test/sfx')) data={operations:[{operation:'generate_sound_effect',input_modes:['text'],parameters:[{name:'duration',type:'integer',required:false,default:5,minimum:1,maximum:22},{name:'n',type:'integer',required:false,values:[1]}]}]};
+    else if(p.includes('/models/test/sfx')) data={operations:[{operation:'generate_sound_effect',input_modes:['text'],parameters:[{name:'duration',type:'number',required:false,default:5,minimum:0.5,maximum:22},{name:'loop',type:'boolean'},{name:'prompt_influence',type:'number',minimum:0,maximum:1},{name:'n',type:'integer',required:false,values:[1]}]}]};
     else if(p.includes('/models/test/pixels')) data={operations:[{operation:'generate_image',input_modes:['text'],parameters:[{name:'size',type:'string',pixel_size:{min_side:512,max_side:2048,max_1k_pixels:2250000}},{name:'resolution',values:['1K','2K'],default:'1K'},{name:'aspect_ratio',values:['1:1','auto'],default:'1:1'}]}]};
     else if(p.includes('/models/')) data={operations:[{operation:'generate_image',input_modes:['text'],parameters:[{name:'size',type:'string',required:false,values:['3136x1344']}]},{operation:'generate_video',input_modes:['text','image','reference'],parameters:[{name:'fps',type:'integer',required:false,values:[24]}]},{operation:'generate_music',input_modes:['text'],parameters:[{name:'instrumental',type:'boolean',required:false,default:false},{name:'lyrics_optimizer',type:'boolean',required:false,default:false},{name:'duration',type:'integer',required:false,values:[30,60,120],default:60},{name:'n',type:'integer',required:false,values:[1,2]}]}]};
     else if(p.endsWith('/quotes')) {
@@ -294,11 +294,11 @@ test('music duration from --duration and batch duration reaches parameters.durat
  await assert.rejects(()=>exec(process.execPath,['--import',pathToFileURL(mock).href,script,'music','-m','test/music','--prompt','lofi','-p','instrumental=true','--duration','45','--out',f.dir],{env}),e=>e.code===2 && /duration=45 is not allowed/.test(e.stderr));
 });
 test('sound effect runs through the audio command without lyrics', async t => {
- const f=await fixture(t,['door']); await musicPlan(f,{model:'test/sfx',duration:3});
+ const f=await fixture(t,['door']); await musicPlan(f,{model:'test/sfx',duration:1.5,params:{loop:false,prompt_influence:0}});
  const r=await f.run([],{MUSIC:'1'}); assert.equal(r.code,0,r.stderr);
  assert.deepEqual(r.paths,['/v1/audio/quotes','/v1/audio/generations']);
- assert.deepEqual(r.calls[0],{model:'test/sfx',input:{type:'text',prompt:'test'},parameters:{duration:3},max_cost:'0.050000'});
- for (const job of [{model:'test/sfx',lyrics:'la'},{model:'test/sfx',params:{instrumental:true}}]) {
+ assert.deepEqual(r.calls[0],{model:'test/sfx',input:{type:'text',prompt:'test'},parameters:{duration:1.5,loop:false,prompt_influence:0},max_cost:'0.050000'});
+ for (const job of [{model:'test/sfx',duration:1.0001},{model:'test/sfx',lyrics:'la'},{model:'test/sfx',params:{instrumental:true}}]) {
   const g=await fixture(t,['door']); await musicPlan(g,job);
   const bad=await g.run(); assert.equal(bad.code,2); assert.equal(bad.calls.length,0);
  }

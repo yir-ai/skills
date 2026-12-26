@@ -416,6 +416,11 @@ async function withDefaults(model, operation, mode, params, refs = []) {
     const p = rules.get(name);
     if (p && name === "aspect_ratio" && pixelRatio && value === pixelRatio) continue;
     if (!p) throw new UsageError(`${model} (${mode} input) has no parameter "${name}"; allowed: ${[...rules.keys()].join(", ")}`);
+    if (op.operation === "generate_sound_effect") {
+      if (name === "duration" && (typeof value !== "number" || Math.round(value * 1000) / 1000 !== value)) throw new UsageError("duration must be seconds with up to three decimal places");
+      if (name === "loop" && typeof value !== "boolean") throw new UsageError("loop must be true or false");
+      if (name === "prompt_influence" && typeof value !== "number") throw new UsageError("prompt_influence must be a number");
+    }
     if (op.operation === "generate_music" && ["style_weight", "audio_weight"].includes(name) &&
         (typeof value !== "number" || !(value >= 0 && value <= 1) || Math.round(value * 100) / 100 !== value)) {
       throw new UsageError(`${name} must be between 0 and 1 with at most two decimal places`);

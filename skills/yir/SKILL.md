@@ -145,7 +145,7 @@ node scripts/yir.mjs audio -m elevenlabs/music-v2.5 --prompt "upbeat synthwave, 
 node scripts/yir.mjs audio -m suno/suno-v6 --prompt "acoustic folk, soft female vocal" --ref reference_audio=./song.mp3 -p lyrics_optimizer=true
 
 # Sound effect (1-22 s)
-node scripts/yir.mjs audio -m elevenlabs/sound-effects-v2 --prompt "heavy wooden door creaking open" --duration 4
+node scripts/yir.mjs audio -m elevenlabs/sound-effects-v2 --prompt "heavy wooden door creaking open" --duration 1.5 -p loop=true -p prompt_influence=0.6
 
 # Text-to-speech: --prompt is the exact text to read; -p voice= picks a preset voice (see Speech below)
 node scripts/yir.mjs audio -m minimax/speech-2.8-hd --prompt "清晨六点，城市还没有完全醒来。" -p "voice=Chinese (Mandarin)_News_Anchor"
@@ -181,7 +181,7 @@ Models (check `model <id>` or `quote audio` for current prices):
 - `minimax/music-2.6`: all three forms; the model picks the length. About $0.15 per track, plus $0.01 when lyrics are written for you.
 - `minimax/music-3`: your own lyrics required, no instrumental or written lyrics; song ends with the lyrics, up to 300 s. Quoted at the 300 s cap ($0.60), charged for the actual length; delivers WAV.
 - `elevenlabs/music-v2`, `elevenlabs/music-v2.5`: no custom lyrics; use `-p lyrics_optimizer=true` or `-p instrumental=true`. `--duration` 30, 60, 120, 180, 240 or 300 (default 60); $0.60 per started minute (60 s = $0.60, 300 s = $3.00).
-- `elevenlabs/sound-effects-v2`: short sound effects, `--duration` 1-22 s (default 5), no lyrics or switches. About $0.002 per second.
+- `elevenlabs/sound-effects-v2` and `elevenlabs/sound-effects-v3`: `--duration` 0.5–22 s (v2) or 0.5–30 s (v3), up to three decimal places, default 5. Use `-p loop=true` for seamless loops and `-p prompt_influence=0.6` for prompt adherence (0–1, default 0.3). No lyrics. WaveSpeed rounds up to whole seconds at $0.003 per billed second.
 - `suno/suno-v6`, `suno/suno-v6-wild` (experimental), `suno/suno-v6-mini` (efficient, may return shorter tracks): all three forms; every request makes two tracks (`n` is 2), about $0.05-0.06 per request. Suno has no official API; Yir accesses it unofficially through third-party channels. Say so when the user picks it.
 
 **Cover of an uploaded song (Suno):** add `--ref reference_audio=./song.mp3` (local mp3/wav, uploaded first, or an https URL). Exactly one source song, up to 8 minutes; the cover keeps its melody and `--prompt` describes the new style. Lyrics follow the same three forms: new lyrics with `--lyrics`/`--lyrics-file`, `-p lyrics_optimizer=true`, or `-p instrumental=true`. Same price as a new Suno request, two tracks. HeyGen Voice 1 also takes `--ref`, as the voice to read in (see Speech); other audio models reject it.
