@@ -139,6 +139,7 @@ node scripts/yir.mjs audio -m minimax/music-2.6 --prompt "warm indie pop, female
 node scripts/yir.mjs audio -m minimax/music-2.6 --prompt "calm lo-fi piano for a product demo" -p instrumental=true
 node scripts/yir.mjs audio -m elevenlabs/music-v2.5 --prompt "upbeat synthwave, male vocal" -p lyrics_optimizer=true --duration 120
 
+# With your own lyrics or a cover, use -p "title=Evening Tide" (1–80 characters).
 # Suno music accepts -p style_weight=0.65 and -p audio_weight=0.3 (0–1, up to two decimals).
 # For text input without your own lyrics, weighted requests require APIMart.
 # Cover of an uploaded song (Suno): keeps the melody, restyles it per --prompt

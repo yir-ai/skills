@@ -227,7 +227,9 @@ function parseParams(list = []) {
   for (const item of list) {
     const i = item.indexOf("=");
     if (i < 1) throw new UsageError(`--param expects key=value, got "${item}"`);
-    out[item.slice(0, i).trim()] = coerce(item.slice(i + 1).trim());
+    const name = item.slice(0, i).trim();
+    const raw = item.slice(i + 1).trim();
+    out[name] = name === "title" ? raw : coerce(raw);
   }
   return out;
 }
@@ -459,6 +461,10 @@ async function buildRequest(operation, values, params = parseParams(values.param
   const { parameters, operation: contractOperation } = await withDefaults(values.model, operation, mode, params, refs);
   if (contractOperation === "generate_3d" && parameters.texture === "none" && parameters.pbr === true) throw new UsageError("pbr=true needs a texture; drop --pbr or pick --texture standard");
   const lyrics = await readLyrics(contractOperation, values, parameters);
+  if (contractOperation === "generate_music" && parameters.title !== undefined &&
+      (typeof parameters.title !== "string" || parameters.title.includes("\0") || !parameters.title.trim() || [...parameters.title].length > 80 || (!lyrics && mode !== "reference"))) {
+    throw new UsageError("title requires custom lyrics or a cover and 1–80 characters");
+  }
   const input = { type: mode, prompt: values.prompt, ...(lyrics ? { lyrics } : {}), ...(mode === "text" ? {} : { references: await resolveRefs(refs) }) };
   const body = { model: values.model, input, parameters };
   if (values.routing) {
