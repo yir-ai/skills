@@ -79,7 +79,7 @@ const TIER_BY_LONG_EDGE = { 512: '0.5K', 1024: '1K', 1536: '1.5K', 2048: '2K', 4
 
 // imageSizeToParameters maps fal image_size (preset, "WxH", "auto", "auto_2K" or {width,height}) to Yir
 // parameters, or returns null. Yir delivers a tier plus aspect ratio; exact pixels depend on the channel.
-function imageSizeToParameters(value, yirParameters, exactSizePresets, tierByArea, canvases) {
+function imageSizeToParameters(value, yirParameters, exactSizePresets, tierByArea, canvases, exactTier) {
   if (typeof value === 'string' && !exactSizePresets) {
     const auto = value.trim().toLowerCase().match(/^auto(?:_(\d+(?:\.\d+)?k))?$/)
     if (auto) {
@@ -118,6 +118,8 @@ function imageSizeToParameters(value, yirParameters, exactSizePresets, tierByAre
     const tier = tierByArea && custom
       ? Object.entries(TIER_BY_LONG_EDGE).find(([edge]) => Math.abs(width * height / edge ** 2 - 1) <= 0.05)?.[1]
       : TIER_BY_LONG_EDGE[Math.max(width, height)]
+    // A tier with fixed canvases must match an entry above. Long edge alone can change the pixel count.
+    if (tier && tier === exactTier) return null
     const spelled = tier && normalizeValue('resolution', tier, yirParameters.resolution)
     if (!spelled || !allowed(yirParameters.resolution, spelled)) return null
     result.resolution = spelled
@@ -259,8 +261,8 @@ export function translate(dialect, endpoint, input) {
         break
       }
       case 'image_size': {
-        if (!present && field.require_explicit_size) {
-          errors.push({ field: name, reason: 'fal uses the input image size by default. Set image_size to a supported width and height before importing.' })
+        if (field.require_explicit_size && (!present || (typeof value === 'string' && value.trim().toLowerCase() === 'auto'))) {
+          errors.push({ field: name, reason: 'The automatic fal size cannot be preserved. Set image_size to a supported width and height before importing.' })
           break
         }
         if (present && field.conflicts_with && body[field.conflicts_with] !== undefined && body[field.conflicts_with] !== null) {
@@ -272,7 +274,7 @@ export function translate(dialect, endpoint, input) {
         // A preset expresses a ratio, not a fixed pixel count, on MAI.
         const mapped = maiPreset
           ? { aspect_ratio: MAI_EDIT_PRESET_RATIOS[raw] }
-          : imageSizeToParameters(raw, entry.yir_parameters, maiEdit ? {} : field.exact_size_presets, field.tier_by_area, field.canvases)
+          : imageSizeToParameters(raw, entry.yir_parameters, maiEdit ? {} : field.exact_size_presets, field.tier_by_area, field.canvases, field.exact_tier)
         if (!mapped) {
           errors.push({ field: name, reason: `${present ? 'value' : `${dialect.channel} default`} ${JSON.stringify(raw)} has no exact Yir resolution tier and aspect ratio; set resolution / aspect_ratio from the Yir model contract instead` })
           break

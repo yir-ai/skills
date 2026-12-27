@@ -12,6 +12,31 @@ const run = async (args, env) => {
   catch (error) { return { code: error.code, out: error.stdout ? JSON.parse(error.stdout) : null, err: error.stderr }; }
 };
 
+test('keeps zero seeds and exact image tiers when migrating fal inputs', async () => {
+  for (const [endpoint, input, expected] of [
+    ['alibaba/wan-3.0/text-to-video', { duration: 5, seed: 0 }, { seed: 0 }],
+    ['bytedance/seedance-2.6/reference-to-video', { duration: '5', seed: 0, image_urls: ['https://example.com/a.png'] }, { seed: 0 }],
+    ['fal-ai/flux-2-pro', { image_size: { width: 1344, height: 576 } }, { resolution: '1MP', aspect_ratio: '21:9' }],
+    ['bytedance/seedream/v5/flash/text-to-image', { image_size: { width: 1920, height: 1080 } }, { resolution: '1.5K', aspect_ratio: '16:9' }],
+  ]) {
+    const { code, out } = await run([endpoint, '--json', JSON.stringify({ prompt: 'a boat', ...input })]);
+    assert.equal(code, 0, endpoint);
+    for (const [name, value] of Object.entries(expected)) assert.equal(out.request.parameters[name], value, endpoint);
+  }
+});
+
+test('rejects uncertain FLUX edits and Seedream Flash sizes outside the 1.5K table', async () => {
+  for (const [endpoint, input] of [
+    ['fal-ai/flux-2-pro/edit', { image_urls: ['https://example.com/a.png'], image_size: 'auto' }],
+    ['bytedance/seedream/v5/flash/edit', { image_urls: ['https://example.com/a.png'], image_size: { width: 1536, height: 768 } }],
+    ['bytedance/seedream/v5/flash/text-to-image', { image_size: { width: 1536, height: 1024 } }],
+  ]) {
+    const { code, out } = await run([endpoint, '--json', JSON.stringify({ prompt: 'a boat', ...input })]);
+    assert.notEqual(code, 0, endpoint);
+    assert.equal(out.errors[0].field, 'image_size');
+  }
+});
+
 test('translates a fal request and writes fal defaults explicitly', async () => {
   const { code, out } = await run(['bytedance/seedance-2.5/image-to-video', '--json', JSON.stringify({ prompt: 'a boat', image_url: 'https://example.com/a.png', duration: '5' })]);
   assert.equal(code, 0);

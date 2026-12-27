@@ -4131,7 +4131,8 @@
           "fal_default": "1080p"
         },
         "seed": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "seed",
           "fal_default": null
         },
         "start_image_url": {
@@ -4161,9 +4162,14 @@
             "4:3",
             "1:1",
             "3:4",
-            "9:16"
+            "9:16",
+            "21:9"
           ],
           "default": "16:9"
+        },
+        "seed": {
+          "minimum": 0,
+          "maximum": 2147483647
         },
         "generate_audio": {
           "values": [
@@ -4259,7 +4265,8 @@
           "fal_default": "1080p"
         },
         "seed": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "seed",
           "fal_default": null
         },
         "web_url": {
@@ -4288,9 +4295,14 @@
             "4:3",
             "1:1",
             "3:4",
-            "9:16"
+            "9:16",
+            "21:9"
           ],
           "default": "16:9"
+        },
+        "seed": {
+          "minimum": 0,
+          "maximum": 2147483647
         },
         "generate_audio": {
           "values": [
@@ -4353,7 +4365,8 @@
           "fal_default": "1080p"
         },
         "seed": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "seed",
           "fal_default": null
         }
       },
@@ -4378,9 +4391,14 @@
             "4:3",
             "1:1",
             "3:4",
-            "9:16"
+            "9:16",
+            "21:9"
           ],
           "default": "16:9"
+        },
+        "seed": {
+          "minimum": 0,
+          "maximum": 2147483647
         },
         "generate_audio": {
           "values": [
@@ -6266,6 +6284,10 @@
           ],
           "default": "auto"
         },
+        "seed": {
+          "minimum": 0,
+          "maximum": 2147483647
+        },
         "return_last_frame": {
           "values": [
             false,
@@ -6365,7 +6387,8 @@
           "fal_default": false
         },
         "seed": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "seed",
           "fal_default": null
         },
         "task": {
@@ -6405,6 +6428,10 @@
             "9:16"
           ],
           "default": "auto"
+        },
+        "seed": {
+          "minimum": 0,
+          "maximum": 2147483647
         },
         "return_last_frame": {
           "values": [
@@ -6514,6 +6541,10 @@
             "9:16"
           ],
           "default": "auto"
+        },
+        "seed": {
+          "minimum": 0,
+          "maximum": 2147483647
         },
         "return_last_frame": {
           "values": [
@@ -6995,6 +7026,10 @@
           ],
           "default": "auto"
         },
+        "seed": {
+          "minimum": 0,
+          "maximum": 2147483647
+        },
         "return_last_frame": {
           "values": [
             false,
@@ -7094,7 +7129,8 @@
           "fal_default": false
         },
         "seed": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "seed",
           "fal_default": null
         },
         "task": {
@@ -7142,6 +7178,10 @@
             "9:16"
           ],
           "default": "auto"
+        },
+        "seed": {
+          "minimum": 0,
+          "maximum": 2147483647
         },
         "return_last_frame": {
           "values": [
@@ -7253,6 +7293,10 @@
           ],
           "default": "auto"
         },
+        "seed": {
+          "minimum": 0,
+          "maximum": 2147483647
+        },
         "return_last_frame": {
           "values": [
             false,
@@ -7294,7 +7338,50 @@
         },
         "image_size": {
           "kind": "image_size",
-          "fal_default": "auto_2K"
+          "fal_default": "auto_2K",
+          "canvases": {
+            "1536x1536": {
+              "resolution": "1.5K",
+              "aspect_ratio": "1:1"
+            },
+            "1728x1296": {
+              "resolution": "1.5K",
+              "aspect_ratio": "4:3"
+            },
+            "1296x1728": {
+              "resolution": "1.5K",
+              "aspect_ratio": "3:4"
+            },
+            "1872x1248": {
+              "resolution": "1.5K",
+              "aspect_ratio": "3:2"
+            },
+            "1248x1872": {
+              "resolution": "1.5K",
+              "aspect_ratio": "2:3"
+            },
+            "1920x1080": {
+              "resolution": "1.5K",
+              "aspect_ratio": "16:9"
+            },
+            "1080x1920": {
+              "resolution": "1.5K",
+              "aspect_ratio": "9:16"
+            },
+            "2160x1080": {
+              "resolution": "1.5K",
+              "aspect_ratio": "2:1"
+            },
+            "1080x2160": {
+              "resolution": "1.5K",
+              "aspect_ratio": "1:2"
+            },
+            "2352x1008": {
+              "resolution": "1.5K",
+              "aspect_ratio": "21:9"
+            }
+          },
+          "exact_tier": "1.5K"
         },
         "image_urls": {
           "kind": "reference",
@@ -7327,6 +7414,7 @@
         "resolution": {
           "values": [
             "1K",
+            "1.5K",
             "2K"
           ],
           "default": "2K"
@@ -7369,7 +7457,50 @@
         },
         "image_size": {
           "kind": "image_size",
-          "fal_default": "auto_2K"
+          "fal_default": "auto_2K",
+          "canvases": {
+            "1536x1536": {
+              "resolution": "1.5K",
+              "aspect_ratio": "1:1"
+            },
+            "1728x1296": {
+              "resolution": "1.5K",
+              "aspect_ratio": "4:3"
+            },
+            "1296x1728": {
+              "resolution": "1.5K",
+              "aspect_ratio": "3:4"
+            },
+            "1872x1248": {
+              "resolution": "1.5K",
+              "aspect_ratio": "3:2"
+            },
+            "1248x1872": {
+              "resolution": "1.5K",
+              "aspect_ratio": "2:3"
+            },
+            "1920x1080": {
+              "resolution": "1.5K",
+              "aspect_ratio": "16:9"
+            },
+            "1080x1920": {
+              "resolution": "1.5K",
+              "aspect_ratio": "9:16"
+            },
+            "2160x1080": {
+              "resolution": "1.5K",
+              "aspect_ratio": "2:1"
+            },
+            "1080x2160": {
+              "resolution": "1.5K",
+              "aspect_ratio": "1:2"
+            },
+            "2352x1008": {
+              "resolution": "1.5K",
+              "aspect_ratio": "21:9"
+            }
+          },
+          "exact_tier": "1.5K"
         },
         "num_images": {
           "kind": "output_count"
@@ -7397,6 +7528,7 @@
         "resolution": {
           "values": [
             "1K",
+            "1.5K",
             "2K"
           ],
           "default": "2K"
@@ -8801,7 +8933,41 @@
         },
         "image_size": {
           "kind": "image_size",
-          "fal_default": "landscape_4_3"
+          "fal_default": "landscape_4_3",
+          "canvases": {
+            "1024x1024": {
+              "resolution": "1MP",
+              "aspect_ratio": "1:1"
+            },
+            "1024x768": {
+              "resolution": "1MP",
+              "aspect_ratio": "4:3"
+            },
+            "768x1024": {
+              "resolution": "1MP",
+              "aspect_ratio": "3:4"
+            },
+            "1024x576": {
+              "resolution": "1MP",
+              "aspect_ratio": "16:9"
+            },
+            "576x1024": {
+              "resolution": "1MP",
+              "aspect_ratio": "9:16"
+            },
+            "1152x768": {
+              "resolution": "1MP",
+              "aspect_ratio": "3:2"
+            },
+            "768x1152": {
+              "resolution": "1MP",
+              "aspect_ratio": "2:3"
+            },
+            "1344x576": {
+              "resolution": "1MP",
+              "aspect_ratio": "21:9"
+            }
+          }
         },
         "output_format": {
           "kind": "delivery",
@@ -8838,7 +9004,10 @@
             "4:3",
             "3:4",
             "16:9",
-            "9:16"
+            "9:16",
+            "3:2",
+            "2:3",
+            "21:9"
           ],
           "default": "1:1"
         },
@@ -8865,7 +9034,30 @@
         },
         "image_size": {
           "kind": "image_size",
-          "fal_default": "auto"
+          "fal_default": "auto",
+          "require_explicit_size": true,
+          "canvases": {
+            "1024x1024": {
+              "resolution": "1MP",
+              "aspect_ratio": "1:1"
+            },
+            "1024x768": {
+              "resolution": "1MP",
+              "aspect_ratio": "4:3"
+            },
+            "768x1024": {
+              "resolution": "1MP",
+              "aspect_ratio": "3:4"
+            },
+            "1024x576": {
+              "resolution": "1MP",
+              "aspect_ratio": "16:9"
+            },
+            "576x1024": {
+              "resolution": "1MP",
+              "aspect_ratio": "9:16"
+            }
+          }
         },
         "image_urls": {
           "kind": "reference",
@@ -8907,7 +9099,11 @@
             "4:3",
             "3:4",
             "16:9",
-            "9:16"
+            "9:16",
+            "3:2",
+            "2:3",
+            "21:9",
+            "auto"
           ],
           "default": "1:1"
         },
@@ -9282,7 +9478,11 @@
         },
         "aspect_ratio": {
           "values": [
-            "1:1"
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16"
           ],
           "default": "1:1"
         },
