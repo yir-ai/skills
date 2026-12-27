@@ -12,6 +12,18 @@ const run = async (args, env) => {
   catch (error) { return { code: error.code, out: error.stdout ? JSON.parse(error.stdout) : null, err: error.stderr }; }
 };
 
+test('Seedance 2.0 Fast and Mini keep fal auto even when the source omits the aspect ratio', async () => {
+  for (const variant of ['fast', 'mini']) {
+    for (const [mode, extra] of [['text', {}], ['image', { image_url: 'https://example.com/in.png' }], ['reference', { image_urls: ['https://example.com/in.png'], aspect_ratio: 'auto' }]]) {
+      const endpoint = `bytedance/seedance-2.0/${variant}/${mode}-to-video`;
+      const { code, out } = await run([endpoint, '--json', JSON.stringify({ prompt: 'A paper boat', duration: '5', ...extra })]);
+      assert.equal(code, 0, JSON.stringify(out?.errors));
+      assert.equal(out.request.parameters.aspect_ratio, 'auto');
+      assert.equal(out.request.parameters.generate_audio, true);
+    }
+  }
+});
+
 test('reports Eldrin as the Eleven v3 default without silently replacing the fal voice', async () => {
   const endpoint = 'fal-ai/elevenlabs/tts/eleven-v3';
   const text = 'A quiet morning';
