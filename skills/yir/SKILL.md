@@ -201,7 +201,7 @@ Models (check `model <id>` or `quote audio` for current prices):
 Text-to-speech models also run through `audio`. `--prompt` is the exact text to read aloud; there are no lyrics, switches or `--duration`. `-p voice=ID` picks a preset voice of that model (omit it for the model default); the voice does not change the price. Billing is per character of the text, spaces, punctuation and audio tags included, so quote long scripts first.
 
 - `minimax/speech-2.8-hd`: strong Chinese, up to 10000 characters, $0.0001 per character ($0.10 per 1000). Voices are MiniMax system voice IDs such as `Chinese (Mandarin)_News_Anchor`, `Chinese (Mandarin)_Gentleman`, `Chinese (Mandarin)_Sweet_Lady`; default `English_expressive_narrator`.
-- `elevenlabs/eleven-v3`: expressive English and multilingual, up to 5000 characters, $0.0001 per character; audio tags such as `[whispers]`, `[laughs]` steer delivery and are billed but not spoken. Default voice `JBFqnCBsd6RMkjVDRZzb`.
+- `elevenlabs/eleven-v3` supports expressive multilingual speech up to 5,000 characters at $0.0001 per character. Audio tags such as `[whispers]` and `[laughs]` steer delivery and are billed but not spoken. Omit `voice` to use Yir’s default, Eldrin (`6WwXjDDEMyNmFG95zycZ`).
 
 - `heygen/heygen-voice-1`: about 40 languages, up to 5000 characters, $0.00003 per character ($0.03 per 1000); `heygen/heygen-voice-1-turbo` is faster at $0.000004 per character. 24 preset voice names such as `Nadine` or `Gareth`, default `Jonah`; delivers WAV.
 

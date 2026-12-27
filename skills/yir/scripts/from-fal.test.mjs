@@ -12,6 +12,19 @@ const run = async (args, env) => {
   catch (error) { return { code: error.code, out: error.stdout ? JSON.parse(error.stdout) : null, err: error.stderr }; }
 };
 
+test('reports Eldrin as the Eleven v3 default without silently replacing the fal voice', async () => {
+  const endpoint = 'fal-ai/elevenlabs/tts/eleven-v3';
+  const text = 'A quiet morning';
+  const eldrin = '6WwXjDDEMyNmFG95zycZ';
+  const omitted = await run([endpoint, '--json', JSON.stringify({ text })]);
+  assert.notEqual(omitted.code, 0);
+  assert.equal(omitted.out.errors[0].field, 'voice');
+  assert.ok(omitted.out.report.some(r => r.action === 'yir_default' && r.detail.includes(eldrin)));
+  const explicit = await run([endpoint, '--json', JSON.stringify({ text, voice: eldrin })]);
+  assert.equal(explicit.code, 0);
+  assert.equal(explicit.out.request.parameters.voice, eldrin);
+});
+
 test('keeps zero seeds and exact image tiers when migrating fal inputs', async () => {
   for (const [endpoint, input, expected] of [
     ['alibaba/wan-3.0/text-to-video', { duration: 5, seed: 0 }, { seed: 0 }],

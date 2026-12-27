@@ -12770,7 +12770,7 @@
       },
       "yir_parameters": {
         "voice": {
-          "default": "JBFqnCBsd6RMkjVDRZzb",
+          "default": "6WwXjDDEMyNmFG95zycZ",
           "pattern": "^[A-Za-z0-9]{20}$"
         },
         "n": {
