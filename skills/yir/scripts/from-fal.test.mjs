@@ -42,6 +42,8 @@ test('keeps zero seeds and exact image tiers when migrating fal inputs', async (
     ['alibaba/wan-3.0/text-to-video', { duration: 5, seed: 0 }, { seed: 0 }],
     ['bytedance/seedance-2.6/reference-to-video', { duration: '5', seed: 0, image_urls: ['https://example.com/a.png'] }, { seed: 0 }],
     ['fal-ai/flux-2-pro', { image_size: { width: 1344, height: 576 } }, { resolution: '1MP', aspect_ratio: '21:9' }],
+    ['fal-ai/flux-2-flex', {}, { resolution: '1MP', aspect_ratio: '4:3' }],
+    ['fal-ai/flux-2-flex/edit', { image_urls: ['https://example.com/a.png'], image_size: 'portrait_16_9' }, { resolution: '1MP', aspect_ratio: '9:16' }],
     ['bytedance/seedream/v5/flash/text-to-image', { image_size: { width: 1920, height: 1080 } }, { resolution: '1.5K', aspect_ratio: '16:9' }],
   ]) {
     const { code, out } = await run([endpoint, '--json', JSON.stringify({ prompt: 'a boat', ...input })]);
@@ -53,6 +55,8 @@ test('keeps zero seeds and exact image tiers when migrating fal inputs', async (
 test('rejects uncertain FLUX edits and Seedream Flash sizes outside the 1.5K table', async () => {
   for (const [endpoint, input] of [
     ['fal-ai/flux-2-pro/edit', { image_urls: ['https://example.com/a.png'], image_size: 'auto' }],
+    ['fal-ai/flux-2-flex/edit', { image_urls: ['https://example.com/a.png'], image_size: 'auto' }],
+    ['fal-ai/flux-2-flex/edit', { image_urls: ['https://example.com/a.png'] }],
     ['bytedance/seedream/v5/flash/edit', { image_urls: ['https://example.com/a.png'], image_size: { width: 1536, height: 768 } }],
     ['bytedance/seedream/v5/flash/text-to-image', { image_size: { width: 1536, height: 1024 } }],
   ]) {

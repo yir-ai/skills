@@ -8698,7 +8698,29 @@
         },
         "image_size": {
           "kind": "image_size",
-          "fal_default": "landscape_4_3"
+          "fal_default": "landscape_4_3",
+          "canvases": {
+            "1024x1024": {
+              "resolution": "1MP",
+              "aspect_ratio": "1:1"
+            },
+            "1024x768": {
+              "resolution": "1MP",
+              "aspect_ratio": "4:3"
+            },
+            "768x1024": {
+              "resolution": "1MP",
+              "aspect_ratio": "3:4"
+            },
+            "1024x576": {
+              "resolution": "1MP",
+              "aspect_ratio": "16:9"
+            },
+            "576x1024": {
+              "resolution": "1MP",
+              "aspect_ratio": "9:16"
+            }
+          }
         },
         "num_inference_steps": {
           "kind": "default_only",
@@ -8770,7 +8792,30 @@
         },
         "image_size": {
           "kind": "image_size",
-          "fal_default": "auto"
+          "fal_default": "auto",
+          "require_explicit_size": true,
+          "canvases": {
+            "1024x1024": {
+              "resolution": "1MP",
+              "aspect_ratio": "1:1"
+            },
+            "1024x768": {
+              "resolution": "1MP",
+              "aspect_ratio": "4:3"
+            },
+            "768x1024": {
+              "resolution": "1MP",
+              "aspect_ratio": "3:4"
+            },
+            "1024x576": {
+              "resolution": "1MP",
+              "aspect_ratio": "16:9"
+            },
+            "576x1024": {
+              "resolution": "1MP",
+              "aspect_ratio": "9:16"
+            }
+          }
         },
         "image_urls": {
           "kind": "reference",
@@ -8817,7 +8862,8 @@
             "4:3",
             "3:4",
             "16:9",
-            "9:16"
+            "9:16",
+            "auto"
           ],
           "default": "1:1"
         },
