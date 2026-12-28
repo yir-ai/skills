@@ -18,6 +18,7 @@ const QUOTE_PATHS = new Map([
   ['generate_image', '/v1/images/quotes'],
   ['generate_video', '/v1/videos/quotes'],
   ['generate_speech', '/v1/audio/quotes'],
+  ['generate_sound_effect', '/v1/audio/quotes'],
 ])
 const HELP = `from-fal - translate a fal request into a Yir request
 

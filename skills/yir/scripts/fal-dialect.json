@@ -3446,7 +3446,8 @@
         },
         "image_size": {
           "kind": "image_size",
-          "fal_default": "square_hd"
+          "fal_default": "square_hd",
+          "auto_sizes": []
         },
         "image_urls": {
           "kind": "reference",
@@ -3499,7 +3500,8 @@
             "3:2",
             "2:3",
             "16:9",
-            "9:16"
+            "9:16",
+            "auto"
           ],
           "default": "1:1"
         },
@@ -6672,6 +6674,10 @@
           ],
           "default": "auto"
         },
+        "seed": {
+          "minimum": 0,
+          "maximum": 2147483647
+        },
         "generate_audio": {
           "values": [
             false,
@@ -6811,6 +6817,10 @@
           ],
           "default": "16:9"
         },
+        "seed": {
+          "minimum": 0,
+          "maximum": 2147483647
+        },
         "task_type": {
           "values": [
             "auto",
@@ -6923,6 +6933,10 @@
           "values": [
             "1920x1080"
           ]
+        },
+        "seed": {
+          "minimum": 0,
+          "maximum": 2147483647
         },
         "generate_audio": {
           "values": [
@@ -7933,7 +7947,12 @@
         },
         "image_size": {
           "kind": "image_size",
-          "fal_default": "auto_2K"
+          "fal_default": "auto_2K",
+          "auto_sizes": [
+            "auto_1K",
+            "auto_1.5K",
+            "auto_2K"
+          ]
         },
         "image_urls": {
           "kind": "reference",
@@ -7984,9 +8003,18 @@
             "2:3",
             "2:1",
             "1:2",
-            "21:9"
+            "21:9",
+            "auto"
           ],
           "default": "1:1"
+        },
+        "background": {
+          "values": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "default": "auto"
         },
         "n": {
           "values": [
@@ -8065,6 +8093,14 @@
           ],
           "default": "1:1"
         },
+        "background": {
+          "values": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "default": "auto"
+        },
         "n": {
           "values": [
             1
@@ -8091,7 +8127,11 @@
           "fal_default": {
             "width": 2048,
             "height": 2048
-          }
+          },
+          "auto_sizes": [
+            "auto_2K",
+            "auto_4K"
+          ]
         },
         "image_urls": {
           "kind": "reference",
@@ -8136,7 +8176,8 @@
             "3:2",
             "2:3",
             "21:9",
-            "9:21"
+            "9:21",
+            "auto"
           ],
           "default": "1:1"
         },
@@ -8205,7 +8246,8 @@
             "9:16",
             "2:3",
             "3:2",
-            "21:9"
+            "21:9",
+            "9:21"
           ],
           "default": "1:1"
         },
@@ -11573,7 +11615,8 @@
             "5:4",
             "9:16",
             "16:9",
-            "21:9"
+            "21:9",
+            "auto"
           ],
           "default": "1:1"
         },
@@ -11789,7 +11832,11 @@
         },
         "aspect_ratio": {
           "values": [
-            "1:1"
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4"
           ],
           "default": "1:1"
         },
@@ -12778,6 +12825,136 @@
         "voice": {
           "default": "6WwXjDDEMyNmFG95zycZ",
           "pattern": "^[A-Za-z0-9]{20}$"
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "fal-ai/elevenlabs/sound-effects/v2": {
+      "model": "elevenlabs/sound-effects-v2",
+      "operation": "generate_sound_effect",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "duration_seconds": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": "auto"
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "loop": {
+          "kind": "param",
+          "param": "loop",
+          "fal_default": false
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "mp3_44100_128",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt_influence": {
+          "kind": "param",
+          "param": "prompt_influence",
+          "fal_default": 0.3
+        },
+        "text": {
+          "kind": "prompt",
+          "max_characters": 450,
+          "required": true
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 5,
+          "minimum": 0.5,
+          "maximum": 22,
+          "type": "number"
+        },
+        "loop": {
+          "values": [
+            false,
+            true
+          ]
+        },
+        "prompt_influence": {
+          "minimum": 0,
+          "maximum": 1,
+          "type": "number"
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
+    "elevenlabs/sound-effects/v3": {
+      "model": "elevenlabs/sound-effects-v3",
+      "operation": "generate_sound_effect",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "duration_seconds": {
+          "kind": "param",
+          "param": "duration",
+          "fal_default": "auto"
+        },
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "loop": {
+          "kind": "param",
+          "param": "loop",
+          "fal_default": false
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "mp3_44100_128",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt_influence": {
+          "kind": "param",
+          "param": "prompt_influence",
+          "fal_default": 0.3
+        },
+        "text": {
+          "kind": "prompt",
+          "max_characters": 450,
+          "required": true
+        }
+      },
+      "yir_parameters": {
+        "duration": {
+          "default": 5,
+          "minimum": 0.5,
+          "maximum": 30,
+          "type": "number"
+        },
+        "loop": {
+          "values": [
+            false,
+            true
+          ]
+        },
+        "prompt_influence": {
+          "minimum": 0,
+          "maximum": 1,
+          "type": "number"
         },
         "n": {
           "values": [
@@ -14388,6 +14565,9 @@
         },
         "output_format": {
           "values": [
+            "png",
+            "jpeg",
+            "webp",
             "svg"
           ]
         },
@@ -14560,6 +14740,9 @@
         },
         "output_format": {
           "values": [
+            "png",
+            "jpeg",
+            "webp",
             "svg"
           ]
         },
@@ -17777,7 +17960,8 @@
       "yir_parameters": {
         "resolution": {
           "values": [
-            "1K"
+            "1K",
+            "2K"
           ],
           "default": "1K"
         },
@@ -17787,7 +17971,9 @@
             "16:9",
             "9:16",
             "3:2",
-            "2:3"
+            "2:3",
+            "4:3",
+            "3:4"
           ],
           "default": "1:1"
         },
@@ -17847,7 +18033,8 @@
       "yir_parameters": {
         "resolution": {
           "values": [
-            "1K"
+            "1K",
+            "2K"
           ],
           "default": "1K"
         },
@@ -17857,7 +18044,10 @@
             "16:9",
             "9:16",
             "3:2",
-            "2:3"
+            "2:3",
+            "4:3",
+            "3:4",
+            "auto"
           ],
           "default": "1:1"
         },
@@ -18155,7 +18345,7 @@
       "yir_parameters": {
         "duration": {
           "default": 8,
-          "minimum": 6,
+          "minimum": 1,
           "maximum": 10
         },
         "resolution": {
@@ -18218,7 +18408,11 @@
         "resolution": {
           "kind": "param",
           "param": "resolution",
-          "fal_default": "720p"
+          "fal_default": "720p",
+          "values": {
+            "480p": "480p",
+            "720p": "720p"
+          }
         }
       },
       "yir_parameters": {
@@ -18248,7 +18442,8 @@
         "resolution": {
           "values": [
             "480p",
-            "720p"
+            "720p",
+            "1080p"
           ],
           "default": "480p"
         },
@@ -18634,7 +18829,8 @@
         "resolution": {
           "values": [
             "480p",
-            "720p"
+            "720p",
+            "1080p"
           ],
           "default": "480p"
         },
@@ -18704,7 +18900,8 @@
         "resolution": {
           "values": [
             "480p",
-            "720p"
+            "720p",
+            "1080p"
           ],
           "default": "480p"
         },

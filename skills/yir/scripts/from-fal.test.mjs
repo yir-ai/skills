@@ -83,6 +83,51 @@ test('lists mapped endpoints and rejects bad usage', async () => {
   assert.equal((await run(['fal-ai/nano-banana-2'])).code, 2);
 });
 
+test('preserves edit framing, short reference clips and the Grok endpoint resolution limits', async () => {
+  const images = ['https://example.com/a.png', 'https://example.com/b.png'];
+  const convert = (endpoint, body) => run([endpoint, '--json', JSON.stringify({ prompt: 'a river', ...body })]);
+  const edit = await convert('xai/grok-imagine-image/edit', { image_urls: images.slice(0, 1), resolution: '2k' });
+  assert.deepEqual(edit.out.request.parameters, { aspect_ratio: 'auto', resolution: '2K' });
+  const nano = await convert('fal-ai/nano-banana/edit', { image_urls: images.slice(0, 1) });
+  assert.equal(nano.out.request.parameters.aspect_ratio, 'auto');
+  const reference = duration => convert('xai/grok-imagine-video/reference-to-video', { reference_image_urls: images, duration });
+  assert.equal((await reference(1)).out.request.parameters.duration, 1);
+  assert.equal((await reference(1.5)).code, 1);
+  const video = { duration: 5, resolution: '1080p' };
+  assert.equal((await convert('xai/grok-imagine-video/v1.5/lite/text-to-video', video)).out.request.parameters.resolution, '1080p');
+  assert.equal((await convert('xai/grok-imagine-video/text-to-video', video)).code, 1);
+});
+
+test('keeps Seedream auto sizes within the source endpoint tiers', async () => {
+  const edit = (endpoint, image_size) => run([endpoint, '--json', JSON.stringify({ prompt: 'a river', image_urls: ['https://example.com/a.png'], image_size })]);
+  const v55 = 'bytedance/seedream/v5.5/edit';
+  const v45 = 'fal-ai/bytedance/seedream/v4.5/edit';
+  assert.deepEqual((await edit(v55)).out.request.parameters, { aspect_ratio: 'auto', resolution: '2K' });
+  assert.deepEqual((await edit(v55, 'auto_1.5K')).out.request.parameters, { aspect_ratio: 'auto', resolution: '1.5K' });
+  assert.deepEqual((await edit(v45, 'auto_4K')).out.request.parameters, { aspect_ratio: 'auto', resolution: '4K' });
+  for (const [endpoint, size] of [[v55, 'auto_3K'], [v55, 'auto_4K'], [v45, 'auto'], ['alibaba/qwen-image-2.1/edit', 'auto_1K']]) {
+    const result = await edit(endpoint, size);
+    assert.equal(result.code, 1);
+    assert.equal(result.out.request, undefined);
+    assert.ok(result.out.errors.some(e => e.field === 'image_size'));
+  }
+});
+
+test('sound effects require an explicit duration and preserve fal controls', async () => {
+  for (const [endpoint, max] of [['fal-ai/elevenlabs/sound-effects/v2', 22], ['elevenlabs/sound-effects/v3', 30]]) {
+    const convert = body => run([endpoint, '--json', JSON.stringify({ text: 'Rain', ...body })]);
+    const { code, out } = await convert({ duration_seconds: 1.001, loop: true, prompt_influence: 0 });
+    assert.equal(code, 0, JSON.stringify(out?.errors));
+    assert.deepEqual(out.request.parameters, { duration: 1.001, loop: true, prompt_influence: 0 });
+    assert.deepEqual((await convert({ duration_seconds: max })).out.request.parameters, { duration: max, loop: false, prompt_influence: 0.3 });
+    for (const input of [{}, { duration_seconds: max + 0.001 }, { duration_seconds: 0.5001 }, { duration_seconds: 5, prompt_influence: 1.1 }, { duration_seconds: 5, loop: 'true' }, { duration_seconds: 5, text: ' ' }]) {
+      const bad = await convert(input);
+      assert.equal(bad.code, 1);
+      assert.equal(bad.out.request, undefined);
+    }
+  }
+});
+
 test('quotes each translated operation on its own route', async t => {
   const requests = [];
   const server = createServer(async (req, res) => {
@@ -103,6 +148,7 @@ test('quotes each translated operation on its own route', async t => {
     ['meta/muse-image/text-to-image', { prompt: 'A red balloon', aspect_ratio: '1:1' }],
     ['bytedance/seedance-2.5/image-to-video', { prompt: 'a boat', image_url: 'https://example.com/a.png', duration: '5' }],
     ['fal-ai/minimax/speech-2.8-hd', speech],
+    ['elevenlabs/sound-effects/v3', { text: 'Rain', duration_seconds: 0.5, loop: true, prompt_influence: 0.8 }],
   ]) {
     const { code, out } = await run([endpoint, '--json', JSON.stringify(body), '--quote'], env);
     assert.equal(code, 0, JSON.stringify(out));
@@ -110,13 +156,18 @@ test('quotes each translated operation on its own route', async t => {
   }
   assert.deepEqual(requests.map(({ method, path }) => [method, path]), [
     ['POST', '/v1/images/quotes'], ['POST', '/v1/videos/quotes'], ['POST', '/v1/audio/quotes'],
+    ['POST', '/v1/audio/quotes'],
   ]);
   assert.deepEqual(requests[2].body, { model: 'minimax/speech-2.8-hd', input: { type: 'text', prompt: 'Hello' }, parameters: { voice } });
+  assert.deepEqual(requests[3].body, { model: 'elevenlabs/sound-effects-v3', input: { type: 'text', prompt: 'Rain' }, parameters: { duration: 0.5, loop: true, prompt_influence: 0.8 } });
+  const invalid = await run(['elevenlabs/sound-effects/v3', '--json', '{"text":"Rain"}', '--quote'], env);
+  assert.equal(invalid.code, 1);
+  assert.equal(invalid.out.errors[0].field, 'duration_seconds');
 
   const { code, out } = await run(['fal-ai/minimax/speech-2.8-hd', '--json', JSON.stringify({ ...speech, voice_setting: undefined }), '--quote'], env);
   assert.equal(code, 1);
   assert.equal(out.errors[0].field, 'voice_setting');
-  assert.equal(requests.length, 3);
+  assert.equal(requests.length, 4);
 });
 
 test('--quote sends the API Key only over https, or plain http to localhost', async t => {

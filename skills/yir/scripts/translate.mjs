@@ -56,7 +56,8 @@ export function allowed(spec, value) {
   if (spec.pattern) return typeof value === 'string' && new RegExp(spec.pattern).test(value)
   if (spec.values?.some(v => v === value)) return true
   if (spec.string_values?.includes(value)) return true
-  if (!spec.values && Number.isInteger(value) && spec.minimum !== undefined && spec.maximum !== undefined) {
+  const numeric = spec.type === 'number' ? Number.isFinite(value) : Number.isInteger(value)
+  if (!spec.values && numeric && spec.minimum !== undefined && spec.maximum !== undefined) {
     return value >= spec.minimum && value <= spec.maximum
   }
   return false
@@ -161,6 +162,10 @@ export function translate(dialect, endpoint, input) {
     const value = body[name]
     switch (field.kind) {
       case 'prompt':
+        if (field.required && (typeof value !== 'string' || !value.trim())) {
+          errors.push({ field: name, reason: 'a non-empty text prompt is required' })
+          break
+        }
         if (present) prompt = String(value)
         // fal Kling 4.0 numbers references as @Image1 / @Video1; Yir's portable spelling is @image_1 / @video_1.
         if (present && field.reference_tokens === 'kling4') prompt = prompt.replace(/@(Image|Video)(\d+)\b/g, (_, media, index) => `@${media.toLowerCase()}_${index}`)
@@ -231,6 +236,10 @@ export function translate(dialect, endpoint, input) {
           break
         }
         const normalized = normalizeValue(field.param, field.values ? field.values[raw] : raw, spec)
+        if (field.param === 'duration' && spec?.type === 'number' && typeof normalized === 'number' && Math.round(normalized * 1000) / 1000 !== normalized) {
+          errors.push({ field: name, reason: 'duration must be seconds with up to three decimal places' })
+          break
+        }
         if (!allowed(spec, normalized)) {
           const source = present ? 'value' : `${dialect.channel} default`
           errors.push({ field: name, reason: `${source} ${JSON.stringify(raw)} is not an allowed ${field.param} for Yir ${entry.model} (allowed: ${describeAllowed(spec)})${present ? '' : '; pass one of the allowed values explicitly'}` })
@@ -271,6 +280,12 @@ export function translate(dialect, endpoint, input) {
         }
         const raw = present ? value : field.fal_default
         if (raw === undefined || raw === null) break
+        if (field.auto_sizes && typeof raw === 'string' && /^auto(?:_|$)/i.test(raw.trim()) &&
+            !field.auto_sizes.some(size => size.toLowerCase() === raw.trim().toLowerCase())) {
+          const hint = field.auto_sizes.length ? 'use ' + field.auto_sizes.join(', ') : 'use an explicit size'
+          errors.push({ field: name, reason: `unsupported automatic size for this ${dialect.channel} endpoint; ${hint}` })
+          break
+        }
         // A preset expresses a ratio, not a fixed pixel count, on MAI.
         const mapped = maiPreset
           ? { aspect_ratio: MAI_EDIT_PRESET_RATIOS[raw] }
