@@ -382,11 +382,25 @@ export function translate(dialect, endpoint, input) {
     errors.push({ field: '(references)', reason: 'upscale takes each image once; remove the repeated image_urls entry' })
   }
   const limits = entry.references ?? { min: 0, max: 0 }
+  if (references.some(r => r.role === 'first_frame') && references.some(r => r.role === 'last_frame')) {
+    if (limits.first_last_frame_silent_only && parameters.generate_audio === true) {
+      errors.push({ field: 'generate_audio', reason: 'Yir only supports silent frame pairs. Set generate_audio=false explicitly because fal defaults to audio.' })
+    }
+    if (limits.first_last_frame_resolution && parameters.resolution !== limits.first_last_frame_resolution) {
+      errors.push({ field: 'resolution', reason: `First and last frames require ${limits.first_last_frame_resolution}.` })
+    }
+  }
   if (references.length < limits.min || references.length > limits.max) {
     errors.push({ field: '(references)', reason: `Yir ${entry.model} ${entry.input_type} mode takes ${limits.min}–${limits.max} input files; the request has ${references.length}` })
   }
   for (const [role, range] of Object.entries(limits.by_role ?? {})) {
     const count = references.filter(r => r.role === role).length
+    if (count && range.max_input_seconds) {
+      report.push({ field: role, action: 'constraint', detail: `Each input clip must be at most ${range.max_input_seconds} seconds. Yir checks the duration after import.` })
+    }
+    if (count > 1 && range.max_duration_with_multiple && (parameters.duration ?? entry.yir_parameters.duration?.default) > range.max_duration_with_multiple) {
+      errors.push({ field: 'duration', reason: `Use at most ${range.max_duration_with_multiple} seconds of output with multiple ${role} inputs.` })
+    }
     if (count < (range.minimum ?? 0) || (range.maximum !== undefined && count > range.maximum)) {
       errors.push({ field: '(references)', reason: `Yir ${entry.model} needs ${range.minimum ?? 0}–${range.maximum ?? 'any'} ${role} files; the request has ${count}` })
     }

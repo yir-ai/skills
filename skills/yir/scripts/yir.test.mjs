@@ -23,6 +23,14 @@ async function fixture(t, jobs, state = {jobs:{}}) {
     let data;
     if(p==='/v1/models') data={models:[{id:'test/image',operations:[{operation:'generate_image',input_modes:['text']}]},{id:'test/speech',operations:[{operation:'generate_speech',input_modes:['text']}]},{id:'test/music',operations:[{operation:'generate_music',input_modes:['text']}]},{id:'test/mesh',operations:[{operation:'generate_3d',input_modes:['image','multiview','text']}]}]};
     else if(p.includes('/models/test/mesh')||p.includes('/models/test/tripo')) data={operations:[{operation:'generate_3d',input_modes:p.includes('mesh')?['image','multiview','text']:['image','text'],input_constraints:{text:{min_references:0,max_references:0,allowed_reference_roles:[]},image:{min_references:1,max_references:1,allowed_reference_roles:['reference_image'],required_reference_roles:['reference_image']},multiview:{min_references:2,max_references:4,allowed_reference_roles:['front_view','left_view','back_view','right_view'],required_reference_roles:['front_view'],reference_counts_by_role:{front_view:{minimum:1,maximum:1},back_view:{minimum:0,maximum:1},left_view:{minimum:0,maximum:1},right_view:{minimum:0,maximum:1}}}},parameters:[{name:'texture',type:'string',required:false,values:p.includes('mesh')?['none','standard']:['none','standard','hd'],default:'standard'},{name:'pbr',type:'boolean',required:false,values:[false,true],default:false},{name:'face_limit',type:'integer',required:false,default:30000,minimum:100,maximum:300000},{name:'topology',type:'string',required:false,values:['triangle'],default:'triangle'},{name:'n',type:'integer',required:false,values:[1],default:1}]}]};
+    else if(p.includes('/models/test/video-rules')) data={id:'test/video-rules',operations:[{
+      operation:'generate_video',input_modes:['image','reference'],parameters:[
+        {name:'resolution',values:['720p','1080p'],default:'720p'}, {name:'generate_audio',values:[true,false]}, {name:'duration',default:10},
+      ],input_constraints:{
+        image:{min_references:1,max_references:2,allowed_reference_roles:['first_frame','last_frame'],required_reference_roles:['first_frame'],first_last_frame_resolution:'1080p',first_last_frame_silent_only:true},
+        reference:{min_references:1,max_references:9,allowed_reference_roles:['reference_image','reference_video'],reference_counts_by_role:{reference_image:{minimum:0,maximum:6},reference_video:{minimum:0,maximum:3,max_input_seconds:3,max_duration_with_multiple:10}}},
+      },
+    }]};
     else if(p.includes('/models/test/speech')) data={operations:[{operation:'generate_speech',input_modes:['text'],parameters:[{name:'voice',type:'string',required:false,default:'English_expressive_narrator',control:'text'},{name:'n',type:'integer',required:false,values:[1]}]}]};
     else if(p.includes('/models/test/voice')) data={operations:[{operation:'generate_speech',input_modes:['text','reference'],parameters:[{name:'voice',type:'string',required:false,default:'Jonah'},{name:'n',type:'integer',required:false,values:[1],default:1}]}]};
     else if(p.includes('/models/test/suno')) data={operations:[{operation:'generate_music',input_modes:['text','reference'],parameters:[{name:'title',type:'string'},{name:'style_weight',type:'number',minimum:0,maximum:1},{name:'audio_weight',type:'number',minimum:0,maximum:1},{name:'instrumental',type:'boolean',required:false,default:false},{name:'lyrics_optimizer',type:'boolean',required:false,default:false},{name:'n',type:'integer',required:false,values:[2],default:2}]}]};
@@ -353,6 +361,32 @@ test('first frame with driving audio stays image input; frames with reference im
  assert.equal(call.input.type,'image');
  assert.deepEqual(call.input.references,[{role:'first_frame',url:'https://example.com/a.png'},{role:'reference_audio',url:'https://example.com/v.mp3'}]);
  await assert.rejects(()=>exec(process.execPath,[...base,'--ref','first_frame=https://example.com/a.png','--ref','reference_image=https://example.com/b.png'],{env}),e=>e.code===2);
+});
+
+test('video frame and clip constraints are enforced from the live contract before uploads', async t => {
+ const f=await fixture(t,['unused']);
+ const env={...process.env,YIR_API_KEY:'mock',YIR_BASE_URL:'https://mock',CALLS:join(f.dir,'calls')};
+ const cli=['--import',pathToFileURL(join(f.dir,'mock.mjs')).href,script];
+ const base=[...cli,'video','-m','test/video-rules','--prompt','a boat','--out',f.dir,'--no-wait'];
+ const {stdout}=await exec(process.execPath,[...cli,'model','test/video-rules'],{env});
+ assert.match(stdout,/1080p.*silent/);
+ assert.match(stdout,/3 seconds.*10 seconds/);
+ const pair=['--ref','last_frame=https://example.com/end.jpg','--ref','first_frame=https://example.com/start.jpg'];
+ const clips=['--ref','reference_video=https://example.com/a.mp4','--ref','reference_video=https://example.com/b.mp4'];
+ for(const [args,reason] of [
+  [[...pair.slice(0,2),'--ref','first_frame=missing-local-frame.jpg','-p','resolution=720p'],/1080p/],
+  [[...pair,'-p','generate_audio=true'],/generate_audio/],
+  [[...clips,'--duration','11'],/10 seconds/],
+  [[...clips,'--ref','reference_video=https://example.com/c.mp4','--ref','reference_video=https://example.com/d.mp4'],/0-3 reference_video/],
+ ]) await assert.rejects(()=>exec(process.execPath,[...base,...args],{env}),e=>e.code===2&&reason.test(e.stderr));
+ await exec(process.execPath,[...base,...pair],{env});
+ await exec(process.execPath,[...base,...clips,'--duration','10'],{env});
+ await exec(process.execPath,[...base,...pair,'-p','resolution=1080P'],{env});
+ const calls=(await readFile(env.CALLS,'utf8')).trim().split('\n').map(line=>JSON.parse(line));
+ assert.equal(calls.length,3);
+ assert.equal(calls[0].parameters.resolution,undefined);
+ assert.equal(calls[1].parameters.duration,10);
+ assert.equal(calls[2].parameters.resolution,'1080p');
 });
 
 test('keyframes stay image input in --ref order and may repeat a shot', async t => {

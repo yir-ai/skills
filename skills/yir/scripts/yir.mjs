@@ -355,8 +355,8 @@ async function getContract(model) {
   return data.model || data;
 }
 
-// Reference roles and counts from the contract's input constraints, checked before quoting (3D).
-function checkReferences(model, mode, c, refs) {
+// Validate contract counts before uploading files. Grouped subject inputs use separate counting rules.
+function checkReferences(model, mode, c, refs, duration) {
   if (!c) return;
   const roles = refs.map(r => r.role);
   const bad = roles.find(r => c.allowed_reference_roles && !c.allowed_reference_roles.includes(r));
@@ -364,6 +364,9 @@ function checkReferences(model, mode, c, refs) {
   for (const r of c.required_reference_roles || []) if (!roles.includes(r)) throw new UsageError(`${model} ${mode} input needs --ref ${r}=PATH|URL`);
   for (const [r, n] of Object.entries(c.reference_counts_by_role || {})) {
     const count = roles.filter(x => x === r).length;
+    if (count > 1 && n.max_duration_with_multiple && duration > n.max_duration_with_multiple) {
+      throw new UsageError(`With multiple ${r} inputs, set --duration to at most ${n.max_duration_with_multiple} seconds.`);
+    }
     if ((n.minimum !== undefined && count < n.minimum) || (n.maximum !== undefined && count > n.maximum)) throw new UsageError(`${model} ${mode} input takes ${n.minimum ?? 0}-${n.maximum ?? ""} ${r}, got ${count}`);
   }
   if ((c.min_references !== undefined && refs.length < c.min_references) || (c.max_references !== undefined && refs.length > c.max_references)) {
@@ -395,8 +398,23 @@ async function withDefaults(model, operation, mode, params, refs = []) {
   if (!ops.length) throw new UsageError(`${model} does not support ${operation.replace("generate_", "")} generation; run \`models\``);
   const op = ops.find(o => (o.input_modes || []).includes(mode));
   if (!op) throw new UsageError(`${model} ${operation} supports input modes ${ops.flatMap(o => o.input_modes).join(", ")}, not "${mode}"`);
-  if (op.operation === "generate_3d") checkReferences(model, mode, op.input_constraints?.[mode], refs);
   const rules = new Map((op.parameters || []).map(p => [p.name, p]));
+  const c = op.input_constraints?.[mode];
+  const clipLimits = Object.values(c?.reference_counts_by_role || {}).some(limit => limit.max_duration_with_multiple);
+  if (op.operation === "generate_3d" || c?.first_last_frame_resolution || c?.first_last_frame_silent_only || clipLimits) {
+    checkReferences(model, mode, c, refs, params.duration ?? rules.get("duration")?.default);
+  }
+  if (refs.some(r => r.role === "first_frame") && refs.some(r => r.role === "last_frame")) {
+    if (c?.first_last_frame_resolution && params.resolution !== undefined) {
+      if (String(params.resolution).toLowerCase() !== c.first_last_frame_resolution.toLowerCase()) {
+        throw new UsageError(`First and last frames require resolution=${c.first_last_frame_resolution}.`);
+      }
+      params = { ...params, resolution: c.first_last_frame_resolution };
+    }
+    if (c?.first_last_frame_silent_only && params.generate_audio !== undefined && params.generate_audio !== false) {
+      throw new UsageError("First and last frames require silent video. Omit generate_audio or set it to false.");
+    }
+  }
   const pixels = rules.get("size")?.pixel_size;
   let pixelRatio;
   if (pixels && params.size !== undefined) {
@@ -658,6 +676,16 @@ async function cmdModel(id, values) {
     out.push(`\n${op.operation}  input modes: ${op.input_modes.join(", ")}`);
     for (const [mode, c] of Object.entries(op.input_constraints || {})) {
       if (c.max_references) out.push(`  ${mode}: ${c.min_references}-${c.max_references} references, roles ${c.allowed_reference_roles.join(", ")}`);
+      if (c.first_last_frame_resolution || c.first_last_frame_silent_only) {
+        const limits = [c.first_last_frame_resolution, c.first_last_frame_silent_only && "silent"].filter(Boolean);
+        out.push(`  first_frame + last_frame require ${limits.join(", ")} output`);
+      }
+      for (const [role, limit] of Object.entries(c.reference_counts_by_role || {})) {
+        if (!limit.max_input_seconds && !limit.max_duration_with_multiple) continue;
+        const each = limit.max_input_seconds ? `, up to ${limit.max_input_seconds} seconds each` : "";
+        const multiple = limit.max_duration_with_multiple ? `, output up to ${limit.max_duration_with_multiple} seconds with multiple clips` : "";
+        out.push(`  ${role} up to ${limit.maximum}${each}${multiple}`);
+      }
       if (c.min_prompt_characters) out.push(`  ${mode}: prompt at least ${c.min_prompt_characters} characters after trimming`);
       if (c.max_prompt_characters) out.push(`  ${mode}: prompt up to ${c.max_prompt_characters} characters`);
       const s = c.subject_references;

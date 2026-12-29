@@ -115,7 +115,12 @@ node scripts/yir.mjs video -m bytedance/seedance-2.6 --prompt "A sailboat rounds
 node scripts/yir.mjs video -m bytedance/seedance-2.5 --prompt "A small boat on a calm lake" -p resolution=4K -p aspect_ratio=16:9 -p duration=4
 
 # First-frame video, optional last frame
+# For klingai/kling-2.6, omit resolution and generate_audio with a pair to get silent 1080p.
 node scripts/yir.mjs video -m <model> --prompt "..." --ref first_frame=./start.png --ref last_frame=./end.png
+
+# Gemini Omni 1.2 Flash on fal accepts up to 3 clips of up to 3 seconds each plus up to 6 images.
+# For more than 10 seconds of output, use at most one clip.
+node scripts/yir.mjs video -m google/gemini-omni-1.2-flash --prompt "Follow this camera movement" --ref reference_video=./move.mp4 --ref reference_image=./scene.jpg --duration 10
 
 # Keyframes between the first and last frame (klingai/kling-4.0: up to 8, total frames <= duration + 1 below 9 s, else 10).
 # Keyframes play in --ref order and may repeat a shot; the prompt names them @first_frame, @keyframe_1, @keyframe_2, @last_frame.
@@ -243,6 +248,7 @@ Use this when the user wants existing fal code moved to Yir: `fal_client.subscri
 
 1. **Find every fal call.** Note each call's endpoint ID (such as `bytedance/seedance-2.5/image-to-video`) and the request body (`arguments`/`input`). `node scripts/from-fal.mjs --list` shows which fal endpoints map to a Yir model.
 2. **Translate each call:** `node scripts/from-fal.mjs <endpoint> --json '<body>' --quote` (or `--file body.json`). When the body is built from variables, translate a representative literal and every value the code can pass (for example each `duration` a UI offers). The script never guesses: it prints the Yir request plus a per-field report, and `--quote` asks Yir for the price without creating a Job.
+   For Kling 2.6 with both start and end images, set `generate_audio=false` explicitly when importing from fal. Its default is audio on.
    For ElevenLabs Sound Effects v2 and v3, set `duration_seconds` explicitly. fal chooses the length when you omit it, while Yir defaults to 5 seconds. The converter keeps fractional seconds (up to three decimals), `loop` and `prompt_influence`. It preserves the fal defaults of `false` and `0.3` when the controls are absent.
    For MiniMax Speech 2.8 HD, translate the original body as written. The converter accepts the explicit combination `voice_setting.voice_id: "English_expressive_narrator"` and `output_format: "url"`. If the original uses another voice or hex delivery (including fal defaults), show the rejected settings to the user and get approval before changing them and requesting a new quote. Speech quotes use `/v1/audio/quotes`.
 3. **Read the report before rewriting.**

@@ -12,6 +12,25 @@ const run = async (args, env) => {
   catch (error) { return { code: error.code, out: error.stdout ? JSON.parse(error.stdout) : null, err: error.stderr }; }
 };
 
+test('Kling 2.6 pairs and Omni 1.2 video references preserve source constraints', async () => {
+  const kling = 'fal-ai/kling-video/v2.6/pro/image-to-video';
+  const omni = 'google/gemini-omni-flash/v1.2/reference-to-video';
+  const convert = (endpoint, body) => run([endpoint, '--json', JSON.stringify({ prompt: 'Move', ...body })]);
+  const pair = { start_image_url: 'https://example.com/a.jpg', end_image_url: 'https://example.com/b.jpg' };
+  assert.notEqual((await convert(kling, pair)).code, 0);
+  const { code, out } = await convert(kling, { ...pair, generate_audio: false });
+  assert.equal(code, 0, JSON.stringify(out?.errors));
+  assert.equal(out.request.parameters.generate_audio, false);
+  assert.equal(out.request.parameters.resolution, '1080p');
+  assert.deepEqual(out.request.input.references.map(r => r.role).sort(), ['first_frame', 'last_frame']);
+  assert.notEqual((await convert(kling, { ...pair, generate_audio: true })).code, 0);
+  const clips = { reference_video_urls: ['https://example.com/a.mp4', 'https://example.com/b.mp4'] };
+  const video = await convert(omni, { ...clips, duration: 10 });
+  assert.equal(video.code, 0, JSON.stringify(video.out?.errors));
+  assert.deepEqual(video.out.request.input.references.map(r => r.role), ['reference_video', 'reference_video']);
+  assert.notEqual((await convert(omni, { ...clips, duration: 11 })).code, 0);
+});
+
 test('Seedance 2.0 Fast and Mini keep fal auto even when the source omits the aspect ratio', async () => {
   for (const variant of ['fast', 'mini']) {
     for (const [mode, extra] of [['text', {}], ['image', { image_url: 'https://example.com/in.png' }], ['reference', { image_urls: ['https://example.com/in.png'], aspect_ratio: 'auto' }]]) {

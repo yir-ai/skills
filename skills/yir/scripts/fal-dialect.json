@@ -9594,13 +9594,19 @@
       "input_type": "image",
       "references": {
         "min": 1,
-        "max": 1,
+        "max": 2,
         "by_role": {
           "first_frame": {
             "minimum": 1,
             "maximum": 1
+          },
+          "last_frame": {
+            "minimum": 0,
+            "maximum": 1
           }
-        }
+        },
+        "first_last_frame_resolution": "1080p",
+        "first_last_frame_silent_only": true
       },
       "fields": {
         "duration": {
@@ -9613,8 +9619,9 @@
           "fal_default": true
         },
         "end_image_url": {
-          "kind": "unsupported",
-          "note": "Yir klingai/kling-2.6 image mode does not accept last_frame files"
+          "kind": "reference",
+          "role": "last_frame",
+          "required": false
         },
         "generate_audio": {
           "kind": "param",
@@ -14070,7 +14077,19 @@
       "input_type": "reference",
       "references": {
         "min": 1,
-        "max": 6
+        "max": 9,
+        "by_role": {
+          "reference_image": {
+            "minimum": 0,
+            "maximum": 6
+          },
+          "reference_video": {
+            "minimum": 0,
+            "maximum": 3,
+            "max_input_seconds": 3,
+            "max_duration_with_multiple": 10
+          }
+        }
       },
       "fields": {
         "aspect_ratio": {
@@ -14092,8 +14111,9 @@
           "kind": "prompt"
         },
         "reference_video_urls": {
-          "kind": "unsupported",
-          "note": "Yir google/gemini-omni-1.2-flash reference mode does not accept reference_video files"
+          "kind": "reference",
+          "role": "reference_video",
+          "required": false
         },
         "resolution": {
           "kind": "param",
