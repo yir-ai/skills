@@ -50,7 +50,7 @@ Usage:
   node yir.mjs quote <image|video|audio|3d> [generation options]
                                                     Price and supply check; creates no Job, charges nothing
   node yir.mjs image  --model M --prompt P [options] Text-to-image, or image edit with --image
-  node yir.mjs video  --model M --prompt P [options] Text/image/reference-to-video
+  node yir.mjs video  --model M [--prompt P] [options] Text/image/reference-to-video
   node yir.mjs audio  --model M --prompt P [--lyrics-file F | -p instrumental=true | -p lyrics_optimizer=true]
                     [--duration SEC] [--ref reference_audio=PATH|URL]
                                                     Song, instrumental, sound effect or speech (mp3/wav; Suno saves
@@ -68,7 +68,7 @@ Usage:
 
 Generation options:
   --model, -m ID            Model ID from \`models\` (e.g. openai/gpt-image-2)
-  --prompt P                Prompt text
+  --prompt P                Prompt text. Omit for video only when the input mode allows it.
   --param, -p key=value     Model parameter, repeatable (resolution=1K, aspect_ratio=16:9,
                             duration=5, generate_audio=false, size=1024x1024, fps=24). Missing required parameters
                             are filled with the model's defaults.
@@ -452,7 +452,7 @@ async function withDefaults(model, operation, mode, params, refs = []) {
   }
   const out = { ...params };
   for (const p of rules.values()) if (p.required && out[p.name] === undefined && p.default !== undefined) out[p.name] = p.default;
-  return { parameters: out, operation: op.operation };
+  return { parameters: out, operation: op.operation, promptOptional: c?.prompt_optional === true };
 }
 
 async function buildRequest(operation, values, params = parseParams(values.param)) {
@@ -470,13 +470,17 @@ async function buildRequest(operation, values, params = parseParams(values.param
   const mode = upscale ? "upscale" : layers ? "layer_decomposition" : inputMode(operation, refs);
   const imageTo3D = operation === "generate_3d" && mode !== "text";
   if (imageTo3D && values.prompt !== undefined) throw new UsageError(`3d ${mode} input takes no --prompt; the picture${mode === "multiview" ? "s describe" : " describes"} the object`);
-  if ((!values.prompt || !values.prompt.trim()) && (operation !== "generate_video" || mode !== "image") && !imageTo3D && !layers && !upscale) throw new UsageError("--prompt is required");
+  if (values.prompt !== undefined && typeof values.prompt !== "string") throw new UsageError("--prompt must be a string");
+  const missingPrompt = !values.prompt?.trim();
+  const videoWithMedia = operation === "generate_video" && (mode === "image" || mode === "reference");
+  if (missingPrompt && !videoWithMedia && !imageTo3D && !layers && !upscale) throw new UsageError("--prompt is required");
   params = with3DFlags(operation, values, params);
   if (values.duration !== undefined) {
     if (params.duration !== undefined) throw new UsageError("use --duration or -p duration=, not both");
     params = { ...params, duration: coerce(String(values.duration)) };
   }
-  const { parameters, operation: contractOperation } = await withDefaults(values.model, operation, mode, params, refs);
+  const { parameters, operation: contractOperation, promptOptional } = await withDefaults(values.model, operation, mode, params, refs);
+  if (missingPrompt && videoWithMedia && mode === "reference" && !promptOptional) throw new UsageError(`--prompt is required for ${values.model} (${mode} input)`);
   if (contractOperation === "generate_3d" && parameters.texture === "none" && parameters.pbr === true) throw new UsageError("pbr=true needs a texture; drop --pbr or pick --texture standard");
   const lyrics = await readLyrics(contractOperation, values, parameters);
   if (contractOperation === "generate_music" && parameters.title !== undefined &&
@@ -686,6 +690,7 @@ async function cmdModel(id, values) {
         const multiple = limit.max_duration_with_multiple ? `, output up to ${limit.max_duration_with_multiple} seconds with multiple clips` : "";
         out.push(`  ${role} up to ${limit.maximum}${each}${multiple}`);
       }
+      if (op.operation === "generate_video" && c.prompt_optional === true) out.push(`  ${mode}: prompt optional`);
       if (c.min_prompt_characters) out.push(`  ${mode}: prompt at least ${c.min_prompt_characters} characters after trimming`);
       if (c.max_prompt_characters) out.push(`  ${mode}: prompt up to ${c.max_prompt_characters} characters`);
       const s = c.subject_references;
@@ -727,7 +732,7 @@ function validMaxCost(value) {
 
 async function cmdQuote(name, values) {
   const kind = kindOf(name);
-  if (!KINDS.includes(kind)) throw new UsageError("usage: quote <image|video|audio|3d> --model M --prompt P ...");
+  if (!KINDS.includes(kind)) throw new UsageError("usage: quote <image|video|audio|3d> --model M [--prompt P] ...");
   const cap = values["max-cost"];
   if (cap !== undefined && !validMaxCost(cap)) {
     throw new UsageError("--max-cost must be a USD decimal with up to six decimal places");
