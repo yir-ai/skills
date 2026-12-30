@@ -1,10 +1,94 @@
-# Yir Agent Skills
+# Yir Agent Skills & MCP Plugins
 
-Official [Agent Skills](https://agentskills.io) for [Yir](https://yir.ai/?utm_source=github&utm_medium=repo&utm_campaign=skills), the image & video API router.
+Official [Agent Skills](https://agentskills.io) and multi-client MCP plugin manifests for [Yir](https://yir.ai/?utm_source=github&utm_medium=repo&utm_campaign=skills), the image, video, audio & 3D API router.
 
-The `yir` skill lets coding agents such as Claude Code and Codex generate images, edit images from local files, and generate videos and audio (music, sound effects and speech) through one Yir API key. It lists models and prices, quotes a request, submits the job, waits for the result and saves the files locally. For pages, decks and articles that need many assets, it runs a whole plan as one budgeted, resumable batch.
+This repository packages two complementary ways to use Yir from coding agents and AI clients:
 
-## Requirements
+1. **Hosted MCP Server (`https://gateway.yir.ai/mcp`)** — Streamable HTTP with OAuth 2.1 (no manual API key needed). Best for interactive single-job generation, quoting before you pay, and inline previews inside your agent or chat client.
+2. **Local Agent Skill (`skills/yir`)** — Zero-dependency Node.js CLI for budgeted, resumable batch jobs, saving outputs straight into your repo with `.json` sidecars, account analytics/settings, and migrating fal.ai calls.
+
+## Install as a Plugin / MCP Server
+
+All plugin manifests in this repository point to the same hosted Streamable HTTP endpoint: `https://gateway.yir.ai/mcp` (also listed in the official MCP Registry as `ai.yir/mcp`).
+
+### Claude Code
+
+Install the plugin (bundles both the hosted Yir MCP server and the `yir` skill; updates with `/plugin marketplace update yir-ai`):
+
+```sh
+/plugin marketplace add yir-ai/skills
+/plugin install yir@yir-ai
+```
+
+Or add the remote MCP server directly with an API key:
+
+```sh
+claude mcp add --transport http yir https://gateway.yir.ai/mcp --header "Authorization: Bearer $YIR_API_KEY"
+```
+
+### Codex
+
+Install as a plugin (bundles both the hosted Yir MCP server and the `yir` skill):
+
+```sh
+codex plugin marketplace add yir-ai/skills
+codex plugin add yir@yir-ai
+codex mcp login yir
+```
+
+Or add the remote MCP server directly with OAuth:
+
+```sh
+codex mcp add yir --url https://gateway.yir.ai/mcp
+codex mcp login yir
+```
+
+### Orca
+
+This repository includes a declarative `orca-plugin.json` manifest (no local code execution). Install directly from GitHub or from the Orca community plugin marketplace:
+
+```sh
+orca plugin install https://github.com/yir-ai/skills.git
+```
+
+### Cursor
+
+- One-click MCP install: [Add Yir to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=yir&config=eyJ1cmwiOiJodHRwczovL2dhdGV3YXkueWlyLmFpL21jcCJ9)
+- Plugin manifest: `.cursor-plugin/plugin.json` + `mcp.json`
+
+### VS Code
+
+- One-click MCP install: [Add Yir to VS Code](vscode:mcp/install?%7B%22name%22%3A%22yir%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fgateway.yir.ai%2Fmcp%22%7D)
+
+### Gemini CLI
+
+Install the extension (`gemini-extension.json`, uses Streamable HTTP `httpUrl` + OAuth):
+
+```sh
+gemini extensions install https://github.com/yir-ai/skills
+```
+
+Then run `/mcp auth yir` inside a Gemini CLI session to sign in.
+
+### Antigravity
+
+Install the plugin (`.antigravity-plugin/plugin.json` + `mcp_config.json` + `skills/yir`):
+
+```sh
+agy plugin install https://github.com/yir-ai/skills
+```
+
+### ChatGPT, Claude.ai & Gemini Web
+
+Web chat clients connect to `https://gateway.yir.ai/mcp` via OAuth without a GitHub manifest. See the step-by-step setup guide at [yir.ai/mcp-server](https://yir.ai/mcp-server?utm_source=github&utm_medium=repo&utm_campaign=skills).
+
+---
+
+## Local Agent Skill (`skills/yir`)
+
+The `yir` skill lets coding agents such as Claude Code and Codex generate images, edit images from local files, and generate videos, audio (music, sound effects and speech) and 3D models through one Yir API key. It lists models and prices, quotes a request, submits the job, waits for the result and saves the files locally. For pages, decks and articles that need many assets, it runs a whole plan as one budgeted, resumable batch.
+
+### Requirements
 
 - Node.js 18 or later. The bundled script has no dependencies.
 - A Yir API key. Create one in the Yir Console at [yir.ai](https://yir.ai/?utm_source=github&utm_medium=repo&utm_campaign=skills), then set it in the environment your agent runs in:
@@ -17,14 +101,7 @@ Jobs are billed to your Yir wallet. Top up in the Console.
 
 For account analytics and settings, create a separate **Account Key** in Console → API Keys and set `YIR_ACCOUNT_API_KEY`. The bundled `skills/yir/scripts/account.mjs` uses only the public **Account API**, never the internal Admin API. Account Keys default to read-only; settings changes require a key with settings permission and an explicit `--write` flag. Gateway generation continues to use `YIR_API_KEY`.
 
-## Install
-
-Claude Code, as a plugin (updates with `/plugin marketplace update yir-ai`):
-
-```sh
-/plugin marketplace add yir-ai/skills
-/plugin install yir@yir-ai
-```
+### Install Skill Only
 
 Claude Code, Codex and other agents, with the [skills](https://github.com/vercel-labs/skills) CLI (on Windows add `--copy`):
 
@@ -49,7 +126,7 @@ cp -r skills/skills/yir ~/.agents/skills/yir
 
 Other agents that support `SKILL.md` skills work the same way: point them at the `skills/yir` folder.
 
-## Use
+### Use
 
 Ask your agent in plain language, for example:
 
@@ -81,8 +158,11 @@ Results are saved to `./yir-output` by default (`--out` to change), each with a 
 
 ## Links
 
+- MCP Server guide: [yir.ai/mcp-server](https://yir.ai/mcp-server?utm_source=github&utm_medium=repo&utm_campaign=skills)
 - Documentation: [yir.ai/docs](https://yir.ai/docs?utm_source=github&utm_medium=repo&utm_campaign=skills)
 - SDKs: [yir-ai/sdk](https://github.com/yir-ai/sdk)
+- Privacy Policy: [yir.ai/privacy](https://yir.ai/privacy)
+- Terms of Service: [yir.ai/terms](https://yir.ai/terms)
 
 ## License
 

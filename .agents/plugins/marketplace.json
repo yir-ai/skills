@@ -1,0 +1,15 @@
+{
+  "name": "yir-ai",
+  "interface": {
+    "displayName": "Yir"
+  },
+  "plugins": [
+    {
+      "name": "yir",
+      "source": {
+        "source": "local",
+        "path": "./"
+      }
+    }
+  ]
+}

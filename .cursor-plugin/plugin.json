@@ -1,0 +1,24 @@
+{
+  "name": "yir",
+  "displayName": "Yir",
+  "version": "0.5.6",
+  "description": "Generate and edit images, videos, audio and 3D models across AI providers through Yir, with live quotes before you pay.",
+  "author": {
+    "name": "Yir"
+  },
+  "homepage": "https://yir.ai/mcp-server",
+  "repository": "https://github.com/yir-ai/skills",
+  "license": "MIT",
+  "logo": "assets/icon.png",
+  "keywords": [
+    "image-generation",
+    "video-generation",
+    "image-to-video",
+    "music-generation",
+    "text-to-speech",
+    "3d-generation",
+    "mcp",
+    "ai-api"
+  ],
+  "mcpServers": "./mcp.json"
+}

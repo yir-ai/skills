@@ -1,0 +1,12 @@
+{
+  "name": "yir",
+  "version": "0.5.6",
+  "description": "Generate and edit images, videos, audio and 3D models across AI providers through Yir (hosted MCP server + Agent Skill).",
+  "author": {
+    "name": "Yir",
+    "url": "https://yir.ai"
+  },
+  "homepage": "https://yir.ai/mcp-server",
+  "repository": "https://github.com/yir-ai/skills",
+  "logo": "assets/icon.png"
+}

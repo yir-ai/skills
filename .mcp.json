@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "yir": {
+      "type": "http",
+      "url": "https://gateway.yir.ai/mcp"
+    }
+  }
+}

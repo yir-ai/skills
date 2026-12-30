@@ -1,0 +1,13 @@
+{
+  "name": "yir",
+  "version": "0.5.6",
+  "description": "Generate and edit images, videos, audio and 3D models across AI providers through the Yir hosted MCP server, with live quotes before you pay.",
+  "mcpServers": {
+    "yir": {
+      "httpUrl": "https://gateway.yir.ai/mcp",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}
