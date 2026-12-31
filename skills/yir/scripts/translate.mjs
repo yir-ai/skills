@@ -80,7 +80,7 @@ const TIER_BY_LONG_EDGE = { 512: '0.5K', 1024: '1K', 1536: '1.5K', 2048: '2K', 4
 
 // imageSizeToParameters maps fal image_size (preset, "WxH", "auto", "auto_2K" or {width,height}) to Yir
 // parameters, or returns null. Yir delivers a tier plus aspect ratio; exact pixels depend on the channel.
-function imageSizeToParameters(value, yirParameters, exactSizePresets, tierByArea, canvases, exactTier) {
+function imageSizeToParameters(value, yirParameters, exactSizePresets, tierByArea, canvases, exactCustomSize, exactTier) {
   if (typeof value === 'string' && !exactSizePresets) {
     const auto = value.trim().toLowerCase().match(/^auto(?:_(\d+(?:\.\d+)?k))?$/)
     if (auto) {
@@ -108,6 +108,8 @@ function imageSizeToParameters(value, yirParameters, exactSizePresets, tierByAre
   if (exactSizePresets) return null
   // Canvases the model lists by name; a preset name still means a framing, not these pixels.
   if (canvases && Object.hasOwn(canvases, exact)) return { ...canvases[exact] }
+  // These models publish one exact size table; other custom pixels would silently become a different size.
+  if (exactCustomSize && !(typeof value === 'string' && Object.hasOwn(presets, value))) return null
   const gcd = (a, b) => (b ? gcd(b, a % b) : a)
   const g = gcd(width, height)
   const ratio = `${width / g}:${height / g}`
@@ -170,7 +172,14 @@ export function translate(dialect, endpoint, input) {
         // fal Kling 4.0 numbers references as @Image1 / @Video1; Yir's portable spelling is @image_1 / @video_1.
         if (present && field.reference_tokens === 'kling4') prompt = prompt.replace(/@(Image|Video)(\d+)\b/g, (_, media, index) => `@${media.toLowerCase()}_${index}`)
         if (present && field.reference_tokens === 'typed') prompt = prompt.replace(/@(Image|Video|Audio)(\d+)\b/g, (_, media, index) => `@${media.toLowerCase()}_${index}`)
-        if (present && field.max_characters && [...prompt].length > field.max_characters) {
+        // Weighted limit: ASCII characters / max_characters + other characters / max_non_ascii_characters must not exceed 1.
+        if (present && field.max_non_ascii_characters) {
+          const total = [...prompt].length
+          const other = [...prompt].filter(c => c.codePointAt(0) > 127).length
+          if ((total - other) * field.max_non_ascii_characters + other * field.max_characters > field.max_characters * field.max_non_ascii_characters) {
+            errors.push({ field: name, reason: `prompt is too long: English characters / ${field.max_characters} + other characters / ${field.max_non_ascii_characters} must not exceed 1` })
+          }
+        } else if (present && field.max_characters && [...prompt].length > field.max_characters) {
           errors.push({ field: name, reason: `prompt has ${[...prompt].length} characters; Yir accepts at most ${field.max_characters} for this model` })
         }
         break
@@ -289,7 +298,7 @@ export function translate(dialect, endpoint, input) {
         // A preset expresses a ratio, not a fixed pixel count, on MAI.
         const mapped = maiPreset
           ? { aspect_ratio: MAI_EDIT_PRESET_RATIOS[raw] }
-          : imageSizeToParameters(raw, entry.yir_parameters, maiEdit ? {} : field.exact_size_presets, field.tier_by_area, field.canvases, field.exact_tier)
+          : imageSizeToParameters(raw, entry.yir_parameters, maiEdit ? {} : field.exact_size_presets, field.tier_by_area, field.canvases, field.exact_custom_size, field.exact_tier)
         if (!mapped) {
           errors.push({ field: name, reason: `${present ? 'value' : `${dialect.channel} default`} ${JSON.stringify(raw)} has no exact Yir resolution tier and aspect ratio; set resolution / aspect_ratio from the Yir model contract instead` })
           break
@@ -335,7 +344,7 @@ export function translate(dialect, endpoint, input) {
 
   // fal coerces the ratio for editing and extension and the duration for editing.
   // Yir only uses automatic duration to follow a source video, never to pick a new clip length.
-  if (endpoint === 'bytedance/seedance-2.6/reference-to-video') {
+  if (/^bytedance\/seedance-2\.6\/(flash\/)?reference-to-video$/.test(endpoint)) {
     const edit = parameters.task_type === 'edit'
     if (edit || parameters.task_type === 'extend') {
       if (!references.some(ref => ref.role === 'reference_video')) {
