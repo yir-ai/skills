@@ -45,10 +45,13 @@ codex mcp login yir
 
 ### Orca
 
-This repository includes a declarative `orca-plugin.json` manifest (no local code execution). Install directly from GitHub or from the Orca community plugin marketplace:
+This repository includes a declarative `orca-plugin.json` manifest (no local code execution) and is listed in the [Orca Community Plugin Directory](https://orca.dev/plugins/yir-ai/skills).
+
+Install and enable it from the CLI, then sign in via OAuth under **Settings → MCP Servers**:
 
 ```sh
-orca plugin install https://github.com/yir-ai/skills.git
+orca plugin install yir-ai/skills
+orca plugin enable yir-ai.yir
 ```
 
 ### Cursor
@@ -163,6 +166,7 @@ Results are saved to `./yir-output` by default (`--out` to change), each with a 
 - SDKs: [yir-ai/sdk](https://github.com/yir-ai/sdk)
 - Privacy Policy: [yir.ai/privacy](https://yir.ai/privacy)
 - Terms of Service: [yir.ai/terms](https://yir.ai/terms)
+- Support: [yir.ai/contact](https://yir.ai/contact)
 
 ## License
 

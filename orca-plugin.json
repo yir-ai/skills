@@ -3,8 +3,8 @@
   "execution": "declarative",
   "id": "yir",
   "name": "Yir",
-  "version": "0.5.6",
-  "description": "Generate and edit images, videos, audio and 3D models across AI providers through the Yir hosted MCP server, with live quotes before you pay.",
+  "version": "0.5.7",
+  "description": "Generate and edit images, videos, audio and 3D models across AI providers through the Yir hosted MCP server, with cost estimates before each job.",
   "author": {
     "name": "Yir",
     "url": "https://yir.ai"

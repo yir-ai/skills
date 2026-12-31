@@ -4,17 +4,17 @@
     "name": "Yir",
     "url": "https://yir.ai"
   },
-  "description": "Official Yir skills: generate and edit images, videos and music from coding agents through the Yir image & video API router.",
+  "description": "Official Yir skills and MCP plugin: generate and edit images, videos, audio and 3D models from coding agents through the Yir media API router.",
   "plugins": [
     {
       "name": "yir",
       "source": "./",
-      "description": "Generate and edit images, and generate videos and music, through Yir, one API key for GPT Image, Nano Banana, Seedream, FLUX, Seedance, Veo, Kling, Wan and more. Includes budgeted, resumable batches for page and article assets.",
-      "version": "0.5.6",
-      "homepage": "https://yir.ai/docs/integrations/agent-skill",
+      "description": "Generate and edit images, videos, audio and 3D models through Yir — bundles both the hosted Yir MCP server (OAuth) and the budgeted, resumable local Agent Skill.",
+      "version": "0.5.7",
+      "homepage": "https://yir.ai/mcp-server",
       "repository": "https://github.com/yir-ai/skills",
       "license": "MIT",
-      "tags": ["image-generation", "video-generation", "image-to-video", "music-generation", "text-to-speech", "3d-generation", "ai-api"]
+      "tags": ["image-generation", "video-generation", "image-to-video", "music-generation", "text-to-speech", "3d-generation", "mcp", "ai-api"]
     }
   ]
 }

@@ -1,9 +1,10 @@
 {
   "name": "yir",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "description": "Generate and edit images, videos, audio and 3D models through Yir — includes both the hosted Yir MCP server (OAuth) and the budgeted, resumable local Agent Skill.",
   "author": {
     "name": "Yir",
+    "email": "support@yir.ai",
     "url": "https://yir.ai"
   },
   "homepage": "https://yir.ai/mcp-server",

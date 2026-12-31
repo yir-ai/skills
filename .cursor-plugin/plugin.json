@@ -1,10 +1,11 @@
 {
   "name": "yir",
   "displayName": "Yir",
-  "version": "0.5.6",
-  "description": "Generate and edit images, videos, audio and 3D models across AI providers through Yir, with live quotes before you pay.",
+  "version": "0.5.7",
+  "description": "Generate and edit images, videos, audio and 3D models across AI providers through Yir, with cost estimates before each job.",
   "author": {
-    "name": "Yir"
+    "name": "Yir",
+    "email": "support@yir.ai"
   },
   "homepage": "https://yir.ai/mcp-server",
   "repository": "https://github.com/yir-ai/skills",

@@ -1,9 +1,10 @@
 {
   "name": "yir",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "description": "Generate and edit images, videos, audio and 3D models across AI providers through Yir (hosted MCP server + Agent Skill).",
   "author": {
     "name": "Yir",
+    "email": "support@yir.ai",
     "url": "https://yir.ai"
   },
   "homepage": "https://yir.ai/mcp-server",
@@ -23,9 +24,26 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Yir",
-    "shortDescription": "One API for AI image, video, audio & 3D generation with quotes before you pay",
+    "shortDescription": "AI image, video, audio & 3D",
+    "longDescription": "Generate and edit images, videos, music, sound effects, speech and 3D models across AI providers using your connected Yir account. Inspect model specifications, request an upfront cost estimate before running any job, and track or cancel active jobs.",
     "developerName": "Yir",
+    "category": "Design",
+    "capabilities": [
+      "List models and specs",
+      "Estimate generation cost",
+      "Generate images, video, audio and 3D"
+    ],
     "websiteURL": "https://yir.ai/mcp-server",
+    "supportURL": "https://yir.ai/contact",
+    "privacyPolicyURL": "https://yir.ai/privacy",
+    "termsOfServiceURL": "https://yir.ai/terms",
+    "defaultPrompt": [
+      "List available image models on Yir and estimate the cost of a 16:9 illustration before generating.",
+      "Compare video models on Yir for a 5-second product demo clip and quote two options."
+    ],
+    "brandColor": "#111111",
+    "brandColorDark": "#F5F5F5",
+    "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"
   }
 }
