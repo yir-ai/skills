@@ -4139,7 +4139,7 @@
         },
         "enable_prompt_expansion": {
           "kind": "default_only",
-          "fal_default": null
+          "fal_default": true
         },
         "enable_safety_checker": {
           "kind": "default_only",
@@ -4147,11 +4147,11 @@
         },
         "enable_thinking": {
           "kind": "default_only",
-          "fal_default": null
+          "fal_default": true
         },
         "image_size": {
           "kind": "image_size",
-          "fal_default": null,
+          "fal_default": "auto",
           "exact_custom_size": true
         },
         "image_urls": {
@@ -4263,7 +4263,7 @@
         },
         "enable_prompt_expansion": {
           "kind": "default_only",
-          "fal_default": null
+          "fal_default": true
         },
         "enable_safety_checker": {
           "kind": "default_only",
@@ -4271,7 +4271,7 @@
         },
         "enable_thinking": {
           "kind": "default_only",
-          "fal_default": null
+          "fal_default": true
         },
         "image_size": {
           "kind": "image_size",
@@ -9119,8 +9119,8 @@
         "image_size": {
           "kind": "image_size",
           "fal_default": {
-            "width": 2048,
-            "height": 2048
+            "height": 2048,
+            "width": 2048
           },
           "auto_sizes": [
             "auto_2K",
@@ -9199,8 +9199,8 @@
         "image_size": {
           "kind": "image_size",
           "fal_default": {
-            "width": 2048,
-            "height": 2048
+            "height": 2048,
+            "width": 2048
           }
         },
         "max_images": {
@@ -13334,8 +13334,8 @@
         "image_size": {
           "kind": "image_size",
           "fal_default": {
-            "width": 2048,
-            "height": 2048
+            "height": 2048,
+            "width": 2048
           }
         },
         "loras": {
@@ -13546,8 +13546,8 @@
         "image_size": {
           "kind": "image_size",
           "fal_default": {
-            "width": 2048,
-            "height": 2048
+            "height": 2048,
+            "width": 2048
           }
         },
         "num_images": {
