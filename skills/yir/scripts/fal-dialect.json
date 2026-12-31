@@ -1795,6 +1795,8 @@
             "16:9",
             "9:16",
             "1:1",
+            "4:3",
+            "3:4",
             "21:9"
           ],
           "default": "16:9"
@@ -1925,6 +1927,8 @@
             "16:9",
             "9:16",
             "1:1",
+            "4:3",
+            "3:4",
             "21:9"
           ],
           "default": "auto"
@@ -3879,6 +3883,14 @@
           ],
           "default": "1:1"
         },
+        "background": {
+          "values": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "default": "auto"
+        },
         "n": {
           "values": [
             1
@@ -3957,6 +3969,14 @@
             "9:16"
           ],
           "default": "1:1"
+        },
+        "background": {
+          "values": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "default": "auto"
         },
         "n": {
           "values": [
@@ -8932,7 +8952,8 @@
       },
       "fields": {
         "background": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "background",
           "fal_default": "auto"
         },
         "enable_safety_checker": {
@@ -9028,7 +9049,8 @@
       },
       "fields": {
         "background": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "background",
           "fal_default": "auto"
         },
         "enable_safety_checker": {
@@ -16041,6 +16063,52 @@
         }
       }
     },
+    "google/lyria-4": {
+      "model": "google/lyria-4",
+      "operation": "generate_music",
+      "input_type": "text",
+      "references": {
+        "min": 0,
+        "max": 0
+      },
+      "fields": {
+        "enable_safety_checker": {
+          "kind": "default_only",
+          "fal_default": true
+        },
+        "output_format": {
+          "kind": "delivery",
+          "fal_default": "mp3",
+          "note": "the file format depends on the delivering channel; Yir cannot set it yet"
+        },
+        "prompt": {
+          "kind": "prompt",
+          "max_characters": 2000
+        }
+      },
+      "yir_parameters": {
+        "instrumental": {
+          "values": [
+            false,
+            true
+          ],
+          "default": false
+        },
+        "lyrics_optimizer": {
+          "values": [
+            false,
+            true
+          ],
+          "default": false
+        },
+        "n": {
+          "values": [
+            1
+          ],
+          "default": 1
+        }
+      }
+    },
     "google/nano-banana-2-lite": {
       "model": "google/gemini-3.1-flash-lite-image",
       "operation": "generate_image",
@@ -19992,7 +20060,8 @@
       },
       "fields": {
         "background": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "background",
           "fal_default": "auto"
         },
         "enable_safety_checker": {
@@ -20081,6 +20150,14 @@
             "max"
           ]
         },
+        "background": {
+          "values": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "default": "auto"
+        },
         "n": {
           "values": [
             1
@@ -20099,7 +20176,8 @@
       },
       "fields": {
         "background": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "background",
           "fal_default": "auto"
         },
         "enable_safety_checker": {
@@ -20179,6 +20257,14 @@
             "max"
           ]
         },
+        "background": {
+          "values": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "default": "auto"
+        },
         "n": {
           "values": [
             1
@@ -20197,7 +20283,8 @@
       },
       "fields": {
         "background": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "background",
           "fal_default": "auto"
         },
         "enable_safety_checker": {
@@ -20282,6 +20369,14 @@
             "max"
           ]
         },
+        "background": {
+          "values": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "default": "auto"
+        },
         "n": {
           "values": [
             1
@@ -20300,7 +20395,8 @@
       },
       "fields": {
         "background": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "background",
           "fal_default": "auto"
         },
         "enable_safety_checker": {
@@ -20376,6 +20472,14 @@
             "max"
           ]
         },
+        "background": {
+          "values": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "default": "auto"
+        },
         "n": {
           "values": [
             1
@@ -20394,7 +20498,8 @@
       },
       "fields": {
         "background": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "background",
           "fal_default": "auto"
         },
         "enable_safety_checker": {
@@ -20549,7 +20654,8 @@
       },
       "fields": {
         "background": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "background",
           "fal_default": "auto"
         },
         "enable_safety_checker": {
@@ -20687,7 +20793,8 @@
       },
       "fields": {
         "background": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "background",
           "fal_default": "auto"
         },
         "enable_safety_checker": {
@@ -20842,7 +20949,8 @@
       },
       "fields": {
         "background": {
-          "kind": "default_only",
+          "kind": "param",
+          "param": "background",
           "fal_default": "auto"
         },
         "enable_safety_checker": {

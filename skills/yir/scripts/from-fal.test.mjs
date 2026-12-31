@@ -125,8 +125,8 @@ test('keeps Seedream auto sizes within the source endpoint tiers', async () => {
   const edit = (endpoint, image_size) => run([endpoint, '--json', JSON.stringify({ prompt: 'a river', image_urls: ['https://example.com/a.png'], image_size })]);
   const v55 = 'bytedance/seedream/v5.5/edit';
   const v45 = 'fal-ai/bytedance/seedream/v4.5/edit';
-  assert.deepEqual((await edit(v55)).out.request.parameters, { aspect_ratio: 'auto', resolution: '2K' });
-  assert.deepEqual((await edit(v55, 'auto_1.5K')).out.request.parameters, { aspect_ratio: 'auto', resolution: '1.5K' });
+  assert.deepEqual((await edit(v55)).out.request.parameters, { aspect_ratio: 'auto', background: 'auto', resolution: '2K' });
+  assert.deepEqual((await edit(v55, 'auto_1.5K')).out.request.parameters, { aspect_ratio: 'auto', background: 'auto', resolution: '1.5K' });
   assert.deepEqual((await edit(v45, 'auto_4K')).out.request.parameters, { aspect_ratio: 'auto', resolution: '4K' });
   for (const [endpoint, size] of [[v55, 'auto_3K'], [v55, 'auto_4K'], [v45, 'auto'], ['alibaba/qwen-image-2.1/edit', 'auto_1K']]) {
     const result = await edit(endpoint, size);
@@ -170,6 +170,7 @@ test('quotes each translated operation on its own route', async t => {
   for (const [endpoint, body] of [
     ['meta/muse-image/text-to-image', { prompt: 'A red balloon', aspect_ratio: '1:1' }],
     ['bytedance/seedance-2.5/image-to-video', { prompt: 'a boat', image_url: 'https://example.com/a.png', duration: '5' }],
+    ['google/lyria-4', { prompt: 'An acoustic folk guitar melody' }],
     ['fal-ai/minimax/speech-2.8-hd', speech],
     ['elevenlabs/sound-effects/v3', { text: 'Rain', duration_seconds: 0.5, loop: true, prompt_influence: 0.8 }],
   ]) {
@@ -179,10 +180,11 @@ test('quotes each translated operation on its own route', async t => {
   }
   assert.deepEqual(requests.map(({ method, path }) => [method, path]), [
     ['POST', '/v1/images/quotes'], ['POST', '/v1/videos/quotes'], ['POST', '/v1/audio/quotes'],
-    ['POST', '/v1/audio/quotes'],
+    ['POST', '/v1/audio/quotes'], ['POST', '/v1/audio/quotes'],
   ]);
-  assert.deepEqual(requests[2].body, { model: 'minimax/speech-2.8-hd', input: { type: 'text', prompt: 'Hello' }, parameters: { voice } });
-  assert.deepEqual(requests[3].body, { model: 'elevenlabs/sound-effects-v3', input: { type: 'text', prompt: 'Rain' }, parameters: { duration: 0.5, loop: true, prompt_influence: 0.8 } });
+  assert.deepEqual(requests[2].body, { model: 'google/lyria-4', input: { type: 'text', prompt: 'An acoustic folk guitar melody' }, parameters: {} });
+  assert.deepEqual(requests[3].body, { model: 'minimax/speech-2.8-hd', input: { type: 'text', prompt: 'Hello' }, parameters: { voice } });
+  assert.deepEqual(requests[4].body, { model: 'elevenlabs/sound-effects-v3', input: { type: 'text', prompt: 'Rain' }, parameters: { duration: 0.5, loop: true, prompt_influence: 0.8 } });
   const invalid = await run(['elevenlabs/sound-effects/v3', '--json', '{"text":"Rain"}', '--quote'], env);
   assert.equal(invalid.code, 1);
   assert.equal(invalid.out.errors[0].field, 'duration_seconds');
@@ -190,7 +192,10 @@ test('quotes each translated operation on its own route', async t => {
   const { code, out } = await run(['fal-ai/minimax/speech-2.8-hd', '--json', JSON.stringify({ ...speech, voice_setting: undefined }), '--quote'], env);
   assert.equal(code, 1);
   assert.equal(out.errors[0].field, 'voice_setting');
-  assert.equal(requests.length, 4);
+  assert.equal(requests.length, 5);
+  const bg = await run(['openai/gpt-image-2.5/flare/text-to-image', '--json', JSON.stringify({ prompt: 'a ceramic mug', background: 'transparent' })]);
+  assert.equal(bg.code, 0, JSON.stringify(bg.out));
+  assert.equal(bg.out.request.parameters.background, 'transparent');
 });
 
 test('--quote sends the API Key only over https, or plain http to localhost', async t => {

@@ -17,6 +17,7 @@ const BASE_URL = (process.env.YIR_BASE_URL || 'https://gateway.yir.ai').trim().r
 const QUOTE_PATHS = new Map([
   ['generate_image', '/v1/images/quotes'],
   ['generate_video', '/v1/videos/quotes'],
+  ['generate_music', '/v1/audio/quotes'],
   ['generate_speech', '/v1/audio/quotes'],
   ['generate_sound_effect', '/v1/audio/quotes'],
 ])
