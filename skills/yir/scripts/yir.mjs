@@ -109,7 +109,7 @@ Generation options:
                             accelerate: true (default) moves a stalled image attempt to the
                             next channel; false waits for the first channel.
                             max_premium caps the estimated price increase over the first
-                            attempt. Use "0", "20", "30" or "100" for a percentage, e.g.
+                            attempt. Use "0", "20", "30", "50" or "100", e.g.
                             --routing '{"max_premium":"20"}'. Increases up to USD 0.10
                             are exempt. Omit to inherit the routing profile. "unlimited"
                             disables only this cap. --max-cost and content rejection
