@@ -100,13 +100,20 @@ Generation options:
   --face-limit N            3d: target face count (range and default per model)
   --topology T              3d: triangle or quad (where the model offers it)
   --routing JSON            Optional routing override, e.g. '{"preference":"speed"}'.
-                            Keys: only, variants, preference, fallback, fidelity, accelerate.
+                            Keys: only, variants, preference, fallback, fidelity, accelerate,
+                            max_premium.
                             Default: let Yir route.
                             fidelity: genuine (default unless your routing profile says
                             otherwise), original (only native channels; for showcase or
                             published assets) or any.
                             accelerate: true (default) moves a stalled image attempt to the
                             next channel; false waits for the first channel.
+                            max_premium caps the estimated price increase over the first
+                            attempt. Use "0", "20", "30" or "100" for a percentage, e.g.
+                            --routing '{"max_premium":"20"}'. Increases up to USD 0.10
+                            are exempt. Omit to inherit the routing profile. "unlimited"
+                            disables only this cap. --max-cost and content rejection
+                            protection still apply.
   --max-cost USD            Preview fallback in quote, cap the total charge in generation (e.g. 0.20)
   --out DIR                 Result directory (default ./yir-output)
   --name STEM               Result file name without extension (default yir-<job id>)
